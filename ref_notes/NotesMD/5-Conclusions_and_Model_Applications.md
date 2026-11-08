@@ -21,7 +21,31 @@ Experimental validation across diverse test-cell drive cycles (RMC, Hot-FTP, and
 The resulting discrete model structure directly enables two core practical applications:
 
 1. Catalyst aging diagnostics:
-   Hydrothermal aging reduces active surface site capacity $\Gamma(T)$, which directly depresses the saturated reduction ceiling and the normalized aging factor $\alpha_{sat}(T)$. Because $\alpha_{sat}$ is consistently lower for aged catalysts across all operating temperatures, posing detection as a statistical hypothesis test (Wald test) on the estimated parameter vector $\theta_{sat}$ enables robust on-board aging diagnostics using standard production sensors, without requiring tailpipe ammonia instrumentation. The aging factor profiles evaluated with reference FTIR measurements (`fig8_aging_factor_ssd.eps`) and commercial NOx sensors (`fig9_aging_factor_iod.eps`) confirm consistent separation between degreened and aged catalysts across temperature.
+   Hydrothermal aging reduces active surface site capacity $\Gamma(T)$, which directly depresses the saturated reduction ceiling and the normalized aging factor $\alpha_{sat}(T)$:
+
+$$
+\alpha_{sat}(k) = \frac{F(k)}{u_1(k)} \eta_{sat}(k) = \tau_0 k_{scr}(T(k))\Gamma(T(k)) = \phi_2^T(T(k)) \theta_{sat}
+$$
+
+   Because $\alpha_{sat}$ is consistently lower for aged catalysts across all operating temperatures, posing detection as a statistical hypothesis test (Wald test) on the estimated parameter vector $\theta_{sat}$:
+
+$$
+T_w = (\hat{\theta}_{sat} - \theta_{sat}^{dg})^T I(\hat{\theta}_{sat}) (\hat{\theta}_{sat} - \theta_{sat}^{dg}) > \beta
+$$
+
+   enables robust on-board aging diagnostics using standard production sensors, without requiring tailpipe ammonia instrumentation. The aging factor profiles evaluated with reference FTIR measurements (`fig8_aging_factor_ssd.eps`) and commercial NOx sensors (`fig9_aging_factor_iod.eps`) confirm consistent separation between degreened and aged catalysts across temperature.
 
 2. Closed-loop urea dosing control:
-   The discrete switched model structure and its observable guard condition $G(k) \le 0$ provide an instantaneous measure of distance to catalyst saturation. A control policy can exploit this boundary to maintain catalyst storage near optimal capacity, maximizing NOx reduction efficiency during aggressive transients while strictly preventing tailpipe ammonia slip. This allows for more aggressive dosing strategies while maintaining safety margins, while simultaneously generating more near-saturation operating data for aging diagnostics by keeping the catalyst closer to capacity for extended durations.
+   The discrete switched model structure and its observable guard condition:
+
+$$
+G(k) = \phi_g^T(k) \theta_{NO_x} \le 0
+$$
+
+   provide an instantaneous measure of distance to catalyst saturation. A closed-loop dosing policy can exploit this boundary to formulate a bilevel optimization problem that minimizes urea consumption while maximizing NOx reduction:
+
+$$
+u_2^*(k) = \arg\min_{u_2(k) \ge 0} \left\{ u_2(k) \;\Big|\; -\delta \le G(k+1) \le 0, \quad \bar{\eta}_F(k+1) = \max_{u_2 \ge 0} \bar{\eta}_F(k+1) \right\}
+$$
+
+   where $\delta > 0$ defines a narrow near-saturation operating band. Maintaining catalyst storage within this boundary ($-\delta \le G \le 0$) maximizes NOx reduction efficiency during aggressive transients while strictly preventing tailpipe ammonia slip. This allows for more aggressive dosing strategies while maintaining safety margins, and simultaneously generates richer near-saturation operating data for aging diagnostics by keeping the catalyst closer to capacity for extended durations.

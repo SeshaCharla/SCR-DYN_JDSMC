@@ -11,7 +11,7 @@ model that is linear in parameters.
 Taylor expansion of the Arrhenius form $k = A\exp(-E/RT)$, which yields a polynomial in $T$ for small perturbations
 about a reference temperature.
 
-For numerical stability, the operating range $[T_{min}, T_{max}]$ is mapped to $[-1,1]$ using Chebyshev polynomials.
+For numerical stability \cite{press2003numerical}, the operating range $[T_{min}, T_{max}]$ is mapped to $[-1,1]$ using Chebyshev polynomials \cite{trefethen2019approximation}.
 Let $T_0 = (T_{max}+T_{min})/2$ and $T_r = (T_{max}-T_{min})/2$:
 \begin{align}
     \phi_1 (k) &= \bm{ \frac{T-T_0}{T_r} & 1}

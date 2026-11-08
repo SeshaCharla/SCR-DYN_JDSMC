@@ -23,6 +23,7 @@ possible envelope over the data. This is a linear program:
 \end{align}
 where $\Phi_{\sat} = \lrb{\phi_{\sat}(1), \ldots, \phi_{\sat}(N{-}1)}^T$ and
 $H = \lrb{\eta(2), \ldots, \eta(N)}^T$.
+Assuming the one-sided model structure error $\varepsilon_\eta(k) = \eta_{\sat}(k) - \eta(k) \ge 0$ follows a half-normal distribution \cite{byers2014half}, the linear program~(\ref{eqn::sat_lp}) corresponds to the maximum likelihood estimator \cite{942636} of the envelope parameters.
 
 The operating temperature range is partitioned into two zones to capture the non-monotone dependence of
 $k_{scr}\,\Gamma$ on $T$. Each zone has its own $\theta_{\sat}$.
