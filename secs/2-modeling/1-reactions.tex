@@ -17,8 +17,11 @@ $\nitrogen$ selectivity (valid for $T > 225\,{}^\circ\text{C}$).
 \itbf{$A_4$:} The Eley-Rideal mechanism governs the standard SCR reaction: gaseous $\nox$ reacts with surface-adsorbed
 $\ammonia$.
 
-\itbf{$A_5$:} Mass transfer is neglected; the catalyst kinetics are reaction-controlled, as the standard SCR reaction
-rate exceeds the exhaust fluid flow rate.
+\itbf{$A_5$:} The sensor sampling period is an integer multiple of the residence time:
+\begin{align}
+    t_s = n \tau, \qquad n \in \mathbb{Z}^+,\; n > 1
+\end{align}
+where $t_s$ is the sensor sampling period, $\tau$ is the residence time, and $n$ is a positive integer.
 
 \itbf{$A_6$:} The SCR-ASC chamber is modelled as a plug-flow reactor; reaction rates within each residence time are
 governed by inlet gas-phase concentrations.

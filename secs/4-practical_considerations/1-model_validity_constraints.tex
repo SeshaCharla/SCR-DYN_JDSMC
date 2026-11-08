@@ -1,0 +1,60 @@
+\subsection{State and Input Constraints for Model Validity \label{sec::model_validity_constraints}}
+
+Several assumptions ($A_1$ to $A_9$) underpin the discrete SETNARX model to reduce mathematical complexity while
+preserving identifiability. These assumptions restrict model validity to specific operating regions.
+
+\subsubsection{Operating Temperature Range}
+The polynomial approximations of the exponential Arrhenius rate constants and the surface void concentration $\Gamma(T)$
+are valid only within bounded temperature intervals $[T_{\min}, T_{\max}]$ (Table~\ref{tab::temp_ranges}):
+
+\begin{table}[!ht]
+    \centering
+    \caption{Operating Temperature Ranges for Model Validity}
+    \label{tab::temp_ranges}
+    \begin{tabular}{l c}
+        \hline \hline
+        Dataset / Cycle & Temperature Range ($^\circ\text{C}$) \\
+        \hline \hline
+        RMC & 250--350 \\
+        Hot-FTP / Truck & 200--300 \\
+        Cold-FTP (lower zone) & $< 200$ \\
+        \hline \hline
+    \end{tabular}
+\end{table}
+Extrapolation beyond the fitted interval leads to severe model mismatch because the true rate constants follow
+exponential Arrhenius behavior $k(T) = A \exp\lr{-E_a / (R T)}$. Furthermore, parameter estimates are specific to the
+thermal regime and do not generalize across distinct operating profiles. The temperature basis can be partitioned into multiple zones for expanding the model's validity range.
+
+\subsubsection{Residence Time and Flow Rate Bounds}
+The discrete model formulation requires the sensor sampling interval $t_s$ to span at least one complete residence time
+($n = t_s / \tau > 1$). If this condition is violated, intra-sample integration of the plug-flow transport equations
+fails because the state is sampled before a full volume exchange occurs.
+
+Since the residence time is inversely proportional to exhaust mass flow:
+\begin{align}
+    \tau = \frac{\tau_0}{F}, \qquad \tau_0 = V_{scr} \rho_0
+\end{align}
+the condition $n > 1$ imposes a strict lower bound on the mass flow rate:
+\begin{align}
+    n = \frac{t_s}{\tau} = \frac{t_s F}{\tau_0} > 1 \implies \boxed{F > \frac{\tau_0}{t_s}} \label{eqn::flow_lower_bound}
+\end{align}
+For an SCR-ASC chamber volume $V_{scr} \approx 2.5 \times 10^{-2}\,\text{m}^3$ and exhaust gas density
+$\rho_0 \approx 1.2\,\text{kg/m}^3$ at $250\,{}^\circ\text{C}$, the characteristic mass constant is
+$\tau_0 \approx 30\,\text{g}$. At a sampling interval of $t_s = 1\,\text{s}$, this condition requires $F > 30\,\text{g/s}$
+($1.8\,\text{kg/min}$).
+Samples below this threshold, as well as near-zero flow conditions where flow-normalized variables $u_{1F} = u_1 / F$ and
+$u_{2F} = u_2 / F$ encounter numerical singularities, must be removed.
+
+At the opposite extreme, exceptionally high flow rates create a hydrodynamic ceiling on $\nox$ conversion efficiency.
+When exhaust velocity is very high, the shortened residence time limits the contact duration between gaseous $\nox$ and
+the catalyst surface, capping conversion regardless of available ammonia storage. This operational regime can mimic
+catalyst saturation and is handled by the switching model structure.
+
+\subsubsection{Non-Negative Reduction and Reaction Selectivity}
+The formulation assumes non-negative $\nox$ reduction across each sampling step:
+\begin{align}
+    \eta(k) = u_1(k-1) - x_1(k) \ge 0 \label{eqn::eta_nonnegative}
+\end{align}
+This requires that net $\nox$ production from ammonia oxidation (AMOX) side reactions remains negligible compared to
+$\nox$ consumption by selective catalytic reduction. This condition holds for temperatures above $225\,{}^\circ\text{C}$,
+where nitrogen selectivity of the oxidation reaction approaches $100\%$.

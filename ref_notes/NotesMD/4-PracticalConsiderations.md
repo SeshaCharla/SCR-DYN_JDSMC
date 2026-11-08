@@ -1,141 +1,150 @@
-# Practical Implementation Considerations
+# Practical Considerations
 
 > Practical constraints, sensor effects, and preprocessing requirements for implementing the NOx dynamic model.  
-> Builds on [NOx_Dynamic_Model_Derivation.md](NOx_Dynamic_Model_Derivation.md) and [System_Identification.md](System_Identification.md).  
+> Builds on [2-NOx_Dynamic_Model_Derivation.md](2-NOx_Dynamic_Model_Derivation.md) and [3-System_Identification.md](3-System_Identification.md).  
 > Source: Thesis Chapters 2, 3, 4, 5.
 
 ---
 
-## 1. NOx sensor cross-sensitivity
+Two categories of practical considerations affect model validity and estimation performance when the identification and diagnostic algorithms are applied to real-world data:
 
-Commercial NOx sensors are cross-sensitive to tailpipe ammonia:
+1. State and input constraints arising from the physical modeling assumptions.
+2. Sensor uncertainties, primarily commercial NOx sensor cross-sensitivity to tailpipe ammonia, sensor bias, and sampling rate limitations.
+
+This document formalizes the consequences of these considerations on model validity, establishes the feasibility bounds required for identification, and discusses numerical implementation.
+
+---
+
+## 1. State and Input Constraints for Model Validity
+
+Several assumptions ($A_1$ to $A_9$) underpin the discrete SETNARX model to reduce mathematical complexity while preserving identifiability. These assumptions restrict model validity to specific operating regions.
+
+### 1a. Operating temperature range
+
+The polynomial approximations of the exponential Arrhenius rate constants and the surface void concentration $\Gamma(T)$ are valid only within bounded temperature intervals $[T_{min}, T_{max}]$:
+
+- RMC cycles: $250\text{ to } 350^\circ\text{C}$
+- Hot-FTP cycles and truck operation: $200\text{ to } 300^\circ\text{C}$
+- Cold-FTP cycles (lower zone): temperatures below $200^\circ\text{C}$
+
+Extrapolation beyond the fitted interval leads to severe model mismatch because the true rate constants follow exponential Arrhenius behavior $k(T) = A \exp(-E_a / (R T))$. Furthermore, parameter estimates are specific to the thermal regime and do not generalize across distinct operating profiles.
+
+The temperature basis is partitioned into two zones for saturated parameter estimation. This partitioning is necessary because the saturated reduction rate depends on the product $k_{scr}(T) \Gamma(T)$. As temperature increases, the reaction rate constant $k_{scr}(T)$ increases monotonically, whereas the total ammonia storage capacity $\Gamma(T)$ decreases monotonically. Their product exhibits an inflection that a single quadratic Chebyshev polynomial cannot accommodate across the full operating range.
+
+### 1b. Residence time and flow rate bounds
+
+The discrete model formulation requires the sensor sampling interval $t_s$ to span at least one complete residence time ($n = t_s / \tau > 1$). If this condition is violated, intra-sample integration of the plug-flow transport equations fails because the state is sampled before a full volume exchange occurs.
+
+Since the residence time is inversely proportional to exhaust mass flow:
 
 $$
-y_1(k) = x_1(k) + \varepsilon_\chi(k), \qquad \varepsilon_\chi(k) = \chi(T(k)) \cdot [\text{NH}_3]^{out}(k) \ge 0
+\tau = \frac{\tau_0}{F}, \qquad \tau_0 = V_{scr} \rho_0
 $$
 
-The error is non-negative and directional: the sensor always over-reports NOx when ammonia is present. The measured NOx reduction under-estimates the true value: $\eta_y(k) = \eta(k) - \varepsilon_\chi(k) \le \eta(k)$.
+the condition $n > 1$ imposes a strict lower bound on the mass flow rate:
 
-**Effect on $\theta_{sat}$ (LP):** The bounding condition $\eta_{sat} \ge \eta \ge \eta_y$ is preserved. LP remains feasible. Cross-sensitivity adds a bias to $\theta_{sat}$ (the component of $\varepsilon_\chi$ with the same temperature basis gets absorbed), reducing aged/degreened separation but preserving the directional trend.
+$$
+n = \frac{t_s}{\tau} = \frac{t_s F}{\tau_0} > 1 \implies \boxed{F > \frac{\tau_0}{t_s}}
+$$
 
-**Effect on $\theta_{NO_x}$ (LS):** The backward difference in the unsaturated regressor amplifies both sensor noise and cross-sensitivity. Works on test-cell data (repeatable drive cycles give similar $\varepsilon_\chi$ profiles across runs) but is inconclusive on truck data.
+For an SCR-ASC chamber volume $V_{scr} \approx 2.5 \times 10^{-2}\ \text{m}^3$ and exhaust gas density $\rho_0 \approx 1.2\ \text{kg/m}^3$ at $250^\circ\text{C}$, the characteristic mass constant is $\tau_0 \approx 30\ \text{g}$. At a sampling interval of $t_s = 1\ \text{s}$, this condition requires $F > 30\ \text{g/s}$ ($1.8\ \text{kg/min}$). Samples below this threshold, as well as near-zero flow conditions where flow-normalized variables $u_{1F} = u_1 / F$ and $u_{2F} = u_2 / F$ encounter numerical singularities, must be removed.
 
-**Decision:** Tailpipe NH$_3$ measurements are unavailable on commercial vehicles. Cross-sensitivity is therefore treated as an unknown bounded disturbance rather than being estimated and corrected.
+At the opposite extreme, exceptionally high flow rates create a hydrodynamic ceiling on NOx conversion efficiency. When exhaust velocity is very high, the shortened residence time limits the contact duration between gaseous NOx and the catalyst surface, capping conversion regardless of available ammonia storage. This operational regime can mimic catalyst saturation and is handled by the switching model structure.
 
----
+### 1c. Non-negative reduction and reaction selectivity
 
-## 2. Sensor bias and drift
+The formulation assumes non-negative NOx reduction across each sampling step:
 
-FTIR reference sensors have a time-varying bias $b(t) = b_1\,t + b_0$. Estimated from the start and tail segments of the data. Finding: drift $b_1$ is negligible compared to offset $b_0$.
+$$
+\eta(k) = u_1(k-1) - x_1(k) \ge 0
+$$
 
-Truck data has **no FTIR and no NH$_3$ sensor**, so bias correction and cross-sensitivity estimation are infeasible on trucks.
-
----
-
-## 3. Temperature range bounding
-
-The polynomial rate-constant models have bounded validity. Data must be clipped to the operating range before estimation:
-
-| Test | Temperature range |
-|------|-------------------|
-| RMC | 250--350 $°$C |
-| hot-FTP, truck | 200--300 $°$C |
-
-The linear Arrhenius approximation is valid $\pm 50°$C around $T_0 = 250°$C; the quadratic extends validity. Parameters do not generalize across thermal profiles. No extrapolation beyond the fitted window.
-
-The temperature range is partitioned into two zones for $\theta_{sat}$ because $k_{scr} \cdot \Gamma$ has opposing monotonicity (k_{scr} increases, $\Gamma$ decreases with $T$), creating an inflection that a single polynomial cannot capture.
+This requires that net NOx production from ammonia oxidation (AMOX) side reactions remains negligible compared to NOx consumption by selective catalytic reduction. This condition holds for temperatures above $225^\circ\text{C}$, where nitrogen selectivity of the oxidation reaction approaches $100\%$.
 
 ---
 
-## 4. Flow rate constraints
+## 2. NOx sensor cross-sensitivity to tailpipe ammonia
 
-The urea model $[\text{NH}_3]^{in} = \nu_u\,u_2/F$ has a reciprocal singularity at $F = 0$. Samples near zero flow must be excluded.
+Commercial NOx sensors are sensitive to ammonia in the gas mixture along with NOx. This induces a non-negative directional error in the measured tailpipe NOx concentration $y_1(k)$:
 
-High flow creates a **virtual ceiling** on $\eta$ (reduced residence time limits NOx reduction) that is indistinguishable from catalyst saturation. This is a potential false positive for mode detection.
+$$
+y_1(k) = x_1(k) + \varepsilon_\chi(k)
+$$
 
----
+where the cross-sensitivity disturbance $\varepsilon_\chi(k)$ is modeled as:
 
-## 5. Sampling and residence time
+$$
+\varepsilon_\chi(k) = \chi(T(k)) [\text{NH}_3]^{out}(k) \ge 0
+$$
 
-| Platform | Sampling rate | Mode residence time |
-|----------|---------------|---------------------|
-| Test cell | 5 Hz ($t_s = 0.2$ s) | ~0.07 s |
-| Truck | 1 Hz ($t_s = 1$ s) | ~0.07 s |
+Here $\chi(T) \ge 0$ is a temperature-dependent cross-sensitivity coefficient. The corresponding apparent NOx reduction calculated from sensor measurements is:
 
-The model assumes an integer number of residence times per sample ($n = t_s/\tau$). Non-integer residuals are absorbed into model structure error. Assumption A9 ($T(k) \approx T(k{-}1)$) requires temperature to change slowly relative to the sampling period.
+$$
+\eta_\chi(k) = u_1(k-1) - y_1(k) = \eta(k) - \varepsilon_\chi(k) \le \eta(k)
+$$
 
-Test-cell data is decimated from 5 Hz to 1 Hz to match truck sampling. Upsampling truck data is not possible (unrecoverable high-frequency content).
+Because the inlet sensor is placed upstream of the urea dosing unit, the inlet concentration measurement $u_1$ is unaffected by ammonia cross-sensitivity. Consequently, sensor-derived reduction $\eta_\chi(k)$ always underestimates the true physical reduction $\eta(k)$.
 
----
+In flow-scaled coordinates $\bar{\eta}_F(k) = \frac{F(k-1)}{u_1(k-1)} \eta(k)$, the apparent reduction becomes:
 
-## 6. Data preprocessing pipeline
+$$
+\bar{\eta}_{F,\chi}(k) = \frac{F(k-1)}{u_1(k-1)} \eta_\chi(k) = \bar{\eta}_F(k) - \underbrace{\frac{F(k-1)}{u_1(k-1)} \varepsilon_\chi(k)}_{\varepsilon_{\bar{\eta}_F}(k)} \le \bar{\eta}_F(k)
+$$
 
-1. **Unit conversion:** concentrations to $10^{-3}$ mol/m$^3$ (ppm $\to$ mol/m$^3$ requires gas temperature), $T$ offset by +200°C, $F$ scaled by $\times 10$ g/s.
-2. **NaN filtering:** remove missing samples (common in truck data).
-3. **Temperature clipping:** restrict to the operating window (Section 3).
-4. **Decimation:** test-cell 5 Hz $\to$ 1 Hz.
-5. **Smoothing:** non-causal 7th-order Chebyshev filter, 0--0.1 Hz passband. Truck gaps $< 1$ min bridged by linear interpolation before smoothing.
-6. **Drive segment generation:** truck data split into contiguous intervals without breaks (not aligned to engine on/off cycles).
-7. **Derived signals:** $\eta(k) = u_1(k{-}1) - x_1(k)$, $u_{2F} = u_2/F$, $u_{1F} = u_1/F$, $\bar{\eta}_F = \eta/u_{1F}(k{-}1)$. Note the one-sample delay convention in $\eta$.
+where $\varepsilon_{\bar{\eta}_F}(k) \ge 0$ is the non-negative directional disturbance in flow-scaled space.
 
----
+### 2a. Preservation of the saturated bounding condition for segment detection
 
-## 7. Minimum data requirements
+The directional nature of the cross-sensitivity error preserves the physical upper bound provided by the saturated model response $\eta_{sat}(k)$:
 
-The LP for $\theta_{sat}$ **fails if the data lacks saturated regions**: the LP then fits the maximum observed $\sigma$ as if it were $\Gamma$, producing biased estimates.
+$$
+\eta_{sat}(k) \ge \eta(k) = \eta_\chi(k) + \varepsilon_\chi(k) \ge \eta_\chi(k)
+$$
 
-For asymptotic MLE/Wald test validity, a minimum number of near-saturation samples is required:
-- $N_{sat} \ge 150$ (120 for Truck C) per segment
-- Segments with fewer saturated samples are pruned
+Because $\eta_{sat}(k) \ge \eta_\chi(k)$ holds unconditionally, the linear programming (LP) problem for saturated parameter estimation remains feasible under cross-sensitivity. The constraint envelope continues to enclose all measured data points.
 
-More saturation data $\to$ better parameter estimates. RMC tests have ~20% saturated data; hot-FTP has ~30%.
+For catalyst mode detection, the near-saturation classification criterion is:
 
----
+$$
+|\hat{\eta}_{sat}(k) - \eta_\chi(k)| \le \epsilon_{sat}
+$$
 
-## 8. Numerical issues
+The threshold $\epsilon_{sat}$ is adjusted upward to absorb cross-sensitivity variations along with nominal prediction error variance.
 
-- **Backward-difference noise amplification:** the unsaturated regressor $\phi_{NO_x}$ contains a backward difference of the output, amplifying sensor noise. The saturated model avoids this entirely.
-- **Signal ratio noise:** regressors are constructed to cancel unnecessary $u_1/F$ ratios (avoid multiplying and dividing the same measured signal).
-- **Chebyshev conditioning:** mapping $T \to [-1,1]$ via Chebyshev polynomials instead of monomials prevents ill-conditioning in the temperature basis.
-- **1/F singularity:** exclude $F \approx 0$ samples.
-- **Max-min clipping:** simulation must enforce $\eta(k{+}1) = \max\{0, \min\{f_\sigma, f_\Gamma\}\}$ and also $x_1(k{+}1) = \max\{0, u_1(k) - \eta(k{+}1)\}$ to handle the case where potential reduction exceeds inlet NOx.
+### 2b. Effect on Parameter estimation
 
----
+Although feasibility is preserved, cross-sensitivity introduces a systematic bias into parameter estimates of the saturated model. Decomposing the disturbance into a component spanned by the saturated regressor basis and an orthogonal residual yields:
 
-## 9. Chebyshev polynomial order
+$$
+\varepsilon_\chi(T) = \phi_{sat}^T(T) \theta_{\varepsilon_\chi} + \Delta\varepsilon_\chi
+$$
 
-- $\phi_1$ (linear): individual rate constants ($k_{ads}$, $k_{od}$, $k_{scr}$), which are nearly linear in $T$ over the operating range.
-- $\phi_2$ (quadratic): products involving $\Gamma$ ($k_{scr/ads} \cdot \Gamma$, $k_{scr} \cdot \Gamma$), which exhibit an inflection due to opposing monotonicity.
+In the LP formulation, the cost function absorbs the aligned component:
 
----
+$$
+J(\theta_{sat}) = \sum_{k=0}^{N-1} \left( \phi_{sat}^T(k) (\theta_{sat} + \theta_{\varepsilon_\chi}) - \eta_\chi(k) \right)
+$$
 
-## 10. Drive cycle considerations
+As a result, the estimated parameter vector becomes:
 
-| Cycle | Characteristics | Saturated data |
-|-------|----------------|----------------|
-| RMC | Highest temperatures, repeatable | ~20% |
-| hot-FTP | Moderate temperatures, repeatable | ~30% |
-| cold-FTP | Low temperatures, repeatable | minimal |
-| Truck | 200--300°C, non-repeatable segments | $\le 10\%$ |
+$$
+\hat{\theta}_{sat} \approx \theta_{sat} + \theta_{\varepsilon_\chi}
+$$
 
-Test-cell cycle repeatability means cross-sensitivity error profiles are similar across runs, which inflates unsaturated-model detector performance. This is an artifact not reproducible on truck data.
+Thus, the cross-sensitivity error introduces a systematic directional bias into the parameter estimates of the saturated model.
 
-Truck segments are non-repeatable, unbounded length, and have no engine on/off alignment. No ground-truth aging measurement exists for truck data.
+For the unsaturated model, the regression output $y_{NO_x}(k)$ contains a backward difference of the measured state:
 
----
+$$
+y_{NO_x}(k) = \bar{\eta}_F(k) - \bar{\eta}_F(k-1)
+$$
 
-## 11. Practical thresholds
+Under sensor cross-sensitivity, the measured regression output becomes:
 
-| Parameter | Value | Basis |
-|-----------|-------|-------|
-| $\varepsilon_{sat}$ | $2.5 \times 10^{-3}$ mol/m$^3$ | Prediction error variance |
-| $\beta_{hFTP}$ | 4.00 | Empirical (Wald test threshold) |
-| $\beta_{RMC}$ | 10.00 | Empirical |
-| $\beta_{truck}$ | 250 | Empirical |
-| $N_{sat}^{min}$ | 150 | Asymptotic MLE validity |
+$$
+y_{NO_x, \chi}(k) = \bar{\eta}_{F,\chi}(k) - \bar{\eta}_{F,\chi}(k-1) = y_{NO_x}(k) - \Delta\varepsilon_{\bar{\eta}_F}(k)
+$$
 
-All thresholds are dataset-specific. Recalibrate empirically (bootstrap/Monte Carlo) for new fleets; asymptotic $\chi^2$ guarantees require large $N_{sat}$.
+where $\Delta\varepsilon_{\bar{\eta}_F}(k) = \varepsilon_{\bar{\eta}_F}(k) - \varepsilon_{\bar{\eta}_F}(k-1)$. This differencing operation amplifies both high-frequency sensor noise and rapid cross-sensitivity transients, losing the directionality of the error. While repeatable drive cycles in a test cell permit consistent identification, parameter estimates for the unsaturated model exhibit bidirectional uncertainty under transient conditions. Because production vehicles lack tailpipe ammonia sensors, $\varepsilon_\chi$ cannot be measured directly, this can be treated as an unknown bounded disturbance.
 
 ---
-
-*Compiled for the SCR-dynamics JDSMC publication.*

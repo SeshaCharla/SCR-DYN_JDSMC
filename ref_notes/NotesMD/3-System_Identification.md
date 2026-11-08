@@ -56,10 +56,10 @@ Bounded $\eta$ plots (saturated ceiling as tight envelope over actual data):
 With $\hat{\theta}_{sat}$ estimated, the saturated response $\hat{\eta}_{sat}(k) = \phi_{sat}^T(k)\,\hat{\theta}_{sat}$ is computed for each time step. A data point is classified as near-saturated if:
 
 $$
-|\hat{\eta}_{sat}(k) - \eta(k)| \le \varepsilon_{sat} \implies \text{saturated operation}
+|\hat{\eta}_{sat}(k) - \eta(k)| \le \epsilon_{sat} \implies \text{saturated operation}
 $$
 
-The threshold $\varepsilon_{sat}$ is chosen from the prediction error variance ($\varepsilon_{sat} = 2.5 \times 10^{-3}\;\text{mol/m}^3$ for the test-cell dataset). The saturated response depends only on $u_1$, $F$, $T$ (not on the previous state or urea dosing), so it can be evaluated without simulation.
+The threshold $\epsilon_{sat}$ is chosen from the prediction error variance ($\epsilon_{sat} = 2.5 \times 10^{-3}\;\text{mol/m}^3$ for the test-cell dataset). The saturated response depends only on $u_1$, $F$, $T$ (not on the previous state or urea dosing), so it can be evaluated without simulation.
 
 ![Catalyst mode detection for DG RMC](../Thesis/figs/5-sat_detect/3_parm_ID/SatDetect_dg_rmc_1_FTIR.png)
 
