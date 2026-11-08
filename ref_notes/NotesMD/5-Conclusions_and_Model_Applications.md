@@ -33,7 +33,7 @@ $$
 T_w = (\hat{\theta}_{sat} - \theta_{sat}^{dg})^T I(\hat{\theta}_{sat}) (\hat{\theta}_{sat} - \theta_{sat}^{dg}) > \beta
 $$
 
-   enables robust on-board aging diagnostics using standard production sensors, without requiring tailpipe ammonia instrumentation. The aging factor profiles evaluated with reference FTIR measurements (`fig8_aging_factor_ssd.eps`) and commercial NOx sensors (`fig9_aging_factor_iod.eps`) confirm consistent separation between degreened and aged catalysts across temperature.
+   enables robust on-board aging diagnostics using standard production sensors, without requiring tailpipe ammonia instrumentation [charla2026modelling]. The aging factor profiles evaluated with reference FTIR measurements (`fig8_aging_factor_ssd.eps`) and commercial NOx sensors (`fig9_aging_factor_iod.eps`) confirm consistent separation between degreened and aged catalysts across temperature.
 
 2. Closed-loop urea dosing control:
    The discrete switched model structure and its observable guard condition:

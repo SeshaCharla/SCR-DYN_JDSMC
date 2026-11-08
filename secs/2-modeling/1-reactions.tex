@@ -14,7 +14,7 @@ significantly affect tailpipe concentrations.
 $\nitrogen$ selectivity (valid for $T > 225\,{}^\circ\text{C}$) \cite{jain2023diagnostics}.
 
 \itbf{$A_4$:} The Eley-Rideal mechanism governs the standard SCR reaction: gaseous $\nox$ reacts with surface-adsorbed
-$\ammonia$ \cite{prins2018eley, nova2014urea}.
+$\ammonia$ \cite{prins2018eley, ciardelli2004scr, nova2014urea}.
 
 \itbf{$A_5$:} The sensor sampling period is an integer multiple of the residence time:
 \begin{align}
@@ -49,7 +49,7 @@ $\ammonia$:
     - \underbrace{\lr{k_{des} + k_{scr}\,\con{\nox}^{in} + k_{oxi}}\,\con{\ammonia}^{ads}}_{\text{desorption + SCR + oxidation}}
     \label{eqn::nh3_ads_rate}
 \end{multline}
-where $\Gamma$ and $\con{\ammonia}^{ads}$ are surface concentrations ($mol/m^2$), while the remaining quantities are
+where $\Gamma$ is the maximum surface concentration of adsorption sites ($mol/m^2$) \cite{joo2008study} and $\con{\ammonia}^{ads}$ is the adsorbed ammonia surface concentration, while the remaining quantities are
 volumetric concentrations ($mol/m^3$). The conversion between surface and volumetric domains is given by the
 surface-to-volume ratio $k_{s2v} = A_{scr}/V$ ($m^{-1}$). The volumetric $\nox$ consumption rate involves only the SCR
 reaction:
