@@ -13,13 +13,14 @@ channels are densely arranged to form the brick structure. Multiple SCR catalyst
 canister (Figure~\ref{fig::aftertreatment_system}), with the ASC brick positioned downstream. The placement and flow
 distribution of these components are key design variables.
 %============================================================
-\begin{figure}[tbp]
+\begin{figure}[t]
     \centering
-    \includegraphics[width=\figWidth]{./figs/1-intro/SCR-ASC_chamber.png}
+    \includegraphics[width=0.7\columnwidth]{./figs/1-intro/SCR-ASC_chamber.png}
     \caption{Diesel Aftertreatment System}
     \label{fig::aftertreatment_system}
 \end{figure}
 % ============================================================
+
 The primary function of the SCR system is to convert engine-out $\nox$ into nitrogen and water using ammonia derived
 from urea dosing, which is adsorbed onto the catalyst. Regulation of this catalytic reduction process aims to minimize
 ammonia slip in tailpipe exhaust by two approaches. The first approach employs feedback control, adjusting urea dosing
@@ -27,19 +28,20 @@ based on $\nox$ concentrations at the SCR inlet and tailpipe. The second approac
 oxidizes excess ammonia at the end of the SCR bed (Figure~\ref{fig::exhaust_scheme}). Thus, the overall SCR-ASC system involves a complex network of chemical reactions both on the SCR and ASC beds and in the chamber, including:
 % ============================================================
 \noindent
-\begin{minipage}{0.49\textwidth}
-    $\urea \, ^{(liquid)} \longrightarrow \urea^* + x \water$                       \hfill [Evaporation]                   \\
-    $\urea^* \longrightarrow  \hnco + \ammonia$                                     \hfill [Urea decomposition]            \\
-    $\hnco + \water \longrightarrow \ammonia + \cotwo$                              \hfill [Isocyanic acid hydrolysis]     \\
-    $\ammonia + \Theta_{free} \leftrightharpoons \ammonia(ads)$                     \hfill [Ammonia Adsorption/Desorption] \\
-    $4 \ammonia ^{ads} + 4 \nitrox + \oxygen \longrightarrow 4 \nitrogen + 6 \water$ \hfill [Standard SCR reaction]         \\
-    $2 \ammonia ^{ads} +  \nitrox + \notwo \longrightarrow 2 \nitrogen + 3 \water$   \hfill [Fast SCR reaction]             \\
-    $4 \ammonia ^{ads}+ 3\notwo \longrightarrow 3.5 \nitrogen + 6 \water$           \hfill [Slow SCR reaction]             \\
-    $4 \ammonia + 3 \oxygen \longrightarrow 2 \nitrogen + 6 \water$                 \hfill [AMOX with/without ASC]         \\
+\begin{minipage}{\columnwidth}
+\footnotesize
+    $\urea \, ^{(liquid)} \longrightarrow \urea^* + x \water$                       \hfill [Evaporation]                   \\[-1.5pt]
+    $\urea^* \longrightarrow  \hnco + \ammonia$                                     \hfill [Urea decomposition]            \\[-1.5pt]
+    $\hnco + \water \longrightarrow \ammonia + \cotwo$                              \hfill [Isocyanic acid hydrolysis]     \\[-1.5pt]
+    $\ammonia + \Theta_{free} \leftrightharpoons \ammonia(ads)$                     \hfill [Ammonia Adsorption/Desorption] \\[-1.5pt]
+    $4 \ammonia ^{ads} + 4 \nitrox + \oxygen \longrightarrow 4 \nitrogen + 6 \water$ \hfill [Standard SCR reaction]         \\[-1.5pt]
+    $2 \ammonia ^{ads} +  \nitrox + \notwo \longrightarrow 2 \nitrogen + 3 \water$   \hfill [Fast SCR reaction]             \\[-1.5pt]
+    $4 \ammonia ^{ads}+ 3\notwo \longrightarrow 3.5 \nitrogen + 6 \water$           \hfill [Slow SCR reaction]             \\[-1.5pt]
+    $4 \ammonia + 3 \oxygen \longrightarrow 2 \nitrogen + 6 \water$                 \hfill [AMOX with/without ASC]         \\[-1.5pt]
     $2 \nitrox + \oxygen \longrightarrow 2 \notwo$                                  \hfill [NO oxidation]                  \\
 \end{minipage}
 % ============================================================
-\begin{figure}[tbp]
+\begin{figure}[!ht]
     \centering
     \includegraphics[width=\figWidth]{./figs/1-intro/SCR-ASC_model.png}
     \caption{Schematic of the SCR-ASC System}
