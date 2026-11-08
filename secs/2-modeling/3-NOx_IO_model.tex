@@ -25,8 +25,8 @@ Rewrite the unbounded surface dynamics~(\ref{eqn::sigma_dynamics}) compactly as:
 \end{align}
 where
 \begin{align}
-    \gamma_{proc}(k) &= 1 - t_s\lr{k_{ads}(k)\,\con{\ammonia}^{in}(k) + k_{scr}(k)\,u_1(k) + k_{od}(k)}
-    \label{eqn::gamma_proc}
+    \gamma_{proc}(k) &= 1 - t_s \Bigl[ k_{ads}(k)\con{\ammonia}^{in}(k) \nonumber \\
+                     &\qquad\qquad + k_{scr}(k) u_1(k) + k_{od}(k) \Bigr] \label{eqn::gamma_proc}
 \end{align}
 collects all terms that act on the current surface state. Substituting~(\ref{eqn::sigma_elim}) at times $k$ and
 $k{-}1$ into~(\ref{eqn::sigma_compact}) eliminates $\sigma$ entirely:
@@ -35,9 +35,8 @@ $k{-}1$ into~(\ref{eqn::sigma_compact}) eliminates $\sigma$ entirely:
                             \lrb{\frac{u_1(k)}{u_1(k{-}1)}}
                             \lrb{\frac{k_{scr}(k)}{k_{scr}(k{-}1)}}
                             \gamma_{proc}(k{-}1) \notag \\
-        &+ t_s\, k_{s2v}\, \Gamma\, \tau(k)\, u_1(k)\, \con{\ammonia}^{in}(k{-}1)\,
-            k_{scr}(k)\, k_{ads}(k{-}1)
-    \label{eqn::f_sigma}
+        &+ t_s k_{s2v} \Gamma \tau(k) u_1(k) \con{\ammonia}^{in}(k{-}1) \notag \\
+        &\quad \times k_{scr}(k) k_{ads}(k{-}1) \label{eqn::f_sigma}
 \end{align}
 This is the unsaturated $\eta$-recursion, expressed entirely in terms of $\eta$ (observable) and the measurable inputs
 $u_1$, $u_2$, $F$, and $T$.
