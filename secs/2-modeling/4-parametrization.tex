@@ -14,9 +14,9 @@ about a reference temperature.
 For numerical stability \cite{press2003numerical}, the operating range $[T_{min}, T_{max}]$ is mapped to $[-1,1]$ using Chebyshev polynomials \cite{trefethen2019approximation}.
 Let $T_0 = (T_{max}+T_{min})/2$ and $T_r = (T_{max}-T_{min})/2$:
 \begin{align}
-    \phi_1 (k) &= \bm{ \frac{T-T_0}{T_r} & 1}
+    \phi_1 (k) &= \bm{ \frac{T-T_0}{T_r} & 1}^T
     \label{eqn::phi_1} \\
-    \phi_2 (k) &= \bm{2\lr{\frac{T-T_0}{T_r}}^2-1 & \frac{T-T_0}{T_r} & 1}
+    \phi_2 (k) &= \bm{2\lr{\frac{T-T_0}{T_r}}^2-1 & \frac{T-T_0}{T_r} & 1}^T
     \label{eqn::phi_2}
 \end{align}
 First-order $\phi_1$ is used for individual rate constants (nearly linear in $T$). Second-order $\phi_2$ is used for
@@ -38,8 +38,9 @@ $u_1(k)\, F(k{-}1) / [u_1(k{-}1)\, F(k)]$. To absorb this, define the \textit{fl
     \bar \eta_F (k) = \frac{F(k{-}1)}{u_1(k{-}1)} \eta(k)
     \label{eqn::eta_bar_def}
 \end{align}
-Multiplying~(\ref{eqn::f_sigma}) by $F(k)/u_1(k)$ converts $\eta \to \bar\eta_F$ on both sides (the ratio prefactor
-becomes unity).
+Multiplying~(\ref{eqn::f_sigma}) by $F(k)/u_1(k)$ converts $\eta \to \bar\eta_F$ on both sides: the ratio prefactor reduces
+to unity, while in the adsorption source term $u_1(k)$ cancels and $F(k)\tau(k) = \tau_0$ (so no $u_1$ factor appears in
+the $\theta_\Gamma$ term below).
 
 The inlet $\ammonia$ concentration follows the urea dosing model~(\ref{eqn::urea_dosing}): $\con{\ammonia}^{in}(k) =
 \nu_u\, u_2(k)/F(k)$, and the total surface site concentration $\Gamma$ is constant over the operating range (it changes
@@ -48,10 +49,10 @@ rate constant with its Chebyshev basis ($k_{ads} = \phi_1^T\theta_{ads}$, $k_{od
 \phi_1^T\theta_{scr}$, $k_{scr/ads}\,\Gamma = \phi_2^T\theta_{scr/ads}$):
 
 \begin{multline}
-    \bar \eta_F (k{+}1) = \bar \eta_F (k) + u_{2F}(k{-}1)\,\phi_2(k{-}1)\, \theta_\Gamma \\
-        - u_{2F}(k{-}1)\, \bar \eta_F (k)\, \phi_1(k{-}1)\, \theta_{\eta_{ads}} \\
-        - \bar \eta_F (k)\, \phi_1(k{-}1)\, \theta_{\eta_{od}} \\
-        - u_1(k{-}1)\, \bar \eta_F (k)\, \phi_1(k{-}1)\, \theta_{\eta_{scr}}
+    \bar \eta_F (k{+}1) = \bar \eta_F (k) + u_{2F}(k{-}1)\,\phi_2^T(k{-}1)\, \theta_\Gamma \\
+        - u_{2F}(k{-}1)\, \bar \eta_F (k)\, \phi_1^T(k{-}1)\, \theta_{\eta_{ads}} \\
+        - \bar \eta_F (k)\, \phi_1^T(k{-}1)\, \theta_{\eta_{od}} \\
+        - u_1(k{-}1)\, \bar \eta_F (k)\, \phi_1^T(k{-}1)\, \theta_{\eta_{scr}}
     \label{eqn::eta_bar_dynamics}
 \end{multline}
 where $u_{2F}(k) = u_2(k)/F(k)$, and the four parameter groups are:
@@ -94,11 +95,11 @@ unsaturated dynamics).
 
 The catalyst remains unsaturated when the net adsorption onto free sites is non-negative.
 In~(\ref{eqn::eta_bar_dynamics}), the adsorption-related terms are
-$u_{2F}\,\phi_2\,\theta_\Gamma - u_{2F}\,\bar\eta_F\,\phi_1\,\theta_{\eta_{ads}}$. Setting this $\geq 0$ and
+$u_{2F}\,\phi_2^T\,\theta_\Gamma - u_{2F}\,\bar\eta_F\,\phi_1^T\,\theta_{\eta_{ads}}$. Setting this $\geq 0$ and
 rearranging into a single inner product:
 \begin{align}
     \underbrace{\bm{ \bar \eta_F(k)\, \phi_1^T(k{-}1)
-                    & \pmb 0 & \pmb 0 & - \phi_2^T(k{-}1) }}_{\phi_g(k)^T}
+                    & \pmb 0 & \pmb 0 & - \phi_2^T(k{-}1) }}_{\phi_g^T(k)}
                     \theta_{\nox} \leq 0
     \label{eqn::guard_condition}
 \end{align}
@@ -113,7 +114,7 @@ Using the guard condition~(\ref{eqn::guard_condition}) and the saturation ceilin
 $G(k) = \phi_g^T(k)\,\theta_{\nox}$. The switched dynamics are:
 \begin{align}
     \bar\eta_F(k{+}1) = \begin{cases}
-        \bar\eta_F(k) + \phi_{\nox}^T\theta_{\nox}
+        \bar\eta_F(k) + \phi_{\nox}^T(k)\,\theta_{\nox}
             & G(k) \leq 0,\; \bar\eta_F > 0 \\[4pt]
         \phi_2^T(k)\, \theta_{\sat}
             & G(k) > 0 \\[4pt]

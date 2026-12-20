@@ -19,7 +19,6 @@ Open items are ranked into four execution tiers while preserving each annotation
 | **7** | Page 4, Sec. 2.2.1 | Sticky Note: beside $A_7$ / Eq. (11) | we should try to motivate this equation by relating sigma to eq. (6) | `[ ]` **[Tier 1]** Show explicitly how Eq. (11) follows from Eqs. (6), (9), and (10) under $A_7$ ($\sigma(k) \approx [\text{NH}_3]^{ads}(k)$) |
 | **6** | Page 4, Sec. 2.2.1 | Highlight: $k_{od}$ in Eq. (11) | we should define k_od (is it k_des + k_oxi?) | `[ ]` **[Tier 1]** Explicitly define $k_{od} = k_{des} + k_{oxi}$ right as Eq. (11) is derived from Eq. (6)/(9) |
 | **8** | Page 4, Sec. 2.2.3 | Highlight: `2` in Eq. (16) | why the 2 in this equation? | `[ ]` **[Tier 1]** Explain stoichiometric factor of 2 (1 mol urea produces 2 mol $\text{NH}_3$) and verify $t_s$ / $r_u$ unit consistency in Eq. (16) |
-| **12** | Page 5, Sec. 2.4.2 | Highlight: $u_{2F}(k-1)\phi_2(k-1)\theta_\Gamma$ in Eq. (30) | isn't there a u1 term missing here? | `[ ]` **[Tier 1]** Show in text that multiplying Eq. (24) by $F(k)/u_1(k)$ cancels $u_1(k)$ and uses $F(k)\tau(k) = \tau_0$ in the $\theta_\Gamma$ term |
 | **13** | Page 6, Sec. 3.1.2 | Highlight: $\Phi_{\text{sat}}\theta_{\text{sat}} \succeq H$ in Eq. (36) | why is this true?  (or how can I see this from the other equations?) | `[ ]` **[Tier 1]** Explain stacking Eq. (25)/Eq. (35) for $k=1\ldots N-1$ to form $\Phi_{\text{sat}}\theta_{\text{sat}} \succeq H$, and resolve $k$ vs. $k+1$ indexing |
 | **14** | Page 6, Sec. 3.1.2 | Sticky Note: beside Figs. 6 and 7 | these figures need to be discussed in the text; we also need to explain what RMC and FTP mean; I would suggest inserting a new section here to fully discuss the results | `[ ]` **[Tier 2]** Decide section reorganization (new Results section vs. Sec. 3 split), define RMC and FTP cycles, and discuss Figs. 6 and 7 |
 | **15** | Page 7, Secs. 3.2 to 3.3.2 | Sticky Note: beside Tables 1 to 3 and Figs. 8 to 11 | all these tables and figures need to be discussed in order in the text | `[ ]` **[Tier 2]** Reference and discuss Table 1, Fig. 8, Table 2, Table 3, Figs. 9 to 11 (and Table 4) sequentially under the `#14` layout |
@@ -31,7 +30,8 @@ Open items are ranked into four execution tiers while preserving each annotation
 | **5** | Page 3, Sec. 1.1 | Highlight: `ceiling` (Sec. 4 roadmap) | ceiling parameters | `[x]` Change `"saturation ceiling"` to `"saturation ceiling parameters"` in `secs/1-intro/0-intro.tex` |
 | **10** | Page 5, Sec. 2.3.2 | Highlight: $(u_1, F, T)$ | include u2 as well | `[x]` Update `(u_1, F, T)` to `(u_1, u_2, F, T)` in `secs/2-modeling/3-NOx_IO_model.tex` |
 | **11** | Page 5, Sec. 2.4.1 | Highlight: `small` | sufficiently small | `[x]` Change `"small perturbations"` to `"sufficiently small perturbations"` in `secs/2-modeling/4-parametrization.tex` |
-| **16** | Page 8, Sec. 4.1.2 | Highlight: $\tau_0 \approx 30\text{ g}$ | it's confusing to me that the time constant has units of mass; please explain | `[x]` **[Tier 3]** Added explicit definition $\tau_0 = V_{scr} \rho_0 \approx 30\text{ g}$ in `secs/4-practical_considerations/1-model_validity_constraints.tex` |
+| **12** | Page 5, Sec. 2.4.2 | Highlight: $u_{2F}(k-1)\phi_2(k-1)\theta_\Gamma$ in Eq. (30) | isn't there a u1 term missing here? | `[x]` **[Tier 1]** Explained $u_1(k)$ cancellation & $F(k)\tau(k)=\tau_0$ in `4-parametrization.tex`, and fixed $\phi_1^T/\phi_2^T$ transposes in Eqs. (27) to (34) |
+| **16** | Page 8, Sec. 4.1.2 | Highlight: $\tau_0 \approx 30\text{ g}$ | it's confusing to me that the time constant has units of mass; please explain | `[x]` **[Tier 3]** Added explicit definition $\tau_0 = V_{scr} \rho_0 \approx 30\text{ g}$~(40) in `secs/4-practical_considerations/1-model_validity_constraints.tex` |
 | **18** | Page 9, Sec. 4.2.2 | Highlight: `directly, this` | directly so this | `[x]` Replace `"directly, this"` with `"directly, so this"` (or `"directly so this"`) in `secs/4-practical_considerations/2-cross_sensitivity.tex` |
 | **19** | Page 11, References | Highlight: `Charla, S.,` in Ref. `[40]` | doesn't this have co-authors? | `[x]` **[Tier 4]** Added co-authors (Peter Meckl and Bin Yao) to `charla2026modelling` in `refs.bib` |
 | **20** | Page 11, References | Sticky Note: beside Ref. `[40]` | should we also cite your PhD thesis? | `[x]` **[Tier 4]** Co-cited PhD thesis (`charla2026board`, Ref. `[27]`) alongside `[40]` in Sec. 5.1 |
@@ -174,7 +174,7 @@ $$\{\text{NH}_3\}^{in}(k) = \underbrace{2 r_u}_{\text{rate}} \times \underbrace{
 $$\bar\eta_F(k+1) = \bar\eta_F(k) + u_{2F}(k-1)\phi_2(k-1)\theta_\Gamma - u_{2F}(k-1)\bar\eta_F(k)\phi_1(k-1)\theta_{\eta_{ads}} - \bar\eta_F(k)\phi_1(k-1)\theta_{\eta_{od}} - u_1(k-1)\bar\eta_F(k)\phi_1(k-1)\theta_{\eta_{scr}}$$
 
 - **Comment:** `isn't there a u1 term missing here?`
-- **TODO:** `[ ]` Add a one-sentence derivation note in `secs/2-modeling/4-parametrization.tex` (lines 41 to 56) showing that multiplying the second term of Eq. (24) by $F(k)/u_1(k)$ cancels $u_1(k)$ and uses $F(k)\tau(k) = \tau_0$, explaining why no $u_1$ factor appears in the $\theta_\Gamma$ term.
+- **TODO:** `[x]` Explained $u_1(k)$ cancellation and $F(k)\tau(k)=\tau_0$ in `secs/2-modeling/4-parametrization.tex` (lines 41 to 43), and standardized $\phi_1^T/\phi_2^T$ column-vector transpose notation across Eqs. (27) to (34).
 
 ### Page 6
 
@@ -218,7 +218,7 @@ $$\bar\eta_F(k+1) = \bar\eta_F(k) + u_{2F}(k-1)\phi_2(k-1)\theta_\Gamma - u_{2F}
 - **Highlighted Text:** $\tau_0 \approx 30\text{ g}$
 - **Context:** *"For an SCR-ASC chamber volume $V_{scr} \approx 2.5 \times 10^{-2}\text{ m}^3$ and exhaust gas density $\rho_0 \approx 1.2\text{ kg/m}^3$ at $250\,{}^\circ\text{C}$ [27], the characteristic mass constant is $\tau_0 \approx 30\text{ g}$."*
 - **Comment:** `it's confusing to me that the time constant has units of mass; please explain`
-- **TODO:** `[x]` Updated line 43 in `secs/4-practical_considerations/1-model_validity_constraints.tex` to state `$\tau_0 = V_{scr} \rho_0 \approx 30\,\text{g}$`. (`0-symb_list.tex` line 52 left untouched for now.)
+- **TODO:** `[x]` Updated lines 35 and 43 in `secs/4-practical_considerations/1-model_validity_constraints.tex` to label Eq. (40) (`eqn::res_time`) and state `$\tau_0 = V_{scr} \rho_0 \approx 30\,\text{g}$~(\ref{eqn::res_time})`. (`0-symb_list.tex` line 52 left untouched for now.)
 
 ### Page 9
 
