@@ -4,11 +4,11 @@
 - **Workspace:** `/home/scharla/GoogleDrive/scharla/ResearchWork/SCR-OBD/Publications/SCR-dynamics_JDSMC`
 - **Target Journal:** ASME Journal of Dynamic Systems, Measurement, and Control (JDSMC)
 - **Branch:** `main`
-- **Baseline Commit:** `23e4214` (`23e42145555b6351b4386e647a3521a57ea2dc95`)
+- **Baseline Commit:** `914738e` (`914738e7fd39403461d46725d1b1cf203150f685`)
 
 ## 1. Executive Summary
 
-Extracted all 20 PDF annotations by Prof. Peter H. Meckl from `reviews/prof_meckl_review_1/SCRdynamics_journal phm edits.pdf` (14 Highlight comments, 6 Sticky Notes across Pages 1 to 9 and 11) into `reviews/prof_meckl_review_1/SCRdynamics_journal_phm_edits_annotations.md` with a checkable `TODO` column and detailed LaTeX source mappings. Prioritized the open items into four tiers by sensitivity, difficulty, and inter-relatability while preserving each annotation's original `#` (`1` through `20`). Executed 10 of 20 items (`#1`, `#2`, `#3`, `#4`, `#5`, `#10`, `#11`, `#18`, `#19`, `#20`), finishing all quick editorial fixes, Tier 4 bibliography updates, and `#2` in Tier 3.
+Extracted all 20 PDF annotations by Prof. Peter H. Meckl from `reviews/prof_meckl_review_1/SCRdynamics_journal phm edits.pdf` (14 Highlight comments, 6 Sticky Notes across Pages 1 to 9 and 11) into `reviews/prof_meckl_review_1/SCRdynamics_journal_phm_edits_annotations.md` with a checkable `TODO` column and detailed LaTeX source mappings. Prioritized the open items into four tiers by sensitivity, difficulty, and inter-relatability while preserving each annotation's original `#` (`1` through `20`). Executed 11 of 20 items (`#1`, `#2`, `#3`, `#4`, `#5`, `#10`, `#11`, `#16`, `#18`, `#19`, `#20`), finishing all quick editorial fixes, Tier 4 bibliography updates, and `#2` and `#16` in Tier 3.
 
 ## 2. Architecture & Review Tracking
 
@@ -20,7 +20,7 @@ Extracted all 20 PDF annotations by Prof. Peter H. Meckl from `reviews/prof_meck
 | Tier | Scope | Status | Open IDs |
 |:---|:---|:---|:---|
 | Tier 4 | Bibliography & thesis citation | Completed (2/2) | None (`#19`, `#20` done) |
-| Tier 3 | Physical & figure clarity | In progress (1/3) | `#16`, `#17` (`#2` done) |
+| Tier 3 | Physical & figure clarity | In progress (2/3) | `#17` (`#2`, `#16` done) |
 | Tier 2 | Sec. 3 structure & float narrative | Open (0/2) | `#14`, `#15` |
 | Tier 1 | Sec. 2/3 math & notation chain | Open (0/6) | `#9`, `#7`, `#6`, `#8`, `#12`, `#13` |
 
@@ -34,7 +34,7 @@ Extracted all 20 PDF annotations by Prof. Peter H. Meckl from `reviews/prof_meck
 3. **Cross-Sensitivity Figure 12 (`#17`):**
    - Visual inspection of `fig::cross_sensitivity` (`figs/4-PractApp/fig3_cross_aged_hftp.eps`, `aged_hftp` test-cell data) shows three traces: `[\text{NO}_\text{x}]^{out}` FTIR (blue), commercial `\text{NO}_\text{x}` sensor (orange/red), and `[\text{NH}_3]^{out}` FTIR (green). During significant tailpipe ammonia slip ($t \approx 650$ to $950\text{ s}$), the orange/red sensor trace rises substantially above the blue FTIR trace (peaking near $0.93$ vs. $0.40\times 10^{-3}\text{ mol/m}^3$ at $t \approx 750\text{ s}$), illustrating $\varepsilon_\chi(k) \ge 0$.
 4. **Characteristic Mass Constant $\tau_0$ (`#16`):**
-   - $\tau_0 = V_{scr}\rho_0 \approx 30\text{ g}$ is the reference exhaust gas mass inside the SCR chamber (`\tau = \tau_0/F`). `secs/0-front-back/0-symb_list.tex` line 52 currently calls $\tau_0$ `"Reference residence time constant"` (source of confusion alongside `"characteristic mass constant"` in Sec. 4.1.2).
+   - $\tau_0 = V_{scr}\rho_0 \approx 30\text{ g}$ is the reference exhaust gas mass inside the SCR chamber (`\tau = \tau_0/F`). Resolved `#16` surgically per user instruction by writing `$\tau_0 = V_{scr} \rho_0 \approx 30\,\text{g}$` on line 43 of `secs/4-practical_considerations/1-model_validity_constraints.tex`, while leaving `secs/0-front-back/0-symb_list.tex` line 52 (`"Reference residence time constant $(V \rho_0)$"`) untouched for now.
 5. **Section 3 Missing Float References (`#14`, `#15`):**
    - Verified via grep that `secs/3-sysID/` currently contains zero `\ref{...}` references to Tables 1 to 4 (`tab::sat_parm_est`, `tab::sat_data_perc`, `tab::results`, `tab::cross_valid`) or Figs. 6 to 11 (`fig::eta_bounds_rmc`, `fig::eta_bounds_hftp`, `fig::cat_mode_det`, `fig::eta_sim_cftp`, `fig::eta_sim_hftp`, `fig::eta_sim_rmc`).
 6. **Section 2/3 Math Chain (`#6`, `#7`, `#8`, `#9`, `#12`, `#13`):**
@@ -46,12 +46,12 @@ Extracted all 20 PDF annotations by Prof. Peter H. Meckl from `reviews/prof_meck
 
 ## 4. Conventions & Workflow Decisions
 
-- **Execution direction:** User chose to resolve remaining open TODOs **from Tier 4 upward** (next up: Tier 3 `#17` and `#16`, then Tier 2, then Tier 1).
+- **Execution direction:** User chose to resolve remaining open TODOs **from Tier 4 upward** (next up: Tier 3 `#17`, then Tier 2, then Tier 1).
 - **LaTeX & prose rules (`agents/AGENTS.md`):** No em dashes (`---`) or en dashes (`--`) as prose punctuation; use `\epsilon_{\sat}` (never `\varepsilon_{\sat}`) for saturation threshold and `\chi` subscripts for cross-sensitivity signals.
 
 ## 5. Build Verification Baseline
 
-- **Verified at commit:** `23e4214`
+- **Verified at commit:** `914738e` *(was `23e4214`)*
 - **Build command:**
 ```bash
 pdflatex -interaction=nonstopmode SCRdynamics_journal.tex
@@ -62,6 +62,6 @@ latexmk -pdf -interaction=nonstopmode SCRdynamics_journal.tex
 
 ## 6. Open Items (Next Execution Queue, Bottom-Up)
 
-1. **Tier 3 remaining (`#17`, `#16`):** Expand Fig. 12 trace explanation in `secs/4-practical_considerations/2-cross_sensitivity.tex`, and clarify $\tau_0 = V_{scr}\rho_0$ mass units in `secs/4-practical_considerations/1-model_validity_constraints.tex` and `secs/0-front-back/0-symb_list.tex` (confirm whether to keep $\tau_0$ symbol or rename).
+1. **Tier 3 remaining (`#17`):** Expand Fig. 12 trace explanation in `secs/4-practical_considerations/2-cross_sensitivity.tex`.
 2. **Tier 2 (`#14`, `#15`):** Choose layout (dedicated Results/Validation section vs. expanded Sec. 3), define RMC and FTP cycles, and sequentially reference and discuss Tables 1 to 4 and Figs. 6 to 11.
 3. **Tier 1 (`#9`, `#7`, `#6`, `#8`, `#12`, `#13`):** Lock down $f_\sigma(k)$ notation vs. $\eta^{ub}(k+1)$, derive Eq. (11) from Eq. (6) with $k_{od} = k_{des}+k_{oxi}$, clarify Eq. (16) factor of `2` and units, show $u_1(k)$ cancellation in Eq. (30), and align/explain Eqs. (35) and (36) LP stacking.
