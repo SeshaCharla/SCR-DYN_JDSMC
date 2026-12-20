@@ -23,7 +23,6 @@ Open items are ranked into four execution tiers while preserving each annotation
 | **13** | Page 6, Sec. 3.1.2 | Highlight: $\Phi_{\text{sat}}\theta_{\text{sat}} \succeq H$ in Eq. (36) | why is this true?  (or how can I see this from the other equations?) | `[ ]` **[Tier 1]** Explain stacking Eq. (25)/Eq. (35) for $k=1\ldots N-1$ to form $\Phi_{\text{sat}}\theta_{\text{sat}} \succeq H$, and resolve $k$ vs. $k+1$ indexing |
 | **14** | Page 6, Sec. 3.1.2 | Sticky Note: beside Figs. 6 and 7 | these figures need to be discussed in the text; we also need to explain what RMC and FTP mean; I would suggest inserting a new section here to fully discuss the results | `[ ]` **[Tier 2]** Decide section reorganization (new Results section vs. Sec. 3 split), define RMC and FTP cycles, and discuss Figs. 6 and 7 |
 | **15** | Page 7, Secs. 3.2 to 3.3.2 | Sticky Note: beside Tables 1 to 3 and Figs. 8 to 11 | all these tables and figures need to be discussed in order in the text | `[ ]` **[Tier 2]** Reference and discuss Table 1, Fig. 8, Table 2, Table 3, Figs. 9 to 11 (and Table 4) sequentially under the `#14` layout |
-| **16** | Page 8, Sec. 4.1.2 | Highlight: $\tau_0 \approx 30\text{ g}$ | it's confusing to me that the time constant has units of mass; please explain | `[ ]` **[Tier 3]** Explain $\tau_0 = V_{scr}\rho_0$ as reference chamber exhaust gas mass so $\tau = \tau_0/F$ has units of time; align `0-symb_list.tex` |
 | **17** | Page 9, Sec. 4.2 | Sticky Note: top of Fig. 12 | this figure needs to be better explained; note that the red trace is higher than the blue whenever there is nonzero NH3 | `[ ]` **[Tier 3]** Expand Fig. 12 narrative in `secs/4-practical_considerations/2-cross_sensitivity.tex` explaining all three traces and positive sensor bias |
 | **1** | Page 1, Sec. 1 | Highlight: `[Evaporation]` | Urea Evaporation | `[x]` Rename `[Evaporation]` to `[Urea Evaporation]` in `secs/1-intro/0-intro.tex` |
 | **2** | Page 2, Sec. 1.1 | Highlight: `causality of the reaction rates is reversed` | can we say this another way to be clearer? | `[x]` **[Tier 3]** Reworded to state that reaction rates depend on outlet rather than inlet concentrations under uniform mixing, reversing causality when CSTR count is reduced to one |
@@ -32,6 +31,7 @@ Open items are ranked into four execution tiers while preserving each annotation
 | **5** | Page 3, Sec. 1.1 | Highlight: `ceiling` (Sec. 4 roadmap) | ceiling parameters | `[x]` Change `"saturation ceiling"` to `"saturation ceiling parameters"` in `secs/1-intro/0-intro.tex` |
 | **10** | Page 5, Sec. 2.3.2 | Highlight: $(u_1, F, T)$ | include u2 as well | `[x]` Update `(u_1, F, T)` to `(u_1, u_2, F, T)` in `secs/2-modeling/3-NOx_IO_model.tex` |
 | **11** | Page 5, Sec. 2.4.1 | Highlight: `small` | sufficiently small | `[x]` Change `"small perturbations"` to `"sufficiently small perturbations"` in `secs/2-modeling/4-parametrization.tex` |
+| **16** | Page 8, Sec. 4.1.2 | Highlight: $\tau_0 \approx 30\text{ g}$ | it's confusing to me that the time constant has units of mass; please explain | `[x]` **[Tier 3]** Added explicit definition $\tau_0 = V_{scr} \rho_0 \approx 30\text{ g}$ in `secs/4-practical_considerations/1-model_validity_constraints.tex` |
 | **18** | Page 9, Sec. 4.2.2 | Highlight: `directly, this` | directly so this | `[x]` Replace `"directly, this"` with `"directly, so this"` (or `"directly so this"`) in `secs/4-practical_considerations/2-cross_sensitivity.tex` |
 | **19** | Page 11, References | Highlight: `Charla, S.,` in Ref. `[40]` | doesn't this have co-authors? | `[x]` **[Tier 4]** Added co-authors (Peter Meckl and Bin Yao) to `charla2026modelling` in `refs.bib` |
 | **20** | Page 11, References | Sticky Note: beside Ref. `[40]` | should we also cite your PhD thesis? | `[x]` **[Tier 4]** Co-cited PhD thesis (`charla2026board`, Ref. `[27]`) alongside `[40]` in Sec. 5.1 |
@@ -218,7 +218,7 @@ $$\bar\eta_F(k+1) = \bar\eta_F(k) + u_{2F}(k-1)\phi_2(k-1)\theta_\Gamma - u_{2F}
 - **Highlighted Text:** $\tau_0 \approx 30\text{ g}$
 - **Context:** *"For an SCR-ASC chamber volume $V_{scr} \approx 2.5 \times 10^{-2}\text{ m}^3$ and exhaust gas density $\rho_0 \approx 1.2\text{ kg/m}^3$ at $250\,{}^\circ\text{C}$ [27], the characteristic mass constant is $\tau_0 \approx 30\text{ g}$."*
 - **Comment:** `it's confusing to me that the time constant has units of mass; please explain`
-- **TODO:** `[ ]` Clarify in `secs/4-practical_considerations/1-model_validity_constraints.tex` (and `0-symb_list.tex` line 52) that $\tau_0 = V_{scr}\rho_0$ represents the reference exhaust gas mass inside the SCR chamber, so $\tau = \tau_0/F$ converts mass flow rate $F$ into residence time $\tau$.
+- **TODO:** `[x]` Updated line 43 in `secs/4-practical_considerations/1-model_validity_constraints.tex` to state `$\tau_0 = V_{scr} \rho_0 \approx 30\,\text{g}$`. (`0-symb_list.tex` line 52 left untouched for now.)
 
 ### Page 9
 
