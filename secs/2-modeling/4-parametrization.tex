@@ -8,7 +8,7 @@ model that is linear in parameters.
 \subsubsection{Temperature Model for Rate Constants}
 
 \itbf{$A_8$:} The rate constants vary polynomially with temperature over the operating range. This is justified by a
-Taylor expansion of the Arrhenius form $k = A\exp(-E/RT)$, which yields a polynomial in $T$ for small perturbations
+Taylor expansion of the Arrhenius form $k = A\exp(-E/RT)$, which yields a polynomial in $T$ for sufficiently small perturbations
 about a reference temperature.
 
 For numerical stability \cite{press2003numerical}, the operating range $[T_{min}, T_{max}]$ is mapped to $[-1,1]$ using Chebyshev polynomials \cite{trefethen2019approximation}.

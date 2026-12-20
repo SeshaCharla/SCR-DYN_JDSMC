@@ -32,7 +32,7 @@ oxidizes excess ammonia at the end of the SCR bed (Figure~\ref{fig::exhaust_sche
 \noindent
 \begin{minipage}{\columnwidth}
 \footnotesize
-    $\urea \, ^{(liquid)} \longrightarrow \urea^* + x \water$                       \hfill [Evaporation]                   \\[-1.5pt]
+    $\urea \, ^{(liquid)} \longrightarrow \urea^* + x \water$                       \hfill [Urea Evaporation]                   \\[-1.5pt]
     $\urea^* \longrightarrow  \hnco + \ammonia$                                     \hfill [Urea decomposition]            \\[-1.5pt]
     $\hnco + \water \longrightarrow \ammonia + \cotwo$                              \hfill [Isocyanic acid hydrolysis]     \\[-1.5pt]
     $\ammonia + \Theta_{free} \leftrightharpoons \ammonia(ads)$                     \hfill [Ammonia Adsorption/Desorption] \\[-1.5pt]
@@ -144,13 +144,14 @@ order.
 % =======================================================================================================================
 
 In continuous stirred-tank reactors (CSTRs), reaction rates are governed by outlet concentrations, as defined by
-reaction rate expressions \cite{hsieh2011development}. This relationship arises from the uniform mixing assumption at steady state: fluid with a
-specified inlet concentration enters the CSTR, undergoes complete mixing, and reacts, resulting in outlet concentrations
-that match those within the reactor. When a plug-flow reactor is modelled as a single
-CSTR, the causality of the reaction rates is reversed. Employing multiple CSTRs introduces intermediate states, which
-alleviates the impact of this causality reversal. As a result, a valid CSTR model generally contains more states than
-can be measured, making the system unobservable. This limitation is one of the two key motivations behind the discrete
-nonlinear model developed in this paper.
+reaction rate expressions \cite{hsieh2011development}. This relationship arises from the uniform mixing assumption at
+steady state: fluid with a specified inlet concentration enters the CSTR, undergoes complete mixing, and reacts,
+resulting in outlet concentrations that match those within the reactor. When a plug-flow reactor is approximated by a
+CSTR chain, the reaction rates depend on the outlet concentrations rather than the inlet concentrations due to the
+uniform mixing assumption, reversing the physical causality when the CSTR count is reduced to one. Employing multiple
+CSTRs introduces intermediate states, which alleviates the impact of this causality reversal. As a result, a valid CSTR
+model generally contains more states than can be measured, making the system unobservable. This limitation is one of the
+two key motivations behind the discrete nonlinear model developed in this paper.
 
 % =======================================================================================================================
 % \begin{figure}[!ht]
@@ -213,7 +214,7 @@ The sensor limitations and identifiability requirements outlined necessitate the
 SCR-ASC system. This model must possess parameters that are identifiable from sensor data and exhibit dynamics within
 the frequency range captured by the sensors. Accordingly, the model's validity region in the $\tau-t_s$ (residence time
 versus sampling time) plane should encompass the decimated test-cell and truck data residence times
-(Figure~\ref{fig::mdl_validity}). $\tau-t_s$ plane is the plot of the mode (central tendency measure) of the residence
+(Figure~\ref{fig::mdl_validity}). The $\tau-t_s$ plane is the plot of the mode (central tendency measure) of the residence
 time versus sampling time for a given test-cell or truck data. This representation indicates the similarity between data
 sets in terms of the frequency content of their captured dynamics. Therefore, this paper proposes a discrete nonlinear
 state-space model for the SCR-ASC dynamics that alternates between catalyst saturation and unsaturation states.
@@ -245,8 +246,8 @@ Section~\ref{sec::modeling} develops the discrete-time mathematical model for ca
 conservation over intra-sample residence times, eliminates the unobservable surface coverage state, and parametrizes the
 dynamics using Chebyshev polynomials.
 Section~\ref{sec::sysID} presents the switched system identification methodology, utilizing linear programming to
-estimate the saturated ceiling and linear regression for the unsaturated dynamics, followed by validation on test-cell data.
+estimate the saturated ceiling parameters and linear regression for the unsaturated dynamics, followed by validation on test-cell data.
 Section~\ref{sec::practical_considerations} examines practical operating constraints, including temperature windows,
-mass flow rate limits, and the preservation of the saturation ceiling under $\nox$ sensor cross-sensitivity to ammonia.
+mass flow rate limits, and the preservation of the saturation ceiling parameters under $\nox$ sensor cross-sensitivity to ammonia.
 Section~\ref{sec::conclusion} concludes the paper and details applications of the identifiable model to on-board
 catalyst aging diagnostics via statistical hypothesis testing and closed-loop urea dosing optimization.
