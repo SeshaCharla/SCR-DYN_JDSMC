@@ -45,7 +45,7 @@ $$
    provide an instantaneous measure of distance to catalyst saturation. A closed-loop dosing policy can exploit this boundary to formulate a bilevel optimization problem that minimizes urea consumption while maximizing NOx reduction:
 
 $$
-u_2^*(k) = \arg\min_{u_2(k) \ge 0} \left\{ u_2(k) \;\Big|\; -\delta \le G(k+1) \le 0, \quad \bar{\eta}_F(k+1) = \max_{u_2 \ge 0} \bar{\eta}_F(k+1) \right\}
+u_2^*(k) = \arg\min_{u_2(k) \ge 0} \left\{ u_2(k) \;\Big|\; -\delta \le G(k+2) \le 0, \quad \bar{\eta}_F(k+2) = \max_{u_2 \ge 0,\, G(k+2) \le 0} \bar{\eta}_F(k+2) \right\}
 $$
 
-   where $\delta > 0$ defines a narrow near-saturation operating band. Maintaining catalyst storage within this boundary ($-\delta \le G \le 0$) maximizes NOx reduction efficiency during aggressive transients while strictly preventing tailpipe ammonia slip. This allows for more aggressive dosing strategies while maintaining safety margins, and simultaneously generates richer near-saturation operating data for aging diagnostics by keeping the catalyst closer to capacity for extended durations.
+   where $\delta > 0$ defines a narrow near-saturation operating band and the two-step horizon reflects the input delay from $u_2(k)$ to $\bar{\eta}_F(k+2)$ in Eq. (30). Maintaining catalyst storage within this boundary ($-\delta \le G \le 0$) maximizes NOx reduction efficiency during aggressive transients while strictly preventing tailpipe ammonia slip. This allows for more aggressive dosing strategies while maintaining safety margins, and simultaneously generates richer near-saturation operating data for aging diagnostics by keeping the catalyst closer to capacity for extended durations.
