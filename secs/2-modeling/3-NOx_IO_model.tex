@@ -18,9 +18,9 @@ Hence the average surface concentration can be expressed as:
 
 % --- Unsaturated recursion ---
 \subsubsection{Unsaturated $\eta$-Dynamics}
-Rewrite the unbounded surface dynamics~(\ref{eqn::sigma_dynamics}) compactly as:
+Rewrite the unbounded surface dynamics~(\ref{eqn::sigma_dynamics}) one step back as:
 \begin{align}
-    \sigma(k) &= \sigma(k{-}1)\,\gamma_{proc}(k{-}1) + \Gamma\, t_s\, k_{ads}(k{-}1)\, \con{\ammonia}^{in}(k{-}1)
+    \sigma^{ub}(k) &= \sigma(k{-}1)\,\gamma_{proc}(k{-}1) + \Gamma\, t_s\, k_{ads}(k{-}1)\, \con{\ammonia}^{in}(k{-}1)
     \label{eqn::sigma_compact}
 \end{align}
 where
@@ -28,17 +28,18 @@ where
     \gamma_{proc}(k) &= 1 - t_s \Bigl[ k_{ads}(k)\con{\ammonia}^{in}(k) \nonumber \\
                      &\qquad\qquad + k_{scr}(k) u_1(k) + k_{od}(k) \Bigr] \label{eqn::gamma_proc}
 \end{align}
-collects all terms that act on the current surface state. Substituting~(\ref{eqn::sigma_elim}) at times $k$ and
-$k{-}1$ into~(\ref{eqn::sigma_compact}) eliminates $\sigma$ entirely:
+collects all terms that act on the current surface state. Substituting~(\ref{eqn::sigma_elim}) for $\sigma(k{-}1)$ and
+the corresponding unbounded update $\sigma^{ub}(k) = \eta^{ub}(k{+}1)/[\tau(k)\, k_{s2v}\, k_{scr}(k)\, u_1(k)]$
+into~(\ref{eqn::sigma_compact}) eliminates $\sigma$ entirely:
 \begin{align}
-    f_\sigma(k) =& \;\eta(k) \lrb{\frac{\tau(k)}{\tau(k{-}1)}}
+    \eta^{ub}(k{+}1) &= \eta(k) \lrb{\frac{\tau(k)}{\tau(k{-}1)}}
                             \lrb{\frac{u_1(k)}{u_1(k{-}1)}}
-                            \lrb{\frac{k_{scr}(k)}{k_{scr}(k{-}1)}}
-                            \gamma_{proc}(k{-}1) \notag \\
-        &+ t_s k_{s2v} \Gamma \tau(k) u_1(k) \con{\ammonia}^{in}(k{-}1) \notag \\
-        &\quad \times k_{scr}(k) k_{ads}(k{-}1) \label{eqn::f_sigma}
+                            \lrb{\frac{k_{scr}(k)}{k_{scr}(k{-}1)}} \notag \\
+        &\quad \times \gamma_{proc}(k{-}1)
+         + t_s k_{s2v} \Gamma \tau(k) u_1(k) \notag \\
+        &\quad \times \con{\ammonia}^{in}(k{-}1)\, k_{scr}(k)\, k_{ads}(k{-}1) \label{eqn::eta_ub}
 \end{align}
-This is the unsaturated $\eta$-recursion, expressed entirely in terms of $\eta$ (observable) and the measurable inputs
+This is the unbounded $\eta$-recursion, expressed entirely in terms of $\eta$ (observable) and the measurable inputs
 $u_1$, $u_2$, $F$, and $T$.
 
 % --- Switching in η space ---
@@ -54,9 +55,9 @@ where $\eta_{\sat}(k)$ is the $\nox$ reduction when the catalyst is fully satura
 dynamics are:
 \begin{align}
     \eta(k{+}1) = \begin{cases}
-        f_\sigma(k)       & \text{if } 0 \leq f_\sigma(k) \leq \eta_{\sat}(k) \\[4pt]
-        \eta_{\sat}(k)    & \text{if } f_\sigma(k) > \eta_{\sat}(k) \\[4pt]
-        0                 & \text{if } f_\sigma(k) < 0
+        \eta^{ub}(k{+}1)  & \text{if } 0 \leq \eta^{ub}(k{+}1) \leq \eta_{\sat}(k) \\[4pt]
+        \eta_{\sat}(k)    & \text{if } \eta^{ub}(k{+}1) > \eta_{\sat}(k) \\[4pt]
+        0                 & \text{if } \eta^{ub}(k{+}1) < 0
     \end{cases}
     \label{eqn::eta_switched}
 \end{align}

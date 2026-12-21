@@ -1,7 +1,7 @@
 \subsection{Cross-Validation \label{sec::cross_valid}}
 
-The parameter estimates obtained from the degreened training data are applied to three additional degreened catalyst runs
-(DG\_1, DG\_2, DG\_3) to test generalization.
+The parameter estimates obtained from the degreened training data are applied without recalibration to three additional
+degreened catalyst runs (DG\_1, DG\_2, DG\_3) to test generalization across runs (Table~\ref{tab::cross_valid}).
 
 \begin{table}[!ht]
     \centering
@@ -27,5 +27,7 @@ The parameter estimates obtained from the degreened training data are applied to
     \end{tabular}
 \end{table}
 
-The model generalizes across runs, with cross-validation $\%$fit values within $10$--$15$ percentage points of the
-training fit.
+As summarized in Table~\ref{tab::cross_valid}, the model generalizes consistently across independent runs, maintaining
+cross-validation $\%$fit values within $4$--$14$ percentage points of the training fit on RMC ($54.71\%$--$67.12\%$ vs.
+$71.86\%$) and hot-FTP ($50.17\%$--$59.44\%$ vs. $61.86\%$), while cold-FTP exhibits slightly lower generalization
+($39.41\%$--$42.17\%$ vs. $52.87\%$) due to run-to-run cold-start thermal variability below $200\,{}^\circ\text{C}$.

@@ -6,7 +6,8 @@ condition,~\ref{eqn::eta_bar_dynamics},~\ref{eqn::guard_condition}). The goal is
 measurement data ($u_1, x_1, u_2, F, T$). The guard condition $G(k) = \phi_g^T(k)\,\theta_{\nox}$ depends on
 $\theta_{\nox}$, so the operating mode is not known a priori. We address this by first estimating $\theta_{\sat}$ via
 linear programming (mode-independent), then using the estimated saturation ceiling to identify data segments near
-saturation, and finally estimating $\theta_{\nox}$ from the remaining unsaturated data.
+saturation, and finally estimating $\theta_{\nox}$ from the remaining unsaturated data. Experimental identification and
+validation results are discussed in~\S\ref{sec::sysid_results}--\S\ref{sec::cross_valid}.
 
 % ===========================================================
 \input{./secs/3-sysID/1-sat_estimation.tex}
@@ -14,6 +15,8 @@ saturation, and finally estimating $\theta_{\nox}$ from the remaining unsaturate
 \input{./secs/3-sysID/2-segment_id.tex}
 % ===========================================================
 \input{./secs/3-sysID/3-unsat_estimation.tex}
+% ===========================================================
+\input{./secs/3-sysID/3b-results.tex}
 % ===========================================================
 \input{./secs/3-sysID/4-cross_validation.tex}
 % ===========================================================

@@ -51,10 +51,13 @@ The resulting discrete model structure directly enables two core practical appli
           provide an instantaneous measure of distance to catalyst saturation. A closed-loop control policy
           \cite{willems2007closed, hiremath2015development} can exploit this boundary to formulate a bilevel optimization
           problem that minimizes urea consumption while maximizing $\nox$ reduction:
-          \begin{align}
-              u_2^*(k) = \argmin_{u_2(k) \ge 0} \Big\{ u_2(k) \;\Big|\; &-\delta \le G(k+1) \le 0, \nonumber \\
-                                                                           &\bar\eta_F(k+1) = \max_{u_2 \ge 0} \bar\eta_F(k+1) \Big\} \label{eqn::opt_dosing}
-          \end{align}
+          \begin{equation}
+              \begin{aligned}
+                  u_2^*(k) = \argmin_{u_2(k) \ge 0} \Big\{ u_2(k) \;\Big|\; &-\delta \le G(k+1) \le 0, \\
+                                                                               &\bar\eta_F(k+1) = \max_{u_2 \ge 0} \bar\eta_F(k+1) \Big\}
+              \end{aligned}
+              \label{eqn::opt_dosing}
+          \end{equation}
           where $\delta > 0$ defines a narrow near-saturation operating band. Maintaining catalyst storage within this boundary
           ($-\delta \le G \le 0$) maximizes $\nox$ reduction efficiency during aggressive transients while strictly preventing
           tailpipe ammonia slip. This allows for more aggressive dosing strategies while maintaining safety margins, and

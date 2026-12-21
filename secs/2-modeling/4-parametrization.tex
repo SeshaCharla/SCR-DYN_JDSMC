@@ -1,7 +1,7 @@
 \subsection{Parametrization and Switched Model \label{sec::parametrization}}
 
 The switched $\eta$-dynamics~(\ref{eqn::eta_switched}) are exact but contain individual rate constants and ratio
-prefactors. This section parametrizes all three cases ($f_\sigma$, $\eta_{\sat}$, and $0$) to obtain an identifiable
+prefactors. This section parametrizes all three cases ($\eta^{ub}$, $\eta_{\sat}$, and $0$) to obtain an identifiable
 model that is linear in parameters.
 
 % --- Chebyshev basis ---
@@ -32,13 +32,13 @@ combined rate constant $k_{scr/ads}(k{-}1)$.
 \itbf{$A_{10}$:} Density changes with temperature are negligible, so $\tau(k) = \tau_0/F(k)$ and
 $\tau(k)/\tau(k{-}1) = F(k{-}1)/F(k)$.
 
-Applying $A_9$--$A_{10}$ to the unsaturated recursion~(\ref{eqn::f_sigma}), the ratio prefactor simplifies to
+Applying $A_9$--$A_{10}$ to the unbounded recursion~(\ref{eqn::eta_ub}), the ratio prefactor simplifies to
 $u_1(k)\, F(k{-}1) / [u_1(k{-}1)\, F(k)]$. To absorb this, define the \textit{flow-scaled $\nox$ reduction}:
 \begin{align}
     \bar \eta_F (k) = \frac{F(k{-}1)}{u_1(k{-}1)} \eta(k)
     \label{eqn::eta_bar_def}
 \end{align}
-Multiplying~(\ref{eqn::f_sigma}) by $F(k)/u_1(k)$ converts $\eta \to \bar\eta_F$ on both sides: the ratio prefactor reduces
+Multiplying~(\ref{eqn::eta_ub}) by $F(k)/u_1(k)$ converts $\eta \to \bar\eta_F$ on both sides: the ratio prefactor reduces
 to unity, while in the adsorption source term $u_1(k)$ cancels and $F(k)\tau(k) = \tau_0$ (so no $u_1$ factor appears in
 the $\theta_\Gamma$ term below).
 

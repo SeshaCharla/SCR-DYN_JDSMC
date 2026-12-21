@@ -20,6 +20,7 @@ cancel):
 \begin{multline}
     \con{\ammonia}^{ads}(k{+}1) - \con{\ammonia}^{ads}(k) = \\
     \tau \!\sum_{i=0}^{n-1}\! \lr{\Gamma\gamma_{ads}(k) - \con{\ammonia}^{ads}(k{+}i\tau)\gamma_{des}(k)}
+    \label{eqn::telescopic_ads}
 \end{multline}
 where $\gamma_{ads} = k_{ads}\,\con{\ammonia}^{in}$ and
 $\gamma_{des} = k_{ads}\,\con{\ammonia}^{in} + k_{des} + k_{scr}\,\con{\nox}^{in} + k_{oxi}$.
@@ -28,11 +29,16 @@ The sum over the unknown sub-step values $\con{\ammonia}^{ads}(k{+}i\tau)$ defin
 concentration} within the sample:
 \begin{align}
     \sigma(k) = \frac{1}{n}\sum_{i=0}^{n-1}\con{\ammonia}^{ads}(k + i\tau)
+    \label{eqn::sigma_avg}
 \end{align}
 This $\sigma(k)$ is unobservable. We cannot measure the surface concentration at each sub-step.
 
 \itbf{$A_7$:} Zero-order hold for the average surface concentration: $\sigma(k) \approx \con{\ammonia}^{ads}(k)$,
-i.e., the surface concentration at the start of the sample dominates the average. Using $n\tau = t_s$:
+i.e., the surface concentration at the start of the sample dominates the average. Substituting~(\ref{eqn::sigma_avg})
+into~(\ref{eqn::telescopic_ads}) collapses the sub-step sum to $n\tau\lr{\Gamma\gamma_{ads}(k) - \sigma(k)\gamma_{des}(k)}$,
+which equals the surface rate~(\ref{eqn::nh3_ads_rate}) evaluated at $\sigma(k)$ and integrated over $t_s = n\tau$.
+Applying $A_7$, grouping the combined desorption and oxidation rate constant $k_{od} = k_{des} + k_{oxi}$, and letting
+$u_1(k) = \con{\nox}^{in}(k)$ yields:
 \begin{multline}
     \sigma^{ub}(k{+}1) = \sigma(k) + t_s k_{ads}\con{\ammonia}^{in}(k)\lr{\Gamma - \sigma(k)} \\
         - t_s k_{od}\,\sigma(k) - t_s k_{scr}\,u_1(k)\,\sigma(k)
@@ -74,11 +80,12 @@ three steps aggregate to:
 \begin{align*}
     \urea \longrightarrow 2\,\ammonia + \cotwo + x\,\water
 \end{align*}
-Since the urea concentration in AdBlue is fixed, the decomposition rate $r_u = k_u \con{\urea}$ is a constant. It
-depends only on the volume of solution injected, not on temperature (the injector preheats the solution). The total
-moles of $\ammonia$ produced in one sampling period from injected volume $t_s\,u_2(k)$:
+Since the urea concentration in AdBlue is fixed, the urea decomposition rate $r_u = k_u \con{\urea}$ is constant and
+independent of exhaust temperature (the injector preheats the solution). From the stoichiometry above, each mole of
+urea yields two moles of $\ammonia$, so the volumetric $\ammonia$ production rate is $2\,r_u$. Thus, the total moles of
+$\ammonia$ produced in one sampling period depend only on the injected volume $t_s\,u_2(k)$ over duration $t_s$:
 \begin{align}
-    \mol{\ammonia}^{in}(k) = \underbrace{2\,r_u}_{\text{rate}}
+    \mol{\ammonia}^{in}(k) = \underbrace{2\,r_u}_{\ammonia\text{ rate}}
         \times \underbrace{t_s\,u_2(k)}_{\text{volume injected}}
         \times \underbrace{t_s}_{\text{duration}}
 \end{align}

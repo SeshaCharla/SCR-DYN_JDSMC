@@ -1,0 +1,222 @@
+\subsection{Experimental Results and Discussion \label{sec::sysid_results}}
+
+The switched identification framework is evaluated on engine test-cell data collected from both degreened (DG) and
+hydrothermally aged (Aged) SCR-ASC catalysts across three regulatory drive cycles:
+\begin{inparaenum}[(1)]
+    \item \textbf{RMC} (Ramped Modal Cycle), a steady-state stepped engine load and speed sequence spanning
+          $250$--$350\,{}^\circ\text{C}$ ($N = 2402$ samples);
+    \item \textbf{hot-FTP} (Hot Federal Test Procedure), a warm-start transient drive cycle operating in
+          $200$--$300\,{}^\circ\text{C}$ ($N = 634$--$638$ retained samples over $1200\text{ s}$); and
+    \item \textbf{cold-FTP} (Cold Federal Test Procedure), a cold-start transient cycle beginning below
+          $200\,{}^\circ\text{C}$ and warming into the $200$--$300\,{}^\circ\text{C}$ range.
+\end{inparaenum}
+Test-cell instrumentation provides reference Fourier Transform Infrared (FTIR) measurements of tailpipe $\nox$ and
+$\ammonia$ (free of cross-sensitivity) alongside commercial $\nox$ sensor measurements, decimated to a $t_s = 1\text{ s}$
+sampling period after removing near-zero flow and out-of-window temperature samples (Section~\ref{sec::practical_considerations}).
+
+\subsubsection{Saturated Ceiling and Parameter Estimates}
+
+Figures~\ref{fig::eta_bounds_rmc}, \ref{fig::eta_bounds_hftp}, and~\ref{fig::eta_bounds_cftp} compare the LP-estimated
+saturation ceiling $\hat\eta_{\sat}$ against measured $\nox$ reduction $\eta$ and exhaust mass flow $F$ for the RMC,
+hot-FTP, and cold-FTP datasets, respectively. Across all three cycles and both aging states, the estimated ceiling
+forms a tight upper envelope over the measured data while varying inversely with exhaust mass flow $F$ (lower flow yields
+a longer residence time and therefore higher maximum $\nox$ reduction). Comparing degreened and aged panels shows that
+hydrothermal aging consistently depresses the saturation ceiling, for example lowering mid-cycle RMC ceilings from
+approximately $14$--$17\times 10^{-3}\,\text{mol/m}^3$ to $12$--$15\times 10^{-3}\,\text{mol/m}^3$. In the cold-FTP data
+(Figure~\ref{fig::eta_bounds_cftp}), raw cold-start reduction briefly dips negative near $t \approx 50\text{ s}$ during
+rapid flow transients prior to filtering, while the two-zone ceiling bounds all valid positive reduction peaks across
+both thermal zones.
+
+\begin{figure}[!ht]
+    \begin{minipage}{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./figs/3-sysID/eta_bounds_dg_rmc.png}
+    \end{minipage}
+    \begin{minipage}{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./figs/3-sysID/eta_bounds_aged_rmc.png}
+    \end{minipage}
+    \caption{Saturated ceiling for RMC data}
+    \label{fig::eta_bounds_rmc}
+\end{figure}
+
+\begin{figure}[!ht]
+    \begin{minipage}{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./figs/3-sysID/eta_bounds_dg_hftp.png}
+    \end{minipage}
+    \begin{minipage}{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./figs/3-sysID/eta_bounds_aged_hftp.png}
+    \end{minipage}
+    \caption{Saturated ceiling for hot-FTP data}
+    \label{fig::eta_bounds_hftp}
+\end{figure}
+
+\begin{figure}[!ht]
+    \begin{minipage}{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./figs/3-sysID/eta_bounds_dg_cftp.png}
+    \end{minipage}
+    \begin{minipage}{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./figs/3-sysID/eta_bounds_aged_cftp.png}
+    \end{minipage}
+    \caption{Saturated ceiling for cold-FTP data}
+    \label{fig::eta_bounds_cftp}
+\end{figure}
+
+Table~\ref{tab::sat_parm_est} lists the resulting Chebyshev polynomial coefficients $\hat\theta_{\sat}$ ($[2]$, $[1]$,
+$[0]$) for each drive cycle and temperature zone. Because cold-FTP spans both sub-$200\,{}^\circ\text{C}$ cold-start
+operation and warm operation, it is partitioned into separate low and high zones, whereas RMC and hot-FTP reside
+within their respective high operating zones. Across every high temperature zone, the dominant constant Chebyshev
+coefficient $[0]$ drops in the aged catalyst compared to the degreened catalyst ($31.19 \to 27.82$ for RMC,
+$40.94 \to 39.59$ for hot-FTP, and $40.69 \to 38.97$ for cold-FTP), directly reflecting reduced active surface site
+capacity $\Gamma$ under hydrothermal aging.
+
+\begin{table}[!ht]
+    \centering
+    \caption{$\theta_{\sat}$ estimates}
+    \label{tab::sat_parm_est}
+    \begin{tabular}{l l r r r}
+        \hline \hline
+        \multicolumn{5}{c}{\textit{Degreened}} \\
+        \hline
+        Test & Zone & $[2]$ & $[1]$ & $[0]$ \\
+        \hline
+        RMC      & high & $-0.06$ & $1.43$ & $31.19$ \\
+        hot-FTP  & high & $-0.49$ & $2.94$ & $40.94$ \\
+        cold-FTP & high & $-0.19$ & $0.97$ & $40.69$ \\
+        cold-FTP & low  & $0.26$  & $5.97$ & $45.00$ \\
+        \hline
+        \multicolumn{5}{c}{\textit{Aged}} \\
+        \hline
+        RMC      & high & $-0.07$ & $1.77$ & $27.82$ \\
+        hot-FTP  & high & $-0.54$ & $3.40$ & $39.59$ \\
+        cold-FTP & high & $-0.28$ & $1.82$ & $38.97$ \\
+        cold-FTP & low  & $0.39$  & $8.25$ & $50.63$ \\
+        \hline \hline
+    \end{tabular}
+\end{table}
+
+\subsubsection{Mode Detection and Near-Saturation Counts}
+
+Figure~\ref{fig::cat_mode_det} illustrates catalyst mode detection via~(\ref{eqn::sat_detect}) on the degreened RMC
+training run alongside exhaust mass flow $F$ and urea dosing rate $u_2$. Samples classified as near-saturated (orange
+markers) occur predominantly during intervals of elevated urea dosing $u_2$ and high exhaust mass flow $F$ (for instance
+at $t \approx 1230$--$1420\text{ s}$, $1670$--$1860\text{ s}$, and $1980$--$2100\text{ s}$), where high ammonia supply
+maintains surface coverage near $\Gamma$ or hydrodynamic flow limits cap conversion.
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=\figWidth]{./figs/3-sysID/SatDetect_dg_rmc_1_FTIR.png}
+    \caption{Catalyst mode detection: DG RMC}
+    \label{fig::cat_mode_det}
+\end{figure}
+
+Table~\ref{tab::sat_data_perc} summarizes the total sample count $N$ and near-saturation counts $N_{\sat}$ detected using
+reference FTIR and commercial $\nox$ sensor measurements across repeated degreened runs ($1$--$3$) and aged runs.
+Roughly $20\%$--$21\%$ of RMC samples ($490$--$515$ of $2402$) and $28\%$--$35\%$ of filtered Hot-FTP samples
+($180$--$220$ of $634$--$638$) lie near saturation. The commercial $\nox$ sensor yields $N_{\sat}$ counts closely
+matching FTIR, with slightly higher counts in Hot-FTP where $\epsilon_{\sat}$ absorbs transient ammonia cross-sensitivity.
+
+\begin{table}[!ht]
+    \centering
+    \caption{Near-saturation data counts}
+    \label{tab::sat_data_perc}
+    \begin{tabular}{l r r r}
+        \hline \hline
+        Test & $N$ & $N_{\sat}$ (FTIR) & $N_{\sat}$ ($\nox$ sensor) \\
+        \hline \hline
+        DG RMC 1     & 2402 & 490 & 492 \\
+        DG RMC 2     & 2402 & 493 & 494 \\
+        DG RMC 3     & 2402 & 491 & 493 \\
+        Aged RMC     & 2402 & 515 & 515 \\ \hline
+        DG Hot FTP 1 & 634  & 186 & 194 \\
+        DG Hot FTP 2 & 634  & 181 & 191 \\
+        DG Hot FTP 3 & 638  & 180 & 198 \\
+        Aged Hot FTP & 636  & 198 & 220 \\
+        \hline \hline
+    \end{tabular}
+\end{table}
+
+\subsubsection{Switched Model Simulation Results}
+
+With both $\hat\theta_{\sat}$ and $\hat\theta_{\nox}$ estimated, the full switched model~(\ref{eqn::switched_model}) is
+simulated from initial conditions and inputs ($u_1, u_2, F, T$) alone on the training data. Goodness of fit is measured
+by:
+\begin{align}
+    \%\text{fit} = 100 \times \lr{1 - \frac{\norm{Y - \hat Y}}{\norm{Y - \text{mean}(Y)}}}
+    \label{eqn::pct_fit}
+\end{align}
+Table~\ref{tab::results} compares the switched model training $\%\text{fit}$ against a conventional linearized single-cell
+CSTR baseline across all six degreened and aged test cases. The switched model consistently exceeds $50\%$ fit
+($52.9\%$--$71.9\%$) and outperforms the CSTR baseline ($7.1\%$--$27.7\%$) by $30$ to $55$ percentage points, with the
+largest improvement on transient hot-FTP data where single-CSTR linearization fails to capture causality and mode
+switching.
+
+\begin{table}[!ht]
+    \centering
+    \caption{Goodness of fit on training data}
+    \label{tab::results}
+    \begin{tabular}{l l c c}
+        \hline \hline
+        Age & Test & Switched model & CSTR baseline \\
+        \hline \hline
+        Degreened & RMC      & 71.9\% & 20.0\% \\
+        Aged      & RMC      & 69.9\% & 27.7\% \\ \hline
+        Degreened & hot-FTP  & 61.9\% & 7.1\%  \\
+        Aged      & hot-FTP  & 63.5\% & 7.4\%  \\ \hline
+        Degreened & cold-FTP & 52.9\% & 23.2\% \\
+        Aged      & cold-FTP & 60.3\% & 23.2\% \\
+        \hline \hline
+    \end{tabular}
+\end{table}
+
+Figures~\ref{fig::eta_sim_rmc}, \ref{fig::eta_sim_hftp}, and~\ref{fig::eta_sim_cftp} show the corresponding simulation
+overlays in the same cycle order as Table~\ref{tab::results}. On RMC data (Figure~\ref{fig::eta_sim_rmc}), the switched
+model tracks the stepped steady-state $\nox$ reduction accurately across both degreened ($71.9\%$) and aged ($69.9\%$)
+catalysts, with brief spikes only at abrupt load transitions. On hot-FTP data (Figure~\ref{fig::eta_sim_hftp}), the
+model captures rapid transient reduction peaks ($61.9\%$ degreened, $63.5\%$ aged), with occasional zero-clamping during
+low-flow idle segments in the aged run. On cold-FTP data (Figure~\ref{fig::eta_sim_cftp}), tracking is strong after
+catalyst warm-up beyond $t \approx 400\text{ s}$, whereas cold-start switching chatter below $200\,{}^\circ\text{C}$
+($t < 400\text{ s}$) accounts for the lower overall fit ($52.9\%$ degreened, $60.3\%$ aged).
+
+\begin{figure}[!ht]
+    \begin{minipage}{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./figs/3-sysID/eta_sim_dg_rmc.png}
+    \end{minipage}
+    \begin{minipage}{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./figs/3-sysID/eta_sim_aged_rmc.png}
+    \end{minipage}
+    \caption{Simulation: RMC}
+    \label{fig::eta_sim_rmc}
+\end{figure}
+
+\begin{figure}[!ht]
+    \begin{minipage}{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./figs/3-sysID/eta_sim_dg_hftp.png}
+    \end{minipage}
+    \begin{minipage}{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./figs/3-sysID/eta_sim_aged_hftp.png}
+    \end{minipage}
+    \caption{Simulation: hot-FTP}
+    \label{fig::eta_sim_hftp}
+\end{figure}
+
+\begin{figure}[!ht]
+    \begin{minipage}{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./figs/3-sysID/eta_sim_dg_cftp.png}
+    \end{minipage}
+    \begin{minipage}{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./figs/3-sysID/eta_sim_aged_cftp.png}
+    \end{minipage}
+    \caption{Simulation: cold-FTP}
+    \label{fig::eta_sim_cftp}
+\end{figure}

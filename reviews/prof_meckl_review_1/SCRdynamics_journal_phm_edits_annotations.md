@@ -15,23 +15,23 @@ Open items are ranked into four execution tiers while preserving each annotation
 
 | # | Page & Section | Type & Target | Reviewer Comment | TODO |
 |:---|:---|:---|:---|:---|
-| **9** | Page 5, Sec. 2.3.1 | Highlight: $f_\sigma(k)$ in Eq. (24) | isn't this just eta (k+1)? why use the sigma subscript for f? | `[ ]` **[Tier 1]** Clarify $f_\sigma(k)$ as unbounded $\eta(k+1)$ recursion from $\sigma^{ub}$ before Eq. (26), or rename (e.g., $\eta^{ub}(k+1)$) across Sec. 2.3, Sec. 2.4, and `0-symb_list.tex` |
-| **7** | Page 4, Sec. 2.2.1 | Sticky Note: beside $A_7$ / Eq. (11) | we should try to motivate this equation by relating sigma to eq. (6) | `[ ]` **[Tier 1]** Show explicitly how Eq. (11) follows from Eqs. (6), (9), and (10) under $A_7$ ($\sigma(k) \approx [\text{NH}_3]^{ads}(k)$) |
-| **6** | Page 4, Sec. 2.2.1 | Highlight: $k_{od}$ in Eq. (11) | we should define k_od (is it k_des + k_oxi?) | `[ ]` **[Tier 1]** Explicitly define $k_{od} = k_{des} + k_{oxi}$ right as Eq. (11) is derived from Eq. (6)/(9) |
-| **8** | Page 4, Sec. 2.2.3 | Highlight: `2` in Eq. (16) | why the 2 in this equation? | `[ ]` **[Tier 1]** Explain stoichiometric factor of 2 (1 mol urea produces 2 mol $\text{NH}_3$) and verify $t_s$ / $r_u$ unit consistency in Eq. (16) |
-| **13** | Page 6, Sec. 3.1.2 | Highlight: $\Phi_{\text{sat}}\theta_{\text{sat}} \succeq H$ in Eq. (36) | why is this true?  (or how can I see this from the other equations?) | `[ ]` **[Tier 1]** Explain stacking Eq. (25)/Eq. (35) for $k=1\ldots N-1$ to form $\Phi_{\text{sat}}\theta_{\text{sat}} \succeq H$, and resolve $k$ vs. $k+1$ indexing |
-| **14** | Page 6, Sec. 3.1.2 | Sticky Note: beside Figs. 6 and 7 | these figures need to be discussed in the text; we also need to explain what RMC and FTP mean; I would suggest inserting a new section here to fully discuss the results | `[ ]` **[Tier 2]** Decide section reorganization (new Results section vs. Sec. 3 split), define RMC and FTP cycles, and discuss Figs. 6 and 7 |
-| **15** | Page 7, Secs. 3.2 to 3.3.2 | Sticky Note: beside Tables 1 to 3 and Figs. 8 to 11 | all these tables and figures need to be discussed in order in the text | `[ ]` **[Tier 2]** Reference and discuss Table 1, Fig. 8, Table 2, Table 3, Figs. 9 to 11 (and Table 4) sequentially under the `#14` layout |
-| **17** | Page 9, Sec. 4.2 | Sticky Note: top of Fig. 12 | this figure needs to be better explained; note that the red trace is higher than the blue whenever there is nonzero NH3 | `[ ]` **[Tier 3]** Expand Fig. 12 narrative in `secs/4-practical_considerations/2-cross_sensitivity.tex` explaining all three traces and positive sensor bias |
 | **1** | Page 1, Sec. 1 | Highlight: `[Evaporation]` | Urea Evaporation | `[x]` Rename `[Evaporation]` to `[Urea Evaporation]` in `secs/1-intro/0-intro.tex` |
 | **2** | Page 2, Sec. 1.1 | Highlight: `causality of the reaction rates is reversed` | can we say this another way to be clearer? | `[x]` **[Tier 3]** Reworded to state that reaction rates depend on outlet rather than inlet concentrations under uniform mixing, reversing causality when CSTR count is reduced to one |
 | **3** | Page 3, Sec. 1.1 | Highlight: $\tau - t_s$ | Insert "The" ahead of the highlighted text | `[x]` Insert `"The "` before `$\tau-t_s$ plane` in `secs/1-intro/0-intro.tex` |
 | **4** | Page 3, Sec. 1.1 | Highlight: `ceiling` (Sec. 3 roadmap) | ceiling parameters | `[x]` Change `"saturated ceiling"` to `"saturated ceiling parameters"` in `secs/1-intro/0-intro.tex` |
 | **5** | Page 3, Sec. 1.1 | Highlight: `ceiling` (Sec. 4 roadmap) | ceiling parameters | `[x]` Change `"saturation ceiling"` to `"saturation ceiling parameters"` in `secs/1-intro/0-intro.tex` |
+| **6** | Page 4, Sec. 2.2.1 | Highlight: $k_{od}$ in Eq. (11) | we should define k_od (is it k_des + k_oxi?) | `[x]` **[Tier 1]** Defined $k_{od} = k_{des} + k_{oxi}$ (and $u_1$) in `2-physical_models.tex` and `0-symb_list.tex` |
+| **7** | Page 4, Sec. 2.2.1 | Sticky Note: beside $A_7$ / Eq. (11) | we should try to motivate this equation by relating sigma to eq. (6) | `[x]` **[Tier 1]** Bridged Eqs. (6), (9), and (10) via $\sigma(k)$ and $t_s=n\tau$ to Eq. (11) under $A_7$ |
+| **8** | Page 4, Sec. 2.2.3 | Highlight: `2` in Eq. (16) | why the 2 in this equation? | `[x]` **[Tier 1]** Explained 1:2 urea-to-NH3 stoichiometry ($2r_u$ NH3 rate), clarified Eq. (16) underbrace, and added $r_u$/$u_2$ units in `0-symb_list.tex` |
+| **9** | Page 5, Sec. 2.3.1 | Highlight: $f_\sigma(k)$ in Eq. (24) | isn't this just eta (k+1)? why use the sigma subscript for f? | `[x]` **[Tier 1]** Renamed $f_\sigma(k) \to \eta^{ub}(k+1)$, aligned Eq. (22) to $\sigma^{ub}(k)$, and updated `4-parametrization.tex`, `0-symb_list.tex`, and `derivation.md` |
 | **10** | Page 5, Sec. 2.3.2 | Highlight: $(u_1, F, T)$ | include u2 as well | `[x]` Update `(u_1, F, T)` to `(u_1, u_2, F, T)` in `secs/2-modeling/3-NOx_IO_model.tex` |
 | **11** | Page 5, Sec. 2.4.1 | Highlight: `small` | sufficiently small | `[x]` Change `"small perturbations"` to `"sufficiently small perturbations"` in `secs/2-modeling/4-parametrization.tex` |
 | **12** | Page 5, Sec. 2.4.2 | Highlight: $u_{2F}(k-1)\phi_2(k-1)\theta_\Gamma$ in Eq. (30) | isn't there a u1 term missing here? | `[x]` **[Tier 1]** Explained $u_1(k)$ cancellation & $F(k)\tau(k)=\tau_0$ in `4-parametrization.tex`, and fixed $\phi_1^T/\phi_2^T$ transposes in Eqs. (27) to (34) |
+| **13** | Page 6, Sec. 3.1.2 | Highlight: $\Phi_{\text{sat}}\theta_{\text{sat}} \succeq H$ in Eq. (36) | why is this true?  (or how can I see this from the other equations?) | `[x]` **[Tier 1]** Linked Eqs. (25) & (32) to Eq. (35), explained stacking for Eq. (36), and aligned $\eta(k+1)$/`\eta_\chi(k+1)` in Eqs. (35), (37), (47), (48), (50) |
+| **14** | Page 6, Sec. 3.1.2 | Sticky Note: beside Figs. 6 and 7 | these figures need to be discussed in the text; we also need to explain what RMC and FTP mean; I would suggest inserting a new section here to fully discuss the results | `[x]` **[Tier 2]** Created `3.4 Experimental Results and Discussion` (`3b-results.tex`), defined RMC/hot-FTP/cold-FTP, and added cold-FTP bounds figure |
+| **15** | Page 7, Secs. 3.2 to 3.3.2 | Sticky Note: beside Tables 1 to 3 and Figs. 8 to 11 | all these tables and figures need to be discussed in order in the text | `[x]` **[Tier 2]** Ordered and discussed all 11 floats sequentially (`Figs. 6–8`, `Table 1`, `Fig. 9`, `Tables 2–3`, `Figs. 10–12`, and `Table 4` in `3.5`) |
 | **16** | Page 8, Sec. 4.1.2 | Highlight: $\tau_0 \approx 30\text{ g}$ | it's confusing to me that the time constant has units of mass; please explain | `[x]` **[Tier 3]** Added explicit definition $\tau_0 = V_{scr} \rho_0 \approx 30\text{ g}$~(40) in `secs/4-practical_considerations/1-model_validity_constraints.tex` |
+| **17** | Page 9, Sec. 4.2 | Sticky Note: top of Fig. 12 | this figure needs to be better explained; note that the red trace is higher than the blue whenever there is nonzero NH3 | `[x]` **[Tier 3]** Expanded `fig::cross_sensitivity` narrative in `2-cross_sensitivity.tex` explaining all three traces and positive sensor bias during ammonia slip |
 | **18** | Page 9, Sec. 4.2.2 | Highlight: `directly, this` | directly so this | `[x]` Replace `"directly, this"` with `"directly, so this"` (or `"directly so this"`) in `secs/4-practical_considerations/2-cross_sensitivity.tex` |
 | **19** | Page 11, References | Highlight: `Charla, S.,` in Ref. `[40]` | doesn't this have co-authors? | `[x]` **[Tier 4]** Added co-authors (Peter Meckl and Bin Yao) to `charla2026modelling` in `refs.bib` |
 | **20** | Page 11, References | Sticky Note: beside Ref. `[40]` | should we also cite your PhD thesis? | `[x]` **[Tier 4]** Co-cited PhD thesis (`charla2026board`, Ref. `[27]`) alongside `[40]` in Sec. 5.1 |
@@ -107,7 +107,7 @@ Open items are ranked into four execution tiers while preserving each annotation
 $$\sigma^{ub}(k+1) = \sigma(k) + t_s k_{ads}[\text{NH}_3]^{in}(k)(\Gamma - \sigma(k)) - t_s k_{od}\sigma(k) - t_s k_{scr} u_1(k)\sigma(k)$$
 
 - **Comment:** `we should define k_od (is it k_des + k_oxi?)`
-- **TODO:** `[ ]` Define $k_{od} = k_{des} + k_{oxi}$ explicitly where Eq. (11) is introduced in `secs/2-modeling/2-physical_models.tex` (and check `0-symb_list.tex` line 13).
+- **TODO:** `[x]` Defined $k_{od} = k_{des} + k_{oxi}$ (and $u_1(k) = [\text{NO}_\text{x}]^{in}(k)$) in `secs/2-modeling/2-physical_models.tex` and added `($k_{oxi} + k_{des}$)` in `secs/0-front-back/0-symb_list.tex` line 13.
 
 #### #7. Motivate Eq. (11) by relating $\sigma$ to Eq. (6)
 - **Type:** Sticky Note (`Text`)
@@ -116,7 +116,7 @@ $$\sigma^{ub}(k+1) = \sigma(k) + t_s k_{ads}[\text{NH}_3]^{in}(k)(\Gamma - \sigm
 - **LaTeX Source:** `secs/2-modeling/2-physical_models.tex` (lines 34 to 40, `eqn::sigma_dynamics`) and `secs/2-modeling/1-reactions.tex` (lines 47 to 51, `eqn::nh3_ads_rate`, Eq. (6))
 - **Anchor Location:** Placed immediately to the right of Eq. (11) ($\sigma^{ub}(k+1)$) under Assumption $A_7$ ($\sigma(k) \approx [\text{NH}_3]^{ads}(k)$).
 - **Comment:** `we should try to motivate this equation by relating sigma to eq. (6)`
-- **TODO:** `[ ]` Add brief connecting text showing how substituting $\sigma(k) \approx [\text{NH}_3]^{ads}(k)$ ($A_7$) and $n\tau = t_s$ into Eq. (9) (from Eq. (6)) yields Eq. (11).
+- **TODO:** `[x]` Bridged Eqs. (6), (9), and (10) via $\sigma(k)$ and $t_s = n\tau$ directly to Eq. (11) under $A_7$ in `secs/2-modeling/2-physical_models.tex`.
 
 #### #8. Explain the factor of 2 in Eq. (16)
 - **Type:** Highlight (`Comment on Text`)
@@ -129,7 +129,7 @@ $$\sigma^{ub}(k+1) = \sigma(k) + t_s k_{ads}[\text{NH}_3]^{in}(k)(\Gamma - \sigm
 $$\{\text{NH}_3\}^{in}(k) = \underbrace{2 r_u}_{\text{rate}} \times \underbrace{t_s u_2(k)}_{\text{volume injected}} \times \underbrace{t_s}_{\text{duration}}$$
 
 - **Comment:** `why the 2 in this equation?`
-- **TODO:** `[ ]` State explicitly that the factor of `2` reflects stoichiometry (1 mol urea produces 2 mol $\text{NH}_3$ in the preceding aggregate reaction) and double-check unit consistency of $r_u$ and $t_s$ in Eq. (16).
+- **TODO:** `[x]` Explained 1:2 urea-to-$\text{NH}_3$ stoichiometry ($2r_u$ production rate) before Eq. (16), clarified `\ammonia\text{ rate}` underbrace in `secs/2-modeling/2-physical_models.tex` (lines 83 to 94), and added $r_u$ and $u_2(k)$ units in `secs/0-front-back/0-symb_list.tex` (lines 18 and 21).
 
 ### Page 5
 
@@ -141,7 +141,7 @@ $$\{\text{NH}_3\}^{in}(k) = \underbrace{2 r_u}_{\text{rate}} \times \underbrace{
 - **Highlighted Text:** $f_\sigma(k)$
 - **Context:** Left-hand side of Eq. (24), introduced right after *"Substituting (21) at times $k$ and $k-1$ into (22) eliminates $\sigma$ entirely:"*
 - **Comment:** `isn't this just eta (k+1)? why use the sigma subscript for f?`
-- **TODO:** `[ ]` Explain before Eq. (24) that $f_\sigma(k)$ represents the unbounded $\eta(k+1)$ recursion (corresponding to $\sigma^{ub}$) prior to saturation clamping in Eq. (26), or rename (e.g., $\eta^{ub}(k+1)$) for clarity.
+- **TODO:** `[x]` Renamed $f_\sigma(k) \to \eta^{ub}(k+1)$ in Eqs. (24) and (26), aligned Eq. (22) to $\sigma^{ub}(k)$ in `secs/2-modeling/3-NOx_IO_model.tex`, updated `secs/2-modeling/4-parametrization.tex`, replaced `$f_\sigma(k)$` with `$\eta^{ub}(k+1)$` in `secs/0-front-back/0-symb_list.tex`, and synced `ref_notes/NotesMD/derivation.md`.
 
 #### #10. Include $u_2$ in the list of measurable inputs for switching
 - **Type:** Highlight (`Comment on Text`)
@@ -186,7 +186,7 @@ $$\bar\eta_F(k+1) = \bar\eta_F(k) + u_{2F}(k-1)\phi_2(k-1)\theta_\Gamma - u_{2F}
 - **Highlighted Text:** $\Phi_{\text{sat}}\,\theta_{\text{sat}} \succeq H$
 - **Context:** Constraint of the linear program in Eq. (36): $\hat\theta_{\text{sat}} = \arg\min_{\theta_{\text{sat}}} \mathbf{1}^T\Phi_{\text{sat}}\theta_{\text{sat}} \quad \text{s.t.} \quad \Phi_{\text{sat}}\theta_{\text{sat}} \succeq H$.
 - **Comment:** `why is this true?  (or how can I see this from the other equations?)`
-- **TODO:** `[ ]` Explain explicitly how stacking the per-step inequality from Eq. (25) / Eq. (35) over $k = 1, \ldots, N-1$ forms $\Phi_{\text{sat}}\theta_{\text{sat}} \succeq H$, and resolve the $k$ vs. $k+1$ time-index mismatch between Eq. (35) and $H$ in Eq. (36).
+- **TODO:** `[x]` Linked Eqs. (25) and (32) to Eq. (35), explained row-wise stacking over $k=1,\ldots,N-1$ for Eq. (36), and aligned $\eta(k+1)$ / $\eta_\chi(k+1)$ time indices across Eqs. (35), (37), (47), (48), and (50).
 
 #### #14. Discuss Figs. 6 and 7, define RMC/FTP, and add a results discussion section
 - **Type:** Sticky Note (`Text`)
@@ -195,7 +195,7 @@ $$\bar\eta_F(k+1) = \bar\eta_F(k) + u_{2F}(k-1)\phi_2(k-1)\theta_\Gamma - u_{2F}
 - **LaTeX Source:** `secs/3-sysID/1-sat_estimation.tex` (lines 32 to 56, `fig::eta_bounds_rmc` and `fig::eta_bounds_hftp`)
 - **Anchor Location:** Right margin beside Figure 6 (*Saturated ceiling for RMC data*) and Figure 7 (*Saturated ceiling for hot-FTP data*).
 - **Comment:** `these figures need to be discussed in the text; we also need to explain what RMC and FTP mean; I would suggest inserting a new section here to fully discuss the results`
-- **TODO:** `[ ]` Define RMC (Ramped Modal Cycle) and FTP (Federal Test Procedure, hot/cold) drive cycles when first introduced, reference and discuss Figs. 6 and 7 in text, and decide whether to reorganize/add a dedicated experimental setup & results discussion section.
+- **TODO:** `[x]` Created Subsection `3.4 Experimental Results and Discussion` (`secs/3-sysID/3b-results.tex`), defined RMC, hot-FTP, and cold-FTP drive cycles, added the cold-FTP bounds figure, and discussed all saturated ceiling figures (`Figs. 6 to 8`) in text.
 
 ### Page 7
 
@@ -206,7 +206,7 @@ $$\bar\eta_F(k+1) = \bar\eta_F(k) + u_{2F}(k-1)\phi_2(k-1)\theta_\Gamma - u_{2F}
 - **LaTeX Source:** `secs/3-sysID/1-sat_estimation.tex` (lines 59 to 82, `tab::sat_parm_est`), `secs/3-sysID/2-segment_id.tex` (lines 14 to 39, `fig::cat_mode_det`, `tab::sat_data_perc`), and `secs/3-sysID/3-unsat_estimation.tex` (lines 31 to 86, `tab::results`, `fig::eta_sim_cftp`, `fig::eta_sim_hftp`, `fig::eta_sim_rmc`)
 - **Anchor Location:** Between Column 1 and Column 2 on Page 7, beside Fig. 8 (*Catalyst mode detection: DG RMC*) and across the spread containing Table 1, Table 2, Table 3, Fig. 9, Fig. 10, and Fig. 11.
 - **Comment:** `all these tables and figures need to be discussed in order in the text`
-- **TODO:** `[ ]` Add explicit in-text `\ref{...}` callouts and commentary in sequential order for Table 1, Fig. 8, Table 2, Table 3, Fig. 9, Fig. 10, Fig. 11 (and Table 4 in Sec. 3.4).
+- **TODO:** `[x]` Referenced and discussed all 11 Section 3 floats sequentially in `secs/3-sysID/3b-results.tex` and `secs/3-sysID/4-cross_validation.tex` (`Figs. 6 to 8`, `Table 1`, `Fig. 9`, `Table 2`, `Table 3`, `Figs. 10 to 12`, and `Table 4`).
 
 ### Page 8
 
@@ -229,7 +229,7 @@ $$\bar\eta_F(k+1) = \bar\eta_F(k) + u_{2F}(k-1)\phi_2(k-1)\theta_\Gamma - u_{2F}
 - **LaTeX Source:** `secs/4-practical_considerations/2-cross_sensitivity.tex` (lines 23 to 28, `fig::cross_sensitivity`)
 - **Anchor Location:** Placed directly above Figure 12 (*$\text{NO}_\text{x}$ sensor cross-sensitivity to tailpipe ammonia*), which plots `aged_hftp Test-cell Data` for $[\text{NO}_\text{x}]^{out}$ FTIR (blue), $[\text{NO}_\text{x}]^{out}$ $\text{NO}_\text{x}$ sensor (red/orange), and $[\text{NH}_3]^{out}$ FTIR (green).
 - **Comment:** `this figure needs to be better explained; note that the red trace is higher than the blue whenever there is nonzero NH3`
-- **TODO:** `[ ]` Expand the discussion of Fig. 12 in `secs/4-practical_considerations/2-cross_sensitivity.tex` to explain the FTIR $\text{NO}_\text{x}$, commercial $\text{NO}_\text{x}$ sensor, and FTIR $\text{NH}_3$ traces and highlight how the sensor (red) trace exceeds the true FTIR $\text{NO}_\text{x}$ (blue) trace whenever tailpipe $\text{NH}_3$ (green) is nonzero.
+- **TODO:** `[x]` Expanded the discussion of `fig::cross_sensitivity` (now Fig. 13) in `secs/4-practical_considerations/2-cross_sensitivity.tex` to describe all three traces (`[\text{NO}_\text{x}]^{out}` FTIR blue, commercial sensor orange, `[\text{NH}_3]^{out}` FTIR green) and quantify the positive cross-sensitivity bias during ammonia slip ($t \approx 660\text{--}950\text{ s}$, peaking near $750\text{ s}$).
 
 #### #18. Grammar fix ("directly, this" to "directly so this")
 - **Type:** Highlight (`Comment on Text`)

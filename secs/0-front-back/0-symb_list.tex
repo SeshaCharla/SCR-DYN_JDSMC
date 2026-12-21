@@ -6,19 +6,18 @@
     % --- Small Alphabets ---
     \entry{$b_{urea}$}{Urea-to-ammonia conversion factor}
     \entry{$f_s$}{Sampling frequency $(Hz)$}
-    \entry{$f_\sigma(k)$}{Unsaturated $\eta$-recursion function}
     \entry{$g_{\sat}(\sigma)$}{Saturation switching function for adsorbed ammonia}
     \entry{$k_{ads}$}{Ammonia adsorption rate constant}
     \entry{$k_{des}$}{Ammonia desorption rate constant}
-    \entry{$k_{od}$}{Combined oxidation and desorption rate constant}
+    \entry{$k_{od}$}{Combined oxidation and desorption rate constant ($k_{oxi} + k_{des}$)}
     \entry{$k_{oxi}$}{Ammonia oxidation (AMOX) rate constant}
     \entry{$k_{s2v}$}{Surface-to-volume ratio $A_{scr}/V$ $(m^{-1})$}
     \entry{$k_{scr}$}{Standard SCR reaction rate constant}
     \entry{$n$}{Number of residence times per sampling period}
-    \entry{$r_u$}{Urea decomposition rate}
+    \entry{$r_u$}{Urea decomposition rate $(mol/(m^3\cdot s))$}
     \entry{$t_s$}{Sampling time $(s)$}
     \entry{$u_1(k)$}{Inlet $\nox$ concentration $\con{\nox}^{in}(k)$ $(mol/m^3)$}
-    \entry{$u_2(k)$}{Urea injection rate (control input)}
+    \entry{$u_2(k)$}{Urea volumetric injection rate $(m^3/s)$}
     \entry{$u_{2F}(k)$}{Flow-normalized urea injection rate $u_2(k)/F(k)$}
     \entry{$u_{inj}$}{Urea injection rate (CSTR model)}
     \entry{$x_1(k)$}{Outlet $\nox$ concentration $\con{\nox}^{out}(k)$ $(mol/m^3)$}
@@ -43,6 +42,7 @@
     \entry{$\eta(k)$}{$\nox$ reduction per sample $(mol/m^3)$}
     \entry{$\bar\eta_F(k)$}{Flow-scaled $\nox$ reduction}
     \entry{$\eta_{\sat}(k)$}{$\nox$ reduction ceiling at catalyst saturation}
+    \entry{$\eta^{ub}(k+1)$}{Unbounded $\nox$ reduction per sample $(mol/m^3)$}
     \entry{$\theta_{\sat}$}{Parameter vector for saturated model}
     \entry{$\theta_{\nox}$}{Parameter vector for unsaturated dynamics and guard condition}
     \entry{$\nu_u$}{Urea dosing constant $(2 r_u t_s \rho_0)$}

@@ -1,6 +1,14 @@
 \subsection{$\nox$ Sensor Cross-Sensitivity \label{sec::cross_sensitivity}}
 
-Commercial $\nox$ sensors are sensitive to ammonia in the gas mixture along with $\nox$. Figure~\ref{fig::cross_sensitivity} shows the effect of cross-sensitivity on commercial $\nox$ sensors due to tailpipe ammonia. This introduces a non-negative directional error in the measured tailpipe $\nox$ concentration $y_1(k)$:
+Commercial $\nox$ sensors are sensitive to ammonia in the gas mixture along with $\nox$. Figure~\ref{fig::cross_sensitivity}
+illustrates this effect on the aged hot-FTP test-cell dataset ($t = 560$--$1200\text{ s}$), comparing the true reference
+tailpipe $\nox$ concentration ($\con{\nox}^{out}$ FTIR, blue), the commercial tailpipe $\nox$ sensor reading (orange),
+and tailpipe ammonia slip ($\con{\ammonia}^{out}$ FTIR, green). Whenever tailpipe ammonia slip rises appreciably
+(notably across $t \approx 660$--$950\text{ s}$), the commercial sensor trace rises well above the true FTIR $\nox$
+trace; for instance, at $t \approx 750\text{ s}$ when $\con{\ammonia}^{out}$ peaks near
+$0.24\times 10^{-3}\,\text{mol/m}^3$, the sensor reading reaches $\approx 0.93\times 10^{-3}\,\text{mol/m}^3$ compared
+to the true FTIR $\nox$ concentration of $\approx 0.40\times 10^{-3}\,\text{mol/m}^3$. This interference introduces a
+non-negative directional error in the measured tailpipe $\nox$ concentration $y_1(k)$:
 \begin{align}
     y_1(k) = x_1(k) + \varepsilon_\chi(k) \label{eqn::cross_sens_model}
 \end{align}
@@ -30,13 +38,13 @@ where $\varepsilon_{\bar\eta_F}(k) \ge 0$ is the non-negative directional distur
 \subsubsection{Preservation of the Saturated Bounding Condition for Segment Detection}
 The directional nature of the cross-sensitivity error preserves the physical upper bound provided by the saturated model response $\eta_{\sat}(k)$:
 \begin{align}
-    \eta_{\sat}(k) \ge \eta(k) = \eta_\chi(k) + \varepsilon_\chi(k) \ge \eta_\chi(k) \label{eqn::eta_sat_bound_cross}
+    \eta_{\sat}(k) \ge \eta(k{+}1) = \eta_\chi(k{+}1) + \varepsilon_\chi(k{+}1) \ge \eta_\chi(k{+}1) \label{eqn::eta_sat_bound_cross}
 \end{align}
-Because $\eta_{\sat}(k) \ge \eta_\chi(k)$ holds unconditionally, the linear programming problem for saturated parameter estimation remains feasible under cross-sensitivity. The constraint envelope continues to enclose all measured data points.
+Because $\eta_{\sat}(k) \ge \eta_\chi(k{+}1)$ holds unconditionally, the linear programming problem for saturated parameter estimation remains feasible under cross-sensitivity. The constraint envelope continues to enclose all measured data points.
 
 For catalyst mode detection, the near-saturation classification criterion is:
 \begin{align}
-    \abs{\hat\eta_{\sat}(k) - \eta_\chi(k)} \le \epsilon_{\sat} \label{eqn::sat_detect_cross}
+    \abs{\hat\eta_{\sat}(k) - \eta_\chi(k{+}1)} \le \epsilon_{\sat} \label{eqn::sat_detect_cross}
 \end{align}
 The threshold $\epsilon_{\sat}$ is adjusted upward to absorb cross-sensitivity variations along with nominal prediction error variance.
 
@@ -47,7 +55,7 @@ Although feasibility is preserved, cross-sensitivity introduces a systematic bia
 \end{align}
 In the LP formulation, the cost function absorbs the aligned component:
 \begin{align}
-    J(\theta_{\sat}) = \sum_{k=0}^{N-1} \lr{\phi_{\sat}^T(k) \lr{\theta_{\sat} + \theta_{\varepsilon_\chi}} - \eta_\chi(k)}
+    J(\theta_{\sat}) = \sum_{k=1}^{N-1} \lr{\phi_{\sat}^T(k) \lr{\theta_{\sat} + \theta_{\varepsilon_\chi}} - \eta_\chi(k{+}1)}
 \end{align}
 As a result, the estimated parameter vector becomes:
 \begin{align}
