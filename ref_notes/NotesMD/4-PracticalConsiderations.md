@@ -47,7 +47,7 @@ $$
 n = \frac{t_s}{\tau} = \frac{t_s F}{\tau_0} > 1 \implies \boxed{F > \frac{\tau_0}{t_s}}
 $$
 
-For an SCR-ASC chamber volume $V_{scr} \approx 2.5 \times 10^{-2}\ \text{m}^3$ and exhaust gas density $\rho_0 \approx 1.2\ \text{kg/m}^3$ at $250^\circ\text{C}$, the characteristic mass constant is $\tau_0 \approx 30\ \text{g}$. At a sampling interval of $t_s = 1\ \text{s}$, this condition requires $F > 30\ \text{g/s}$ ($1.8\ \text{kg/min}$). Samples below this threshold, as well as near-zero flow conditions where flow-normalized variables $u_{1F} = u_1 / F$ and $u_{2F} = u_2 / F$ encounter numerical singularities, must be removed.
+For an SCR-ASC chamber volume $V_{scr} \approx 2.5 \times 10^{-2}\ \text{m}^3$ and exhaust gas density $\rho_0 \approx 1.2\ \text{kg/m}^3$ at $250^\circ\text{C}$, the characteristic mass constant is $\tau_0 = V_{scr}\rho_0 \approx 30\ \text{g}$. At a sampling interval of $t_s = 1\ \text{s}$, this condition requires $F > 30\ \text{g/s}$ ($1.8\ \text{kg/min}$). Samples below this threshold, as well as near-zero flow conditions where flow-normalized variables $u_{1F} = u_1 / F$ and $u_{2F} = u_2 / F$ encounter numerical singularities, must be removed.
 
 At the opposite extreme, exceptionally high flow rates create a hydrodynamic ceiling on NOx conversion efficiency. When exhaust velocity is very high, the shortened residence time limits the contact duration between gaseous NOx and the catalyst surface, capping conversion regardless of available ammonia storage. This operational regime can mimic catalyst saturation and is handled by the switching model structure.
 
@@ -65,7 +65,7 @@ This requires that net NOx production from ammonia oxidation (AMOX) side reactio
 
 ## 2. NOx sensor cross-sensitivity to tailpipe ammonia
 
-Commercial NOx sensors are sensitive to ammonia in the gas mixture along with NOx. This induces a non-negative directional error in the measured tailpipe NOx concentration $y_1(k)$:
+Commercial NOx sensors are sensitive to ammonia in the gas mixture along with NOx. On the aged hot-FTP test-cell dataset ($t = 560$--$1200\text{ s}$), comparing the true reference tailpipe NOx ($[\text{NO}_x]^{out}$ FTIR, blue), commercial tailpipe NOx sensor reading (orange), and tailpipe ammonia slip ($[\text{NH}_3]^{out}$ FTIR, green) shows that whenever ammonia slip rises appreciably ($t \approx 660$--$950\text{ s}$), the sensor reading exceeds true FTIR NOx (peaking near $0.93\times 10^{-3}\text{ mol/m}^3$ vs. $0.40\times 10^{-3}\text{ mol/m}^3$ at $t \approx 750\text{ s}$ for $[\text{NH}_3]^{out}\approx 0.24\times 10^{-3}\text{ mol/m}^3$). This induces a non-negative directional error in the measured tailpipe NOx concentration $y_1(k)$:
 
 $$
 y_1(k) = x_1(k) + \varepsilon_\chi(k)
@@ -98,15 +98,15 @@ where $\varepsilon_{\bar{\eta}_F}(k) \ge 0$ is the non-negative directional dist
 The directional nature of the cross-sensitivity error preserves the physical upper bound provided by the saturated model response $\eta_{sat}(k)$:
 
 $$
-\eta_{sat}(k) \ge \eta(k) = \eta_\chi(k) + \varepsilon_\chi(k) \ge \eta_\chi(k)
+\eta_{sat}(k) \ge \eta(k+1) = \eta_\chi(k+1) + \varepsilon_\chi(k+1) \ge \eta_\chi(k+1)
 $$
 
-Because $\eta_{sat}(k) \ge \eta_\chi(k)$ holds unconditionally, the linear programming (LP) problem for saturated parameter estimation remains feasible under cross-sensitivity. The constraint envelope continues to enclose all measured data points.
+Because $\eta_{sat}(k) \ge \eta_\chi(k+1)$ holds unconditionally, the linear programming (LP) problem for saturated parameter estimation remains feasible under cross-sensitivity. The constraint envelope continues to enclose all measured data points.
 
 For catalyst mode detection, the near-saturation classification criterion is:
 
 $$
-|\hat{\eta}_{sat}(k) - \eta_\chi(k)| \le \epsilon_{sat}
+|\hat{\eta}_{sat}(k) - \eta_\chi(k+1)| \le \epsilon_{sat}
 $$
 
 The threshold $\epsilon_{sat}$ is adjusted upward to absorb cross-sensitivity variations along with nominal prediction error variance.
@@ -122,7 +122,7 @@ $$
 In the LP formulation, the cost function absorbs the aligned component:
 
 $$
-J(\theta_{sat}) = \sum_{k=0}^{N-1} \left( \phi_{sat}^T(k) (\theta_{sat} + \theta_{\varepsilon_\chi}) - \eta_\chi(k) \right)
+J(\theta_{sat}) = \sum_{k=1}^{N-1} \left( \phi_{sat}^T(k) (\theta_{sat} + \theta_{\varepsilon_\chi}) - \eta_\chi(k+1) \right)
 $$
 
 As a result, the estimated parameter vector becomes:
@@ -145,6 +145,6 @@ $$
 y_{NO_x, \chi}(k) = \bar{\eta}_{F,\chi}(k) - \bar{\eta}_{F,\chi}(k-1) = y_{NO_x}(k) - \Delta\varepsilon_{\bar{\eta}_F}(k)
 $$
 
-where $\Delta\varepsilon_{\bar{\eta}_F}(k) = \varepsilon_{\bar{\eta}_F}(k) - \varepsilon_{\bar{\eta}_F}(k-1)$. This differencing operation amplifies both high-frequency sensor noise and rapid cross-sensitivity transients, losing the directionality of the error. While repeatable drive cycles in a test cell permit consistent identification, parameter estimates for the unsaturated model exhibit bidirectional uncertainty under transient conditions. Because production vehicles lack tailpipe ammonia sensors, $\varepsilon_\chi$ cannot be measured directly, this can be treated as an unknown bounded disturbance.
+where $\Delta\varepsilon_{\bar{\eta}_F}(k) = \varepsilon_{\bar{\eta}_F}(k) - \varepsilon_{\bar{\eta}_F}(k-1)$. This differencing operation amplifies both high-frequency sensor noise and rapid cross-sensitivity transients, losing the directionality of the error. While repeatable drive cycles in a test cell permit consistent identification, parameter estimates for the unsaturated model exhibit bidirectional uncertainty under transient conditions. Because production vehicles lack tailpipe ammonia sensors, $\varepsilon_\chi$ cannot be measured directly, so this is treated as an unknown bounded disturbance.
 
 ---

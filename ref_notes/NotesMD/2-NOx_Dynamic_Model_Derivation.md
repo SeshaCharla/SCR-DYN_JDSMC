@@ -16,8 +16,8 @@
 | $\tau = \tau_0/F$ | Residence time; $\tau_0 = V\rho_0$ |
 | $t_s = n\tau$ | Sampling period ($n$ residence times per sample) |
 | $u_1 = [\text{NO}_x]^{in}$, $x_1 = [\text{NO}_x]^{out}$ | Inlet / outlet NOx |
-| $u_2$ | Urea injection rate (ml/s); $F$ = exhaust mass flow; $T$ = temperature |
-| $k_{od} = k_{oxi} + k_{des}$ | Lumped oxidation + desorption rate constant |
+| $u_2$ | Urea volumetric injection rate ($\text{m}^3/\text{s}$ or $\text{ml/s}$); $F$ = exhaust mass flow; $T$ = temperature |
+| $k_{od} = k_{des} + k_{oxi}$ | Combined desorption and oxidation rate constant |
 
 ---
 
@@ -81,7 +81,7 @@ $$
 
 This $\sigma(k)$ is unobservable. We cannot measure the surface concentration at each sub-step.
 
-**A7 (ZOH):** $\sigma(k) \approx [\text{NH}_3]^{ads}(k)$, i.e., the surface concentration at the start of the sample dominates the average. Using $n\tau = t_s$:
+**A7 (ZOH):** $\sigma(k) \approx [\text{NH}_3]^{ads}(k)$, i.e., the surface concentration at the start of the sample dominates the average. Substituting $\sigma(k)$ into the telescopic sum collapses it to $n\tau(\Gamma\gamma_{ads}(k) - \sigma(k)\gamma_{des}(k))$, which equals the surface rate equation evaluated at $\sigma(k)$ and integrated over $t_s = n\tau$. Grouping $k_{od} = k_{des} + k_{oxi}$ and letting $u_1(k) = [\text{NO}_x]^{in}(k)$ yields:
 
 $$
 \sigma^{ub}(k{+}1) = \sigma(k) + t_s\,k_{ads}\,[\text{NH}_3]^{in}(k)\bigl(\Gamma - \sigma(k)\bigr) - t_s\,k_{od}\,\sigma(k) - t_s\,k_{scr}\,u_1(k)\,\sigma(k) \tag{S}
@@ -115,10 +115,10 @@ $$
 \text{NH}_2\text{-CO-NH}_2 \;\longrightarrow\; 2\,\text{NH}_3 + \text{CO}_2 + x\,\text{H}_2\text{O}
 $$
 
-Since the urea concentration in AdBlue is fixed, the decomposition rate $r_u = k_u\,[\text{urea}]$ is a constant. It depends only on the volume of solution injected, not on temperature (the injector preheats the solution). The total moles of NH$_3$ produced in one sampling period from injected volume $t_s\,u_2(k)$:
+Since the urea concentration in AdBlue is fixed, the urea decomposition rate $r_u = k_u\,[\text{urea}]$ is constant and independent of exhaust temperature (the injector preheats the solution). From the stoichiometry above, each mole of urea yields two moles of NH$_3$, so the volumetric NH$_3$ production rate is $2\,r_u$. Thus, the total moles of NH$_3$ produced in one sampling period depend only on the injected volume $t_s\,u_2(k)$ over duration $t_s$:
 
 $$
-\{\text{NH}_3\}^{in}(k) = \underbrace{2\,r_u}_{\text{rate}} \times \underbrace{t_s\,u_2(k)}_{\text{volume injected}} \times \underbrace{t_s}_{\text{duration}}
+\{\text{NH}_3\}^{in}(k) = \underbrace{2\,r_u}_{\text{NH}_3\text{ rate}} \times \underbrace{t_s\,u_2(k)}_{\text{volume injected}} \times \underbrace{t_s}_{\text{duration}}
 $$
 
 These moles are distributed evenly over the $n$ residence times. Dividing by the chamber volume $V$ and substituting $n = t_s/\tau$:
@@ -155,16 +155,16 @@ $$
 \sigma(k) = \frac{\eta(k{+}1)}{\tau(k)\,k_{s2v}\,k_{scr}(k)\,u_1(k)} \tag{E}
 $$
 
-Rewrite (S) compactly as:
+Rewrite (S) one step back as:
 
 $$
-\sigma(k) = \sigma(k{-}1)\,\gamma_{proc}(k{-}1) + \Gamma\,t_s\,k_{ads}(k{-}1)\,[\text{NH}_3]^{in}(k{-}1)
+\sigma^{ub}(k) = \sigma(k{-}1)\,\gamma_{proc}(k{-}1) + \Gamma\,t_s\,k_{ads}(k{-}1)\,[\text{NH}_3]^{in}(k{-}1)
 $$
 
-where $\gamma_{proc}(k) = 1 - t_s\bigl(k_{ads}(k)\,[\text{NH}_3]^{in}(k) + k_{scr}(k)\,u_1(k) + k_{od}(k)\bigr)$ collects all terms that act on the current surface state. Substituting (E) at times $k$ and $k{-}1$ eliminates $\sigma$ entirely:
+where $\gamma_{proc}(k) = 1 - t_s\bigl(k_{ads}(k)\,[\text{NH}_3]^{in}(k) + k_{scr}(k)\,u_1(k) + k_{od}(k)\bigr)$ collects all terms that act on the current surface state. Substituting (E) for $\sigma(k{-}1)$ and the corresponding unbounded update $\sigma^{ub}(k) = \eta^{ub}(k{+}1)/[\tau(k)\,k_{s2v}\,k_{scr}(k)\,u_1(k)]$ eliminates $\sigma$ entirely:
 
 $$
-f_\sigma(k) = \eta(k)\;\frac{\tau(k)}{\tau(k{-}1)}\;\frac{u_1(k)}{u_1(k{-}1)}\;\frac{k_{scr}(k)}{k_{scr}(k{-}1)}\;\gamma_{proc}(k{-}1) \;+\; t_s\,k_{s2v}\,\Gamma\,\tau(k)\,u_1(k)\,[\text{NH}_3]^{in}(k{-}1)\,k_{scr}(k)\,k_{ads}(k{-}1)
+\eta^{ub}(k{+}1) = \eta(k)\;\frac{\tau(k)}{\tau(k{-}1)}\;\frac{u_1(k)}{u_1(k{-}1)}\;\frac{k_{scr}(k)}{k_{scr}(k{-}1)}\;\gamma_{proc}(k{-}1) \;+\; t_s\,k_{s2v}\,\Gamma\,\tau(k)\,u_1(k)\,[\text{NH}_3]^{in}(k{-}1)\,k_{scr}(k)\,k_{ads}(k{-}1)
 $$
 
 **Switching condition without $\sigma$.** From (E), the denominator $\tau\,k_{s2v}\,k_{scr}\,u_1$ is always positive, so $0 \le \sigma \le \Gamma$ maps directly to:
@@ -177,14 +177,14 @@ The switched dynamics are:
 
 $$
 \eta(k{+}1) = \begin{cases}
-f_\sigma(k) & \text{if } 0 \le f_\sigma(k) \le \eta_{sat}(k) \\[4pt]
-\eta_{sat}(k) & \text{if } f_\sigma(k) > \eta_{sat}(k) \\[4pt]
-0 & \text{if } f_\sigma(k) < 0
+\eta^{ub}(k{+}1) & \text{if } 0 \le \eta^{ub}(k{+}1) \le \eta_{sat}(k) \\[4pt]
+\eta_{sat}(k) & \text{if } \eta^{ub}(k{+}1) > \eta_{sat}(k) \\[4pt]
+0 & \text{if } \eta^{ub}(k{+}1) < 0
 \end{cases}
 \tag{SW}
 $$
 
-The switching is entirely in terms of $\eta$ and the measurable inputs ($u_1, F, T$), with no dependence on the unobservable $\sigma$.
+The switching is entirely in terms of $\eta$ and the measurable inputs ($u_1, u_2, F, T$), with no dependence on the unobservable $\sigma$.
 
 ---
 
@@ -192,20 +192,20 @@ The switching is entirely in terms of $\eta$ and the measurable inputs ($u_1, F,
 
 *(LaTeX: `4-parametrization.tex`)*
 
-The switched recursion (SW) is exact but contains ratio prefactors and individual rate constants. We now parametrize all three cases ($f_\sigma$, $\eta_{sat}$, and $0$) to obtain an identifiable model that is linear in parameters.
+The switched recursion (SW) is exact but contains ratio prefactors and individual rate constants. We now parametrize all three cases ($\eta^{ub}$, $\eta_{sat}$, and $0$) to obtain an identifiable model that is linear in parameters.
 
-**A8:** Rate constants vary polynomially with $T$ over the operating range (Taylor expansion of Arrhenius).
+**A8:** Rate constants vary polynomially with $T$ over the operating range (Taylor expansion of Arrhenius for sufficiently small perturbations about a reference temperature).
 
 **Chebyshev temperature basis.** For numerical stability, $[T_{min}, T_{max}]$ is mapped to $[-1,1]$ ($T_0 = (T_{max}+T_{min})/2$, $T_r = (T_{max}-T_{min})/2$):
 
 $$
-\phi_1(k) = \begin{bmatrix} \tfrac{T-T_0}{T_r} & 1 \end{bmatrix}, \qquad
-\phi_2(k) = \begin{bmatrix} 2\bigl(\tfrac{T-T_0}{T_r}\bigr)^2-1 & \tfrac{T-T_0}{T_r} & 1 \end{bmatrix}
+\phi_1(k) = \begin{bmatrix} \tfrac{T-T_0}{T_r} & 1 \end{bmatrix}^T, \qquad
+\phi_2(k) = \begin{bmatrix} 2\bigl(\tfrac{T-T_0}{T_r}\bigr)^2-1 & \tfrac{T-T_0}{T_r} & 1 \end{bmatrix}^T
 $$
 
 $\phi_1$ for individual rate constants (nearly linear in $T$); $\phi_2$ for products like $k_{scr/ads}\,\Gamma$ (contains an inflection).
 
-### 4a. Parametrizing $f_\sigma$ (unsaturated case)
+### 4a. Parametrizing $\eta^{ub}$ (unsaturated case)
 
 **A9:** $T(k) \approx T(k{-}1)$ (temperature changes slowly relative to sampling). Implies $k_{scr}(k)/k_{scr}(k{-}1) \approx 1$ and $k_{scr}(k)\,k_{ads}(k{-}1) \approx k_{scr/ads}(k{-}1)$.
 
@@ -217,7 +217,7 @@ $$
 \bar{\eta}_F(k) = \frac{F(k{-}1)}{u_1(k{-}1)}\;\eta(k)
 $$
 
-Multiplying $f_\sigma$ by $F(k)/u_1(k)$ converts $\eta \to \bar{\eta}_F$ on both sides (ratio prefactor becomes unity).
+Multiplying $\eta^{ub}(k{+}1)$ by $F(k)/u_1(k)$ converts $\eta \to \bar{\eta}_F$ on both sides: the ratio prefactor becomes unity, while in the adsorption source term $u_1(k)$ cancels and $F(k)\tau(k) = \tau_0$ (so no $u_1$ factor appears in the $\theta_\Gamma$ term).
 
 **A11:** Urea model (U) applies: $[\text{NH}_3]^{in}(k) = \nu_u\,u_2(k)/F(k)$.
 
@@ -228,10 +228,10 @@ Expanding $\gamma_{proc}$, substituting A11-A12, and replacing each rate constan
 $$
 \boxed{
 \bar{\eta}_F(k{+}1) = \bar{\eta}_F(k)
-+ u_{2F}(k{-}1)\,\phi_2(k{-}1)\,\theta_\Gamma
-- u_{2F}(k{-}1)\,\bar{\eta}_F(k)\,\phi_1(k{-}1)\,\theta_{\eta_{ads}}
-- \bar{\eta}_F(k)\,\phi_1(k{-}1)\,\theta_{\eta_{od}}
-- u_1(k{-}1)\,\bar{\eta}_F(k)\,\phi_1(k{-}1)\,\theta_{\eta_{scr}}
++ u_{2F}(k{-}1)\,\phi_2^T(k{-}1)\,\theta_\Gamma
+- u_{2F}(k{-}1)\,\bar{\eta}_F(k)\,\phi_1^T(k{-}1)\,\theta_{\eta_{ads}}
+- \bar{\eta}_F(k)\,\phi_1^T(k{-}1)\,\theta_{\eta_{od}}
+- u_1(k{-}1)\,\bar{\eta}_F(k)\,\phi_1^T(k{-}1)\,\theta_{\eta_{scr}}
 }
 \tag{D}
 $$
@@ -259,11 +259,11 @@ $\theta_{sat}$ is a separate parameter vector (not shared with the unsaturated d
 
 ### 4c. Guard condition
 
-The adsorption-related terms in (D) are $u_{2F}\,\phi_2\,\theta_\Gamma - u_{2F}\,\bar{\eta}_F\,\phi_1\,\theta_{\eta_{ads}}$. The catalyst remains unsaturated when this is non-negative, which rearranges to:
+The adsorption-related terms in (D) are $u_{2F}\,\phi_2^T\,\theta_\Gamma - u_{2F}\,\bar{\eta}_F\,\phi_1^T\,\theta_{\eta_{ads}}$. The catalyst remains unsaturated when this is non-negative, which rearranges to:
 
 $$
 \phi_g^T(k)\,\theta_{NO_x} \le 0, \qquad
-\phi_g(k) = \begin{bmatrix} \bar{\eta}_F(k)\,\phi_1^T(k{-}1) \\ \mathbf{0} \\ \mathbf{0} \\ -\phi_2^T(k{-}1) \end{bmatrix}, \quad
+\phi_g(k) = \begin{bmatrix} \bar{\eta}_F(k)\,\phi_1(k{-}1) \\ \mathbf{0} \\ \mathbf{0} \\ -\phi_2(k{-}1) \end{bmatrix}, \quad
 \theta_{NO_x} = \begin{bmatrix} \theta_{\eta_{ads}} \\ \theta_{\eta_{od}} \\ \theta_{\eta_{scr}} \\ \theta_\Gamma \end{bmatrix}
 $$
 
@@ -276,7 +276,7 @@ Let $G(k) = \phi_g^T(k)\,\theta_{NO_x}$. The switched dynamics in $\bar{\eta}_F$
 $$
 \boxed{
 \bar{\eta}_F(k{+}1) = \begin{cases}
-\bar{\eta}_F(k) + \phi_{NO_x}^T\,\theta_{NO_x} & G(k) \le 0,\; \bar{\eta}_F > 0 \\[4pt]
+\bar{\eta}_F(k) + \phi_{NO_x}^T(k)\,\theta_{NO_x} & G(k) \le 0,\; \bar{\eta}_F > 0 \\[4pt]
 \phi_2^T(k)\,\theta_{sat} & G(k) > 0 \\[4pt]
 0 & \bar{\eta}_F = 0,\; G(k) \le 0
 \end{cases}

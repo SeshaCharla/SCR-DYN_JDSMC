@@ -14,23 +14,23 @@ The switched model (Section 4d of the derivation) has two parameter vectors: $\t
 
 ### 1a. Bounding condition
 
-From Section 4b, $\bar{\eta}_{F,sat}(k) = \phi_2^T(k)\,\theta_{sat}$. This ceiling bounds the actual reduction at every time step:
+From Section 4b and Eq. (SW), $\bar{\eta}_F(k{+}1) \le \bar{\eta}_{F,sat}(k) = \phi_2^T(k)\,\theta_{sat}$. Converting back to $\eta$ space via $\eta(k{+}1) = \frac{u_1(k)}{F(k)}\,\bar{\eta}_F(k{+}1)$, this ceiling bounds the actual reduction at the next step:
 
 $$
-\eta_{sat}(k) = \phi_{sat}^T(k)\,\theta_{sat} \ge \eta(k) \qquad \forall\, k
+\eta_{sat}(k) = \phi_{sat}^T(k)\,\theta_{sat} \ge \eta(k{+}1) \qquad \forall\, k \in \{1, \ldots, N{-}1\}
 $$
 
-where $\phi_{sat}(k) = \frac{u_1(k)}{F(k)}\,\phi_2(T(k))$ is the saturated-model regressor (converting $\bar{\eta}_{F,sat}$ from the derivation back to $\eta$ space). This holds because $\sigma = \Gamma$ always produces at least as much reduction as any $\sigma \le \Gamma$. The bound is mode-independent, so all data can be used.
+where $\phi_{sat}(k) = \frac{u_1(k)}{F(k)}\,\phi_2(T(k))$ is the saturated-model regressor. This holds because $\sigma = \Gamma$ always produces at least as much reduction as any $\sigma \le \Gamma$. The bound is mode-independent, so all data can be used.
 
 ### 1b. LP formulation
 
-Since the bound must hold for every time step, the optimal $\hat{\theta}_{sat}$ is the one that produces the tightest possible envelope over the data. This is a linear program: minimize the total area under the saturated curve subject to the bound constraint:
+Since the bound must hold for every step $k = 1, \ldots, N{-}1$, stacking all $N{-}1$ scalar inequalities $\phi_{sat}^T(k)\,\theta_{sat} \ge \eta(k{+}1)$ row-wise yields the componentwise constraint $\Phi_{sat}\,\theta_{sat} \succeq H$. Minimizing $\sum_{k=1}^{N-1}\eta_{sat}(k) = \mathbf{1}^T\Phi_{sat}\,\theta_{sat}$ gives the tightest possible envelope over the data:
 
 $$
 \hat{\theta}_{sat} = \arg\min_{\theta_{sat}} \;\mathbf{1}^T\,\Phi_{sat}\,\theta_{sat} \qquad \text{s.t.} \quad \Phi_{sat}\,\theta_{sat} \succeq H
 $$
 
-where $\Phi_{sat} = [\phi_{sat}(1), \ldots, \phi_{sat}(N{-}1)]^T$ and $H = [\eta(2), \ldots, \eta(N)]^T$.
+where $\Phi_{sat} = [\phi_{sat}(1), \ldots, \phi_{sat}(N{-}1)]^T$, $H = [\eta(2), \ldots, \eta(N)]^T$, and $\succeq$ denotes componentwise inequality.
 
 The operating temperature range is partitioned into two zones to capture the non-monotone dependence of $k_{scr}\,\Gamma$ on $T$. "High" refers to the upper partition (RMC: 250-350°C; hot-FTP: 200-300°C); "low" refers to the lower partition (cold-FTP only, below 200°C). Each zone has its own $\theta_{sat}$.
 
@@ -41,22 +41,22 @@ The operating temperature range is partitioned into two zones to capture the non
 | cold-FTP | high | -0.19 | 0.97 | 40.69 | -0.28 | 1.82 | 38.97 |
 | cold-FTP | low | 0.26 | 5.97 | 45.00 | 0.39 | 8.25 | 50.63 |
 
-Bounded $\eta$ plots (saturated ceiling as tight envelope over actual data):
+Bounded $\eta$ plots (saturated ceiling as tight upper envelope over actual data across RMC $250$--$350\,{}^\circ\text{C}$, hot-FTP $200$--$300\,{}^\circ\text{C}$, and cold-FTP starting $< 200\,{}^\circ\text{C}$, showing inverse dependence on mass flow $F$ and lower ceiling under aging; note cold-FTP raw data briefly dip negative around $t \approx 50\text{ s}$ prior to filtering):
 
 | Degreened | Aged |
 |-----------|------|
-| ![DG cold-FTP](../Thesis/figs/4-NOx_mdl/2_figs/bounded_eta_plots/eta_bounds_dg_cftp.png) | ![Aged cold-FTP](../Thesis/figs/4-NOx_mdl/2_figs/bounded_eta_plots/eta_bounds_aged_cftp.png) |
-| ![DG hot-FTP](../Thesis/figs/4-NOx_mdl/2_figs/bounded_eta_plots/eta_bounds_dg_hftp.png) | ![Aged hot-FTP](../Thesis/figs/4-NOx_mdl/2_figs/bounded_eta_plots/eta_bounds_aged_hftp.png) |
 | ![DG RMC](../Thesis/figs/4-NOx_mdl/2_figs/bounded_eta_plots/eta_bounds_dg_rmc.png) | ![Aged RMC](../Thesis/figs/4-NOx_mdl/2_figs/bounded_eta_plots/eta_bounds_aged_rmc.png) |
+| ![DG hot-FTP](../Thesis/figs/4-NOx_mdl/2_figs/bounded_eta_plots/eta_bounds_dg_hftp.png) | ![Aged hot-FTP](../Thesis/figs/4-NOx_mdl/2_figs/bounded_eta_plots/eta_bounds_aged_hftp.png) |
+| ![DG cold-FTP](../Thesis/figs/4-NOx_mdl/2_figs/bounded_eta_plots/eta_bounds_dg_cftp.png) | ![Aged cold-FTP](../Thesis/figs/4-NOx_mdl/2_figs/bounded_eta_plots/eta_bounds_aged_cftp.png) |
 
 ---
 
 ## 2. Segment identification using $\theta_{sat}$
 
-With $\hat{\theta}_{sat}$ estimated, the saturated response $\hat{\eta}_{sat}(k) = \phi_{sat}^T(k)\,\hat{\theta}_{sat}$ is computed for each time step. A data point is classified as near-saturated if:
+With $\hat{\theta}_{sat}$ estimated, the saturated response $\hat{\eta}_{sat}(k) = \phi_{sat}^T(k)\,\hat{\theta}_{sat}$ is computed for each time step. A data point at step $k{+}1$ is classified as near-saturated if:
 
 $$
-|\hat{\eta}_{sat}(k) - \eta(k)| \le \epsilon_{sat} \implies \text{saturated operation}
+|\hat{\eta}_{sat}(k) - \eta(k{+}1)| \le \epsilon_{sat} \implies \text{saturated operation}
 $$
 
 The threshold $\epsilon_{sat}$ is chosen from the prediction error variance ($\epsilon_{sat} = 2.5 \times 10^{-3}\;\text{mol/m}^3$ for the test-cell dataset). The saturated response depends only on $u_1$, $F$, $T$ (not on the previous state or urea dosing), so it can be evaluated without simulation.
@@ -111,13 +111,13 @@ With both $\hat{\theta}_{sat}$ and $\hat{\theta}_{NO_x}$, the full switched mode
 
 The CSTR baseline column shows the linearized single-CSTR model fit on the same data for comparison.
 
-Simulation overlays (training data):
+Simulation overlays (training data, ordered RMC, hot-FTP, cold-FTP to match the fit table; note cold-FTP shows cold-start switching chatter $< 400\text{ s}$ before tracking closely after warm-up):
 
 | Degreened | Aged |
 |-----------|------|
-| ![DG cold-FTP](../Thesis/figs/4-NOx_mdl/3_figs/eta_sim_dg_cftp.png) | ![Aged cold-FTP](../Thesis/figs/4-NOx_mdl/3_figs/eta_sim_aged_cftp.png) |
-| ![DG hot-FTP](../Thesis/figs/4-NOx_mdl/3_figs/eta_sim_dg_hftp.png) | ![Aged hot-FTP](../Thesis/figs/4-NOx_mdl/3_figs/eta_sim_aged_hftp.png) |
 | ![DG RMC](../Thesis/figs/4-NOx_mdl/3_figs/eta_sim_dg_rmc.png) | ![Aged RMC](../Thesis/figs/4-NOx_mdl/3_figs/eta_sim_aged_rmc.png) |
+| ![DG hot-FTP](../Thesis/figs/4-NOx_mdl/3_figs/eta_sim_dg_hftp.png) | ![Aged hot-FTP](../Thesis/figs/4-NOx_mdl/3_figs/eta_sim_aged_hftp.png) |
+| ![DG cold-FTP](../Thesis/figs/4-NOx_mdl/3_figs/eta_sim_dg_cftp.png) | ![Aged cold-FTP](../Thesis/figs/4-NOx_mdl/3_figs/eta_sim_aged_cftp.png) |
 
 ---
 

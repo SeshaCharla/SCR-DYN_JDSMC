@@ -181,10 +181,10 @@ $$
 \sigma(k) = \frac{\eta(k+1)}{\tau(k) k_{s2v} k_{scr}(k) u_1(k)}
 $$
 
-Similarly, the unbounded surface update $\sigma^{ub}(k)$ maps to the unbounded reduction candidate $f_\sigma(k)$ via the same positive proportionality factor:
+Similarly, the unbounded surface update $\sigma^{ub}(k)$ maps to the unbounded reduction update $\eta^{ub}(k+1)$ via the same positive proportionality factor:
 
 $$
-\sigma^{ub}(k) = \frac{f_\sigma(k)}{\tau(k) k_{s2v} k_{scr}(k) u_1(k)}
+\sigma^{ub}(k) = \frac{\eta^{ub}(k+1)}{\tau(k) k_{s2v} k_{scr}(k) u_1(k)}
 $$
 
 Evaluating Eq. (11) at index $k-1$ and grouping terms multiplying $\sigma(k-1)$ gives the unbounded surface recursion (manuscript Eqs. (22) and (23)):
@@ -197,17 +197,17 @@ $$
 \gamma_{proc}(k) = 1 - t_s \left(k_{ads}(k) [\text{NH}_3]^{in}(k) + k_{scr}(k) u_1(k) + k_{od}(k)\right)
 $$
 
-(Note: manuscript Eq. (22) writes $\sigma(k)$ on the left-hand side assuming unsaturated operation at step $k$; keeping $\sigma^{ub}(k)$ explicit here shows directly how $f_\sigma(k)$ arises.) Substituting $\sigma^{ub}(k)$ and $\sigma(k-1)$ from Eq. (21) at times $k$ and $k-1$:
+Substituting $\sigma^{ub}(k)$ and $\sigma(k-1)$ from Eq. (21) at times $k$ and $k-1$:
 
 $$
-\frac{f_\sigma(k)}{\tau(k) k_{s2v} k_{scr}(k) u_1(k)} = \frac{\eta(k)}{\tau(k-1) k_{s2v} k_{scr}(k-1) u_1(k-1)} \gamma_{proc}(k-1) + \Gamma t_s k_{ads}(k-1) [\text{NH}_3]^{in}(k-1)
+\frac{\eta^{ub}(k+1)}{\tau(k) k_{s2v} k_{scr}(k) u_1(k)} = \frac{\eta(k)}{\tau(k-1) k_{s2v} k_{scr}(k-1) u_1(k-1)} \gamma_{proc}(k-1) + \Gamma t_s k_{ads}(k-1) [\text{NH}_3]^{in}(k-1)
 $$
 
 Multiplying both sides by $\tau(k) k_{s2v} k_{scr}(k) u_1(k)$ cancels $k_{s2v}$ in the first term and yields manuscript Eq. (24):
 
 $$
 \begin{aligned}
-f_\sigma(k) &= \eta(k) \left[\frac{\tau(k)}{\tau(k-1)}\right] \left[\frac{u_1(k)}{u_1(k-1)}\right] \left[\frac{k_{scr}(k)}{k_{scr}(k-1)}\right] \gamma_{proc}(k-1) \\
+\eta^{ub}(k+1) &= \eta(k) \left[\frac{\tau(k)}{\tau(k-1)}\right] \left[\frac{u_1(k)}{u_1(k-1)}\right] \left[\frac{k_{scr}(k)}{k_{scr}(k-1)}\right] \gamma_{proc}(k-1) \\
 &\quad + t_s k_{s2v} \Gamma \tau(k) u_1(k) [\text{NH}_3]^{in}(k-1) k_{scr}(k) k_{ads}(k-1)
 \end{aligned}
 $$
@@ -221,7 +221,7 @@ $$
 Applying $g_{sat}$ from Eqs. (12) and (13) gives the switched $\eta$-dynamics (manuscript Eq. (26)):
 
 $$
-\eta(k+1) = \begin{cases} f_\sigma(k) & \text{if } 0 \le f_\sigma(k) \le \eta_{sat}(k) \\ \eta_{sat}(k) & \text{if } f_\sigma(k) > \eta_{sat}(k) \\ 0 & \text{if } f_\sigma(k) < 0 \end{cases}
+\eta(k+1) = \begin{cases} \eta^{ub}(k+1) & \text{if } 0 \le \eta^{ub}(k+1) \le \eta_{sat}(k) \\ \eta_{sat}(k) & \text{if } \eta^{ub}(k+1) > \eta_{sat}(k) \\ 0 & \text{if } \eta^{ub}(k+1) < 0 \end{cases}
 $$
 
 ### 3.4 Temperature Basis and Flow-Scaled Parametrization (Manuscript Eqs. (27) to (34))
@@ -233,9 +233,9 @@ $$
 \phi_2(k) = \begin{bmatrix} 2\left(\dfrac{T(k)-T_0}{T_r}\right)^2 - 1 & \dfrac{T(k)-T_0}{T_r} & 1 \end{bmatrix}^T
 $$
 
-(Note on manuscript transpose convention: manuscript Eqs. (27), (28), and (30) omit the transpose symbol visually, whereas lines 47, 72, 86, and 100 of `4-parametrization.tex` explicitly use $\phi_1^T$ and $\phi_2^T$.)
+(Manuscript Eqs. (27), (28), and (30) use column-vector transposes $\phi_1^T$ and $\phi_2^T$ consistently.)
 
-Now apply $A_9$ ($k_{scr}(k)/k_{scr}(k-1) \approx 1$) and $A_{10}$ ($\tau(k) = \tau_0/F(k)$, so $\tau(k)/\tau(k-1) = F(k-1)/F(k)$) to the unsaturated recursion $\eta(k+1) = f_\sigma(k)$ in Eq. (24):
+Now apply $A_9$ ($k_{scr}(k)/k_{scr}(k-1) \approx 1$) and $A_{10}$ ($\tau(k) = \tau_0/F(k)$, so $\tau(k)/\tau(k-1) = F(k-1)/F(k)$) to the unsaturated recursion $\eta(k+1) = \eta^{ub}(k+1)$ in Eq. (24):
 
 $$
 \begin{aligned}
@@ -252,19 +252,19 @@ $$
 
 Multiplying both sides of the simplified Eq. (24) by $F(k)/u_1(k)$ transforms every term explicitly:
 
-1. Left-hand side:
+Term 1 (left-hand side):
 
 $$
 \frac{F(k)}{u_1(k)}\eta(k+1) = \bar\eta_F(k+1)
 $$
 
-2. First right-hand term (homogeneous process term):
+Term 2 (first right-hand homogeneous process term):
 
 $$
 \frac{F(k)}{u_1(k)} \cdot \eta(k) \left[\frac{F(k-1)}{F(k)}\right] \left[\frac{u_1(k)}{u_1(k-1)}\right] \gamma_{proc}(k-1) = \left[\frac{F(k-1)}{u_1(k-1)}\eta(k)\right] \gamma_{proc}(k-1) = \bar\eta_F(k) \gamma_{proc}(k-1)
 $$
 
-3. Second right-hand term (adsorption source term, resolving annotation `#12`):
+Term 3 (second right-hand adsorption source term, resolving annotation `#12`):
 
 $$
 \frac{F(k)}{u_1(k)} \cdot t_s k_{s2v} \Gamma \left[\frac{\tau_0}{F(k)}\right] u_1(k) [\text{NH}_3]^{in}(k-1) k_{scr}(k) k_{ads}(k-1) = t_s k_{s2v} \Gamma \tau_0 [\text{NH}_3]^{in}(k-1) k_{scr}(k) k_{ads}(k-1)
@@ -348,7 +348,7 @@ $$
 G(k) = \underbrace{\begin{bmatrix} \bar\eta_F(k) \phi_1^T(k-1) & \mathbf{0}_{1\times 2} & \mathbf{0}_{1\times 2} & -\phi_2^T(k-1) \end{bmatrix}}_{\phi_g(k)^T \in \mathbb{R}^{1\times 9}} \theta_{\text{NO}_x} \le 0
 $$
 
-Note on switching timing and depletion branch: $G(k) > 0$ tests whether $\bar\eta_F(k)$ has reached $\bar\eta_{F,sat}(k-1)$ (a 1-step lag relative to Eq. (26)'s next-step condition $f_\sigma(k) > \eta_{sat}(k)$). Furthermore, manuscript Eq. (34) writes the third branch as $0$ when $\bar\eta_F(k) = 0$ and $G(k) \le 0$; physically, if $\bar\eta_F(k) = 0$ while urea is dosed ($u_{2F}(k-1) > 0$), Eq. (30) gives $\bar\eta_F(k+1) = u_{2F}(k-1)\phi_2^T(k-1)\theta_\Gamma > 0$ rather than remaining at $0$. Clamping to $0$ only applies when the unbounded update goes negative ($\bar\eta_F(k) + \phi_{\text{NO}_x}^T(k)\theta_{\text{NO}_x} \le 0$), consistent with Eq. (26).
+Note on switching timing and depletion branch: $G(k) > 0$ tests whether $\bar\eta_F(k)$ has reached $\bar\eta_{F,sat}(k-1)$ (a 1-step lag relative to Eq. (26)'s next-step condition $\eta^{ub}(k+1) > \eta_{sat}(k)$). Furthermore, manuscript Eq. (34) writes the third branch as $0$ when $\bar\eta_F(k) = 0$ and $G(k) \le 0$; physically, if $\bar\eta_F(k) = 0$ while urea is dosed ($u_{2F}(k-1) > 0$), Eq. (30) gives $\bar\eta_F(k+1) = u_{2F}(k-1)\phi_2^T(k-1)\theta_\Gamma > 0$ rather than remaining at $0$. Clamping to $0$ only applies when the unbounded update goes negative ($\bar\eta_F(k) + \phi_{\text{NO}_x}^T(k)\theta_{\text{NO}_x} \le 0$), consistent with Eq. (26).
 
 ## 4. Key Result
 
@@ -368,7 +368,7 @@ $$
 
 ## 5. Constraint Analysis
 
-1. Sampling vs. residence time ($A_5$, Eq. (41)):
+Constraint 1 (sampling vs. residence time, $A_5$, Eq. (41)):
 
 $$
 n = \frac{t_s}{\tau} = \frac{t_s F}{\tau_0} > 1 \implies \boxed{F > \frac{\tau_0}{t_s}}
@@ -376,7 +376,7 @@ $$
 
 When $F \le \tau_0/t_s$, the sample captures less than one full chamber volume exchange, violating intra-sample plug-flow integration. Near-zero $F$ also creates singularities in $u_{2F} = u_2/F$ and $\bar\eta_F$.
 
-2. Non-negative reduction ($A_3$, Eq. (42)):
+Constraint 2 (non-negative reduction, $A_3$, Eq. (42)):
 
 $$
 \eta(k) = u_1(k-1) - x_1(k) \ge 0
@@ -384,15 +384,15 @@ $$
 
 Requires negligible NOx generation from AMOX side reactions (100% $\text{N}_2$ selectivity, $T > 225\,{}^\circ\text{C}$).
 
-3. Bounded temperature intervals ($A_8$, Table 5): polynomial approximations of Arrhenius kinetics are valid only within the calibrated interval $[T_{min}, T_{max}]$.
+Constraint 3 (bounded temperature intervals, $A_8$, Table 5): polynomial approximations of Arrhenius kinetics are valid only within the calibrated interval $[T_{min}, T_{max}]$.
 
-4. Saturated LP bounding envelope (manuscript Eqs. (35) and (36)): converting Eq. (32) back to $\eta$-space gives $\eta_{sat}(k) = \frac{u_1(k)}{F(k)}\phi_2^T(k)\theta_{sat} = \phi_{sat}^T(k)\theta_{sat}$. From Eq. (25), $\eta_{sat}(k) \ge \eta(k+1)$ for every step $k = 1, \ldots, N-1$. Stacking row-wise into $\Phi_{sat} = [\phi_{sat}(1), \ldots, \phi_{sat}(N-1)]^T \in \mathbb{R}^{(N-1)\times 3}$ and $H = [\eta(2), \ldots, \eta(N)]^T \in \mathbb{R}^{N-1}$ yields the elementwise LP constraint in Eq. (36):
+Constraint 4 (saturated LP bounding envelope, manuscript Eqs. (35) and (36)): converting Eq. (32) back to $\eta$-space gives $\eta_{sat}(k) = \frac{u_1(k)}{F(k)}\phi_2^T(k)\theta_{sat} = \phi_{sat}^T(k)\theta_{sat}$. From Eq. (25), $\eta_{sat}(k) \ge \eta(k+1)$ for every step $k = 1, \ldots, N-1$. Stacking row-wise into $\Phi_{sat} = [\phi_{sat}(1), \ldots, \phi_{sat}(N-1)]^T \in \mathbb{R}^{(N-1)\times 3}$ and $H = [\eta(2), \ldots, \eta(N)]^T \in \mathbb{R}^{N-1}$ yields the elementwise LP constraint in Eq. (36):
 
 $$
 \Phi_{sat}\theta_{sat} \succeq H
 $$
 
-(Discrepancy in manuscript Eq. (35): it writes $\ge \eta(k)$ instead of $\ge \eta(k+1)$, creating a 1-step shift relative to Eq. (25) and $H$ in Eq. (36); tracked under annotation `#13`.)
+(Time-index alignment: manuscript Eq. (35) and downstream comparisons in Eqs. (37), (47), (48), and (50) now match $\eta(k+1)$ / $\eta_\chi(k+1)$.)
 
 ## 6. Numerical Evaluation
 

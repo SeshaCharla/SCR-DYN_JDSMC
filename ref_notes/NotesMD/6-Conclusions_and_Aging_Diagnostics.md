@@ -57,7 +57,7 @@ $$
 
 where $\theta_{sat}^{dg}$ is the known parameter estimate for a degreened catalyst under the same input conditions (temperature, flow rate, urea dosing ranges).
 
-The LP estimate $\hat{\theta}_{sat}$ is the MLE under a half-normal distribution for the model structure error $\varepsilon_\eta(k) = \eta_{sat}(k) - \eta(k) \ge 0$. By asymptotic MLE theory:
+The LP estimate $\hat{\theta}_{sat}$ is the MLE under a half-normal distribution for the model structure error $\varepsilon_\eta(k) = \eta_{sat}(k) - \eta(k+1) \ge 0$. By asymptotic MLE theory:
 
 $$
 \hat{\theta}_{sat} \sim \mathcal{N}\bigl(\theta_{sat},\; I^{-1}(\theta_{sat})\bigr), \qquad
