@@ -109,7 +109,7 @@ $$
 |\hat{\eta}_{sat}(k) - \eta_\chi(k+1)| \le \epsilon_{sat}
 $$
 
-The threshold $\epsilon_{sat}$ is adjusted upward to absorb cross-sensitivity variations along with nominal prediction error variance.
+The threshold $\epsilon_{sat}$ can be adjusted upward to absorb cross-sensitivity variations along with nominal prediction error variance.
 
 ### 2b. Effect on Parameter estimation
 

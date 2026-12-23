@@ -102,7 +102,11 @@ capacity $\Gamma$ under hydrothermal aging.
 \subsubsection{Mode Detection and Near-Saturation Counts}
 
 Figure~\ref{fig::cat_mode_det} illustrates catalyst mode detection via~(\ref{eqn::sat_detect}) on the degreened RMC
-training run alongside exhaust mass flow $F$ and urea dosing rate $u_2$. Samples classified as near-saturated (orange
+training run alongside exhaust mass flow $F$ and urea dosing rate $u_2$. The shaded band around $\hat\eta_{\sat}$
+shows the $\pm 3\sigma_{\eta_{\sat}}$ prediction uncertainty, where
+$\sigma_{\eta_{\sat}}(k) = \sqrt{\phi_{\sat}^T(k)\,I^{-1}(\hat\theta_{\sat})\,\phi_{\sat}(k)}$ is propagated from the
+parameter covariance, while the orange markers denote samples classified via the fixed threshold
+$\epsilon_{\sat} = 2.5\times 10^{-3}\,\text{mol/m}^3$~(\ref{eqn::sat_detect}). Samples classified as near-saturated (orange
 markers) occur predominantly during intervals of elevated urea dosing $u_2$ and high exhaust mass flow $F$ (for instance
 at $t \approx 1230$--$1420\text{ s}$, $1670$--$1860\text{ s}$, and $1980$--$2100\text{ s}$), where high ammonia supply
 maintains surface coverage near $\Gamma$ or hydrodynamic flow limits cap conversion.
@@ -115,10 +119,12 @@ maintains surface coverage near $\Gamma$ or hydrodynamic flow limits cap convers
 \end{figure}
 
 Table~\ref{tab::sat_data_perc} summarizes the total sample count $N$ and near-saturation counts $N_{\sat}$ detected using
-reference FTIR and commercial $\nox$ sensor measurements across repeated degreened runs ($1$--$3$) and aged runs.
+reference FTIR and commercial $\nox$ sensor measurements (both evaluated with
+$\epsilon_{\sat} = 2.5\times 10^{-3}\,\text{mol/m}^3$) across repeated degreened runs ($1$--$3$) and aged runs.
 Roughly $20\%$--$21\%$ of RMC samples ($490$--$515$ of $2402$) and $28\%$--$35\%$ of filtered Hot-FTP samples
 ($180$--$220$ of $634$--$638$) lie near saturation. The commercial $\nox$ sensor yields $N_{\sat}$ counts closely
-matching FTIR, with slightly higher counts in Hot-FTP where $\epsilon_{\sat}$ absorbs transient ammonia cross-sensitivity.
+matching FTIR, with slightly higher counts in Hot-FTP where the fixed $\epsilon_{\sat}$ band absorbs modest transient
+ammonia cross-sensitivity.
 
 \begin{table}[!ht]
     \centering

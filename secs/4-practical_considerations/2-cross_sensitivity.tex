@@ -46,7 +46,7 @@ For catalyst mode detection, the near-saturation classification criterion is:
 \begin{align}
     \abs{\hat\eta_{\sat}(k) - \eta_\chi(k{+}1)} \le \epsilon_{\sat} \label{eqn::sat_detect_cross}
 \end{align}
-The threshold $\epsilon_{\sat}$ is adjusted upward to absorb cross-sensitivity variations along with nominal prediction error variance.
+The threshold $\epsilon_{\sat}$ can be adjusted upward to absorb cross-sensitivity variations along with nominal prediction error variance.
 
 \subsubsection{Effect on Parameter Estimation}
 Although feasibility is preserved, cross-sensitivity introduces a systematic bias into parameter estimates of the saturated model. Decomposing the disturbance at step $k{+}1$ into a component spanned by the saturated regressor basis $\phi_{\sat}(k) = \frac{u_1(k)}{F(k)}\,\phi_2(T(k))$ and a residual $\Delta\varepsilon_\chi(k{+}1)$ (equivalently decomposing $\varepsilon_{\bar\eta_F}(k{+}1)$ onto $\phi_2(T(k))$) yields:

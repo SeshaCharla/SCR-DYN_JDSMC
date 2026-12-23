@@ -50,11 +50,11 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
 | AR-6 | Tier 1, Sec. 3.4.1 (p. 7) | Unexplained cold-FTP low-zone reversal in Table 1 | Deferred |
 | AR-7 | Tier 1, Secs. 2.1, 2.2.3 | Non-integer $n_\tau$ and urea slug assumptions | Completed |
 | AR-8 | Tier 1, Sec. 5.1 (pp. 10-11) | Boundary LP Wald regularity and Eq. (57) gaps | Completed |
-| AR-9 | Tier 2, Sec. 1 | Novelty delta vs. `[40]` (`DS-26-1173`) and `[28]` | Pending |
-| AR-10 | Tier 2, Sec. 3.4 | Missing engine, catalyst, aging, filtering specs | Pending |
+| AR-9 | Tier 2, Sec. 1 | Novelty delta vs. `[35]` (`DS-26-1173`) and `[28]` | Deferred |
+| AR-10 | Tier 2, Sec. 3.4 | Missing engine, catalyst, aging, filtering specs | Deferred |
 | AR-11 | Tier 2, Secs. 2.4.2, 3.3 | Undefined $\phi_{\text{NO}_x}(k)$; no $\hat\theta_{\text{NO}_x}$ table | Partial |
-| AR-12 | Tier 2, Secs. 3.1.2, 3.2 | Hard-LP outlier risk; $\epsilon_{\text{sat}}$ vs. Fig. 9 | Pending |
-| AR-13 | Tier 2, Secs. 3.4, 3.5 | CSTR baseline spec, Cold-FTP Table 2, aged CV | Pending |
+| AR-12 | Tier 2, Secs. 3.1.2, 3.2 | Hard-LP outlier risk; $\epsilon_{\text{sat}}$ vs. Fig. 9 | Completed |
+| AR-13 | Tier 2, Secs. 3.4, 3.5 | CSTR baseline spec, Cold-FTP Table 2, aged CV | Deferred |
 | AR-14 | Tier 2, Title and Abstract | "and Control" scope gap; >50% CV qualification | Completed |
 | AR-15 | Tier 2, Sec. 4.1 (p. 9) | $A_1$ to $A_9$ text vs. $A_1$ to $A_{10}$ in Sec. 2 | Completed |
 | AR-16 | Tier 3, Page 1 | Footer overlap and 2025 vs. 2026 date mismatch | Completed |
@@ -133,13 +133,13 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
 
 ## Detailed Findings: Tier 2 (Reviewer-Proofing and Validation)
 
-### AR-9: Missing Novelty Statement Relative to `[40]` (`DS-26-1173`) and `[28]`
+### AR-9: Missing Novelty Statement Relative to `[35]` (`DS-26-1173`) and `[28]` [Deferred]
 
 - Location: `secs/1-intro/0-intro.tex`
 - Issue: Ref. `[40]` is an accepted ASME JDSMC paper by the same authors on SCR-ASC modeling and parameter estimation under catalyst saturation for aging diagnostics. Ref. `[28]` is their 2024 IFAC paper. Section 1 does not state the specific contributions of this manuscript beyond `[28]` and `[40]`.
 - Recommended fix: Add a concise contribution paragraph or bullet list at the end of Section 1 clearly delineating what is new here (e.g., full unsaturated switched dynamics, guard condition, cross-validation across drive cycles, and Section 4 practical validity analysis).
 
-### AR-10: Missing Experimental Setup and Filtering Statistics
+### AR-10: Missing Experimental Setup and Filtering Statistics [Deferred]
 
 - Location: `secs/3-sysID/3b-results.tex` (lines 3 to 15), PDF p. 7
 - Issue: Omits engine displacement/rating, catalyst formulation (Cu-zeolite vs. Fe-zeolite vs. vanadia), hydrothermal aging protocol (hours and temperature), instrumentation models, original logging rate before decimation to $t_s = 1\,\text{s}$, and exact sample retention counts after filtering.
@@ -151,12 +151,15 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
 - Applied fix: Documented the $F(k-1)$ (Block 1) and $u_1(k-1)$ (Block 3) cancellations in Section 2.4.2 and Section 3.3, retained the explicit 9-element column vector $\phi_{\text{NO}_x}(k)$ cleanly commented out below Eq. (31) (inferred directly from Eq. 30, keeping PDF compact at 13 pages), and synced `ref_notes/NotesMD/2-NOx_Dynamic_Model_Derivation.md` and `derivation.md` (correcting the $\phi_1(k)$ / transpose typos from `Thesis/secs/4-NOx_mdl/1-subs/ident_form.tex`).
 - Remaining (needs author identification outputs): No $\hat\theta_{\text{NO}_x}$ estimates, parameter standard errors, condition numbers, or sign checks exist in this repo or the Thesis. When available, place the table in Section 3.4 before Table 3.
 
-### AR-12: Hard-LP Outlier Sensitivity and Threshold Consistency
+### AR-12: Hard-LP Outlier Sensitivity and Threshold Consistency [Completed]
 
-- Locations: `secs/3-sysID/1-sat_estimation.tex` (Eq. 36), `2-segment_id.tex` (line 11), `3b-results.tex` (Fig. 9, Table 2)
-- Issue: Eq. (36) enforces hard inequality constraints with zero slack variables, so a single positive noise outlier lifts the entire envelope. Fig. 9 legend plots `eta_sat \pm 3\sigma_{flux}` (undefined in the text), whereas Eq. (37) uses a fixed $\epsilon_{\text{sat}} = 2.5 \times 10^{-3}\,\text{mol/m}^3$. Section 4.2.1 says $\epsilon_{\text{sat}}$ is "adjusted upward" under $\text{NO}_x$ sensor cross-sensitivity, yet Table 2 never states the sensor-side threshold used.
+- Locations: `secs/3-sysID/1-sat_estimation.tex` (lines 42 to 45), `3b-results.tex` (lines 105 to 126), `secs/4-practical_considerations/2-cross_sensitivity.tex` (line 49)
+- Applied fixes:
+  - Added hard-LP outlier sensitivity caveat after Eq. (36) (validity-window filtering and smoothing precede the LP; slack variables can be introduced for severe spikes).
+  - Defined $\sigma_{\eta_{\text{sat}}}(k) = \sqrt{\phi_{\text{sat}}^T(k)I^{-1}(\hat\theta_{\text{sat}})\phi_{\text{sat}}(k)}$ for Fig. 9's shaded $\pm 3\sigma_{\eta_{\text{sat}}}$ band (verified legend crop reads $\eta_{sat} \pm 3\sigma_{\eta_{sat}}$, distinct from the fixed $\epsilon_{\text{sat}}$ threshold used for orange markers).
+  - Clarified in Sec. 3.4.2 that both FTIR and $\text{NO}_x$ sensor counts in Table 2 use $\epsilon_{\text{sat}} = 2.5 \times 10^{-3}\,\text{mol/m}^3$ (matching `Thesis/secs/5-sat_detect/3_subs/1_cat_mode.tex:9`), and updated Sec. 4.2.1 (and `ref_notes/NotesMD/4-PracticalConsiderations.md`) from `"is adjusted upward"` to `"can be adjusted upward"`.
 
-### AR-13: Benchmark Fairness, Cold-FTP Counts, and Aged Cross-Validation
+### AR-13: Benchmark Fairness, Cold-FTP Counts, and Aged Cross-Validation [Deferred]
 
 - Locations: `secs/3-sysID/3b-results.tex` (Tables 2 and 3) and `4-cross_validation.tex` (Table 4)
 - Issues:

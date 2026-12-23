@@ -40,4 +40,7 @@ yields the linear program~(\ref{eqn::sat_lp}) as a tractable relaxation of the h
 produces a distinct minimizer from the QP, rather than an equivalent one) \cite{charla2026modelling}.
 
 The operating temperature range is partitioned into two zones to capture the non-monotone dependence of
-$k_{scr}\,\Gamma$ on $T$, with each zone parameterized by its own $\theta_{\sat}$.
+$k_{scr}\,\Gamma$ on $T$, with each zone parameterized by its own $\theta_{\sat}$. Because~(\ref{eqn::sat_lp}) enforces
+hard inequality constraints without slack variables, isolated positive noise spikes can elevate the entire envelope;
+validity-window filtering and smoothing are therefore applied prior to solving the LP (and slack variables can be
+introduced if severe sensor spikes occur).
