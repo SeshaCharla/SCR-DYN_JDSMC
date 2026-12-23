@@ -245,7 +245,16 @@ where $u_{2F}(k) = u_2(k)/F(k)$, and the parameter vectors are:
 | $\theta_{\eta_{scr}}$ | $t_s\,\theta_{scr}$ | SCR consumption of adsorbed NH$_3$ |
 | $\theta_\Gamma$ | $t_s\,k_{s2v}\,\nu_u\,\Gamma\,\tau_0\,\theta_{scr/ads}$ | adsorption onto free sites ($\propto k_{scr/ads}\,\Gamma$) |
 
-Compactly: $\bar{\eta}_F(k{+}1) = \bar{\eta}_F(k) + \phi_{NO_x}^T(k)\,\theta_{NO_x}$, where $\theta_{NO_x} = [\theta_{\eta_{ads}}^T \; \theta_{\eta_{od}}^T \; \theta_{\eta_{scr}}^T \; \theta_\Gamma^T]^T$.
+Compactly: $\bar{\eta}_F(k{+}1) = \bar{\eta}_F(k) + \phi_{NO_x}^T(k)\theta_{NO_x}$, where $\theta_{NO_x} = [\theta_{\eta_{ads}}^T \; \theta_{\eta_{od}}^T \; \theta_{\eta_{scr}}^T \; \theta_\Gamma^T]^T \in \mathbb{R}^9$ and, substituting $\bar{\eta}_F(k) = (F(k{-}1)/u_1(k{-}1))\eta(k)$ and $u_{2F}(k{-}1) = u_2(k{-}1)/F(k{-}1)$ to cancel repeated factors of $F(k{-}1)$ and $u_1(k{-}1)$:
+
+$$
+\phi_{NO_x}(k) = \begin{bmatrix}
+-\dfrac{u_2(k{-}1)\eta(k)}{u_1(k{-}1)}\phi_1(k{-}1) \\[8pt]
+-\dfrac{F(k{-}1)\eta(k)}{u_1(k{-}1)}\phi_1(k{-}1) \\[8pt]
+-F(k{-}1)\eta(k)\phi_1(k{-}1) \\[6pt]
+\dfrac{u_2(k{-}1)}{F(k{-}1)}\phi_2(k{-}1)
+\end{bmatrix} \in \mathbb{R}^9
+$$
 
 ### 4b. Parametrizing $\eta_{sat}$ (saturated ceiling)
 

@@ -7,9 +7,9 @@ rearranges into a standard linear regression by moving $\bar\eta_F(k)$ to the le
     y_{\nox}(k) &= \phi_{\nox}^T(k)\,\theta_{\nox}
     \label{eqn::regression_form}
 \end{align}
-where $y_{\nox}(k) = \bar\eta_F(k{+}1) - \bar\eta_F(k)$. The regressor $\phi_{\nox}(k)$ depends only on measured
-quantities and is constructed to avoid unnecessary multiplication and division of the same signals, which would amplify
-noise.
+where $y_{\nox}(k) = \bar\eta_F(k{+}1) - \bar\eta_F(k)$. As obtained from~(\ref{eqn::eta_bar_dynamics}) in Section~\ref{sec::parametrization},
+the regressor $\phi_{\nox}(k)$ depends only on measured quantities and cancels repeated factors of $F(k{-}1)$ and
+$u_1(k{-}1)$ to avoid unnecessary multiplication and division of the same signals, which would amplify noise.
 
 $\theta_{\nox}$ is estimated by least squares on the unsaturated segments identified
 in~\S\ref{sec::segment_id}. Under Gaussian model structure error, least squares is the maximum likelihood

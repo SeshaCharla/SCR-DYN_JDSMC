@@ -308,14 +308,14 @@ $$
 
 Dimensional check on Eq. (30): every term has units of $\text{kg/s}$, matching $\bar\eta_F(k) = (F(k-1)/u_1(k-1))\eta(k)$ since $t_s k_{ads}[\text{NH}_3]^{in}$, $t_s k_{od}$, and $t_s k_{scr}u_1$ are dimensionless, and $t_s k_{s2v} \tau_0 k_{scr} k_{ads} \Gamma [\text{NH}_3]^{in}$ has units $\text{s}\cdot\text{m}^{-1}\cdot\text{kg}\cdot(\text{m}^3/(\text{mol}\cdot\text{s}))^2\cdot(\text{mol}/\text{m}^2)\cdot(\text{mol}/\text{m}^3) = \text{kg/s}$.
 
-Collecting the four terms into $\phi_{\text{NO}_x}(k) \in \mathbb{R}^9$ and $\theta_{\text{NO}_x} = [\theta_{\eta_{ads}}^T \; \theta_{\eta_{od}}^T \; \theta_{\eta_{scr}}^T \; \theta_\Gamma^T]^T \in \mathbb{R}^9$, and noting $u_1(k-1)\bar\eta_F(k) = F(k-1)\eta(k)$ cancels $u_1(k-1)$ in the third block to avoid noise-amplifying multiplication/division (as noted in Sec. 3.3.1), gives the explicit regressor and compact unsaturated model (manuscript Eq. (31)):
+Collecting the four terms into $\phi_{\text{NO}_x}(k) \in \mathbb{R}^9$ and $\theta_{\text{NO}_x} = [\theta_{\eta_{ads}}^T \; \theta_{\eta_{od}}^T \; \theta_{\eta_{scr}}^T \; \theta_\Gamma^T]^T \in \mathbb{R}^9$, and substituting $\bar\eta_F(k) = (F(k-1)/u_1(k-1))\eta(k)$ and $u_{2F}(k-1) = u_2(k-1)/F(k-1)$ so $F(k-1)$ cancels in the first block and $u_1(k-1)$ cancels in the third block (avoiding noise-amplifying multiplication/division, as noted in Sec. 3.3), gives the explicit regressor and compact unsaturated model (manuscript Eq. (31)):
 
 $$
 \phi_{\text{NO}_x}(k) = \begin{bmatrix}
--u_{2F}(k-1) \bar\eta_F(k) \phi_1(k-1) \\
--\bar\eta_F(k) \phi_1(k-1) \\
--F(k-1) \eta(k) \phi_1(k-1) \\
-u_{2F}(k-1) \phi_2(k-1)
+-\dfrac{u_2(k-1)\eta(k)}{u_1(k-1)}\phi_1(k-1) \\[8pt]
+-\dfrac{F(k-1)\eta(k)}{u_1(k-1)}\phi_1(k-1) \\[8pt]
+-F(k-1)\eta(k)\phi_1(k-1) \\[6pt]
+\dfrac{u_2(k-1)}{F(k-1)}\phi_2(k-1)
 \end{bmatrix} \in \mathbb{R}^9, \qquad
 \bar\eta_F(k+1) = \bar\eta_F(k) + \phi_{\text{NO}_x}^T(k) \theta_{\text{NO}_x}
 $$

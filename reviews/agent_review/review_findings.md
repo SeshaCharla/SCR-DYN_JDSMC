@@ -49,10 +49,10 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
 | AR-5 | Tier 1, Sec. 4.1.2 (p. 9) | Wrong $\rho_0 = 1.2\,\text{kg/m}^3$ at $250\,{}^\circ\text{C}$ | Completed |
 | AR-6 | Tier 1, Sec. 3.4.1 (p. 7) | Unexplained cold-FTP low-zone reversal in Table 1 | Deferred |
 | AR-7 | Tier 1, Secs. 2.1, 2.2.3 | Non-integer $n_\tau$ and urea slug assumptions | Pending |
-| AR-8 | Tier 1, Sec. 5.1 (pp. 10-11) | Boundary LP Wald regularity and Eq. (57) gaps | Pending |
+| AR-8 | Tier 1, Sec. 5.1 (pp. 10-11) | Boundary LP Wald regularity and Eq. (57) gaps | Completed |
 | AR-9 | Tier 2, Sec. 1 | Novelty delta vs. `[40]` (`DS-26-1173`) and `[28]` | Pending |
 | AR-10 | Tier 2, Sec. 3.4 | Missing engine, catalyst, aging, filtering specs | Pending |
-| AR-11 | Tier 2, Secs. 2.4.2, 3.3 | Undefined $\phi_{\text{NO}_x}(k)$; no $\hat\theta_{\text{NO}_x}$ table | Pending |
+| AR-11 | Tier 2, Secs. 2.4.2, 3.3 | Undefined $\phi_{\text{NO}_x}(k)$; no $\hat\theta_{\text{NO}_x}$ table | Partial |
 | AR-12 | Tier 2, Secs. 3.1.2, 3.2 | Hard-LP outlier risk; $\epsilon_{\text{sat}}$ vs. Fig. 9 | Pending |
 | AR-13 | Tier 2, Secs. 3.4, 3.5 | CSTR baseline spec, Cold-FTP Table 2, aged CV | Pending |
 | AR-14 | Tier 2, Title and Abstract | "and Control" scope gap; >50% CV qualification | Completed |
@@ -119,13 +119,13 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
   - `secs/2-modeling/2-physical_models.tex` (line 72) vs. `3-NOx_IO_model.tex` (line 11): Eq. (15) omits time argument $(k)$ on $\tau$ and $k_{scr}$, whereas Eq. (20) includes them.
   - Singularities: Eqs. (21) and (29) divide by $u_1(k)$ and $F(k)$, requiring an explicit $u_1(k) > u_{1,\min}$ and $F(k) > F_{\min}$ guard (shown only in Fig. 5, omitted from Section 4.1).
 
-### AR-8: Boundary LP Regularity for Wald Test and Conceptual Control Eq. (57)
+### AR-8: Boundary LP Regularity for Wald Test and Conceptual Control Eq. (57) [Completed]
 
-- Location: `secs/5-conclusion/0-conclusion.tex` (lines 32 to 66), PDF pp. 10 to 11
-- Issues:
-  - Eq. (55) applies standard asymptotic Wald testing ($I(\hat\theta_{\text{sat}})$, $\beta$, $\chi^2$) to $\hat\theta_{\text{sat}}$ from Eq. (36). An LP upper-envelope MLE sits on the boundary of the parameter support (non-regular estimation where standard Fisher-information asymptotic normality does not hold without careful justification). No $T_w$, $\beta$, $P_D$, or $P_{FA}$ numbers are shown in the paper.
-  - Eq. (57) presents a bilevel dosing optimization with no feasibility proof, no closed-loop simulation, no preview/estimation discussion for future $T(k+1)$, $F(k+1)$, $u_1(k+1)$, and an ambiguous dummy variable $u_2$ in the inner maximization ($\max_{u_2 \ge 0, G(k+2) \le 0} \bar\eta_F(k+2)$).
-- Recommended fix: Qualify the regularity/asymptotic approximation (or reference the companion diagnostics paper `[40]` / thesis `[27]` clearly for empirical Wald results), disambiguate the inner variable in Eq. (57), and state future-input handling (e.g., ZOH or MPC preview).
+- Location: `secs/5-conclusion/0-conclusion.tex` (lines 45 to 71), PDF p. 11
+- Applied fix:
+  - Qualified the one-sided LP boundary asymptotic regularity for Eq. (55) and pointed explicitly to the thesis `[27]` and SatSys paper `[35]` (`charla2026modelling`) for detailed Wald-test derivations, threshold calibration, and empirical $T_w$/$P_D$/$P_{FA}$ validation results.
+  - Disambiguated the inner decision variable in Eq. (57) as $\tilde u_2(k)$ and noted that evaluating $G(k+2)$ requires only a held or predicted $T(k+1)$ (since $u_2(k)$ enters $\bar\eta_F(k+2)$ via $u_{2F}(k) = u_2(k)/F(k)$ in Eq. 30, already known at step $k$).
+  - Synced `ref_notes/NotesMD/5-Conclusions_and_Model_Applications.md`.
 
 ---
 
@@ -143,10 +143,11 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
 - Issue: Omits engine displacement/rating, catalyst formulation (Cu-zeolite vs. Fe-zeolite vs. vanadia), hydrothermal aging protocol (hours and temperature), instrumentation models, original logging rate before decimation to $t_s = 1\,\text{s}$, and exact sample retention counts after filtering.
 - Notable omission: Hot-FTP retains only $634\text{--}638$ samples out of $1200\,\text{s}$ (roughly $53\%$), meaning nearly half of the transient cycle is discarded without discussing impact on coverage or diagnostic availability.
 
-### AR-11: Missing Explicit $\phi_{\text{NO}_x}(k)$ and $\hat\theta_{\text{NO}_x}$ Identification Results
+### AR-11: Missing Explicit $\phi_{\text{NO}_x}(k)$ and $\hat\theta_{\text{NO}_x}$ Identification Results [Partial]
 
-- Locations: `secs/2-modeling/4-parametrization.tex` (lines 69 to 75) and `secs/3-sysID/3-unsat_estimation.tex`
-- Issue: Eq. (31) never writes out the 9-element regressor vector $\phi_{\text{NO}_x}(k)$ explicitly (even though Section 3.3 claims it avoids noise-amplifying multiplication/division of the same signals, namely using $-F(k-1)\eta(k)\phi_1(k-1)$ instead of $-u_1(k-1)\bar\eta_F(k)\phi_1(k-1)$). No $\hat\theta_{\text{NO}_x}$ estimates, parameter uncertainties, condition numbers, or physical sign checks are reported anywhere in Section 3.
+- Locations: `secs/2-modeling/4-parametrization.tex` (below Eq. 31) and `secs/3-sysID/3-unsat_estimation.tex`
+- Applied fix: Documented the $F(k-1)$ (Block 1) and $u_1(k-1)$ (Block 3) cancellations in Section 2.4.2 and Section 3.3, retained the explicit 9-element column vector $\phi_{\text{NO}_x}(k)$ cleanly commented out below Eq. (31) (inferred directly from Eq. 30, keeping PDF compact at 13 pages), and synced `ref_notes/NotesMD/2-NOx_Dynamic_Model_Derivation.md` and `derivation.md` (correcting the $\phi_1(k)$ / transpose typos from `Thesis/secs/4-NOx_mdl/1-subs/ident_form.tex`).
+- Remaining (needs author identification outputs): No $\hat\theta_{\text{NO}_x}$ estimates, parameter standard errors, condition numbers, or sign checks exist in this repo or the Thesis. When available, place the table in Section 3.4 before Table 3.
 
 ### AR-12: Hard-LP Outlier Sensitivity and Threshold Consistency
 

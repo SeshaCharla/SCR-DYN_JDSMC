@@ -44,9 +44,10 @@ The resulting discrete model structure directly enables two core practical appli
           \end{align}
           where $I(\hat\theta_{\sat})$ is the Fisher information matrix, evaluated from the half-normal (QP)
           log-likelihood as an asymptotic covariance approximation for the envelope estimator, and $\beta$ is the
-          detection threshold \cite{kay1993estimation, kay1998detection}. This formulation enables robust on-board aging
-          diagnostics using standard production sensors, without requiring tailpipe ammonia instrumentation
-          \cite{charla2026board, charla2026modelling}.
+          detection threshold \cite{kay1993estimation, kay1998detection}. Because the LP envelope lies on a one-sided
+          support boundary, standard asymptotic regularity holds only approximately; detailed Wald-test derivations,
+          empirical threshold calibration, and test-cell/truck validation results ($T_w$, $P_D$, $P_{FA}$) without
+          tailpipe ammonia instrumentation are reported in \cite{charla2026board, charla2026modelling}.
     \item \textbf{Closed-loop urea dosing control:} The discrete switched model structure and its observable guard condition:
           \begin{align}
               G(k) = \phi_g^T(k) \theta_{\nox} \le 0 \label{eqn::guard_control}
@@ -57,12 +58,13 @@ The resulting discrete model structure directly enables two core practical appli
           \begin{equation}
               \begin{aligned}
                   u_2^*(k) &= \argmin_{u_2(k) \ge 0} \Big\{ u_2(k) \;\Big|\; -\delta \le G(k+2) \le 0, \\
-                           &\qquad\quad \bar\eta_F(k+2) = \max_{u_2 \ge 0,\, G(k+2) \le 0} \bar\eta_F(k+2) \Big\}
+                           &\qquad\quad \bar\eta_F(k+2) = \max_{\tilde u_2(k) \ge 0,\, G(k+2) \le 0} \bar\eta_F(k+2) \Big\}
               \end{aligned}
               \label{eqn::opt_dosing}
           \end{equation}
-          where $\delta > 0$ defines a narrow near-saturation operating band and the two-step horizon reflects the input delay
-          from $u_2(k)$ to $\bar\eta_F(k+2)$ in~(\ref{eqn::eta_bar_dynamics}). Maintaining catalyst storage within this boundary
+          where $\delta > 0$ defines a narrow near-saturation operating band, $\tilde u_2(k)$ is the inner decision
+          variable, and the two-step horizon reflects the input delay from $u_2(k)$ to $\bar\eta_F(k+2)$
+          in~(\ref{eqn::eta_bar_dynamics}) (evaluating $G(k+2)$ with a held or predicted $T(k+1)$). Maintaining catalyst storage within this boundary
           ($-\delta \le G \le 0$) maximizes $\nox$ reduction efficiency during aggressive transients while strictly preventing
           tailpipe ammonia slip. This allows for more aggressive dosing strategies while maintaining safety margins, and
           simultaneously generates richer near-saturation operating data for aging diagnostics by keeping the catalyst

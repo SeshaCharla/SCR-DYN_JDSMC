@@ -33,7 +33,7 @@ $$
 T_w = (\hat{\theta}_{sat} - \theta_{sat}^{dg})^T I(\hat{\theta}_{sat}) (\hat{\theta}_{sat} - \theta_{sat}^{dg}) > \beta
 $$
 
-   enables robust on-board aging diagnostics using standard production sensors, without requiring tailpipe ammonia instrumentation [charla2026board, charla2026modelling]. The aging factor profiles evaluated with reference FTIR measurements (`fig8_aging_factor_ssd.eps`) and commercial NOx sensors (`fig9_aging_factor_iod.eps`) confirm consistent separation between degreened and aged catalysts across temperature.
+   Because the LP envelope lies on a one-sided support boundary, standard asymptotic regularity holds only approximately; detailed Wald-test derivations, empirical threshold calibration, and test-cell/truck validation results ($T_w$, $P_D$, $P_{FA}$) without tailpipe ammonia instrumentation are reported in [charla2026board, charla2026modelling]. The aging factor profiles evaluated with reference FTIR measurements (`fig8_aging_factor_ssd.eps`) and commercial NOx sensors (`fig9_aging_factor_iod.eps`) confirm consistent separation between degreened and aged catalysts across temperature.
 
 2. Closed-loop urea dosing control:
    The discrete switched model structure and its observable guard condition:
@@ -45,7 +45,7 @@ $$
    provide an instantaneous measure of distance to catalyst saturation. A closed-loop dosing policy can exploit this boundary to formulate a bilevel optimization problem that minimizes urea consumption while maximizing NOx reduction:
 
 $$
-u_2^*(k) = \arg\min_{u_2(k) \ge 0} \left\{ u_2(k) \;\Big|\; -\delta \le G(k+2) \le 0, \quad \bar{\eta}_F(k+2) = \max_{u_2 \ge 0,\, G(k+2) \le 0} \bar{\eta}_F(k+2) \right\}
+u_2^*(k) = \arg\min_{u_2(k) \ge 0} \left\{ u_2(k) \;\Big|\; -\delta \le G(k+2) \le 0, \quad \bar{\eta}_F(k+2) = \max_{\tilde{u}_2(k) \ge 0,\, G(k+2) \le 0} \bar{\eta}_F(k+2) \right\}
 $$
 
-   where $\delta > 0$ defines a narrow near-saturation operating band and the two-step horizon reflects the input delay from $u_2(k)$ to $\bar{\eta}_F(k+2)$ in Eq. (30). Maintaining catalyst storage within this boundary ($-\delta \le G \le 0$) maximizes NOx reduction efficiency during aggressive transients while strictly preventing tailpipe ammonia slip. This allows for more aggressive dosing strategies while maintaining safety margins, and simultaneously generates richer near-saturation operating data for aging diagnostics by keeping the catalyst closer to capacity for extended durations.
+   where $\delta > 0$ defines a narrow near-saturation operating band, $\tilde{u}_2(k)$ is the inner decision variable, and the two-step horizon reflects the input delay from $u_2(k)$ to $\bar{\eta}_F(k+2)$ in Eq. (30) (evaluating $G(k+2)$ with a held or predicted $T(k+1)$). Maintaining catalyst storage within this boundary ($-\delta \le G \le 0$) maximizes NOx reduction efficiency during aggressive transients while strictly preventing tailpipe ammonia slip. This allows for more aggressive dosing strategies while maintaining safety margins, and simultaneously generates richer near-saturation operating data for aging diagnostics by keeping the catalyst closer to capacity for extended durations.

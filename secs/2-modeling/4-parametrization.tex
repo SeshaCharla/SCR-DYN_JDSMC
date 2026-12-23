@@ -70,9 +70,19 @@ The model can be written compactly as:
     \bar \eta_F (k{+}1) &= \bar \eta_F (k) + \phi_{\nox}^T(k)\, \theta_{\nox}
     \label{eqn::eta_compact}
 \end{align}
-where $\phi_{\nox}(k)$ is the regressor vector (depending only on measured quantities) and
-$\theta_{\nox} = \lrb{\theta_{\eta_{ads}}^T \; \theta_{\eta_{od}}^T \; \theta_{\eta_{scr}}^T \;
-\theta_\Gamma^T}^T$.
+where $\theta_{\nox} = \lrb{\theta_{\eta_{ads}}^T \; \theta_{\eta_{od}}^T \; \theta_{\eta_{scr}}^T \;
+\theta_\Gamma^T}^T \in \mathbb{R}^9$, and $\phi_{\nox}(k) \in \mathbb{R}^9$ follows from~(\ref{eqn::eta_bar_dynamics})
+by substituting~(\ref{eqn::eta_bar_def}) and $u_{2F}(k{-}1) = u_2(k{-}1)/F(k{-}1)$ to cancel repeated factors of
+$F(k{-}1)$ and $u_1(k{-}1)$.
+% Explicit regressor vector (inferred from Eq. (30)):
+% \begin{align*}
+%     \phi_{\nox}(k) = \bm{
+%         -\dfrac{u_2(k{-}1)\,\eta(k)}{u_1(k{-}1)}\,\phi_1(k{-}1) \\[8pt]
+%         -\dfrac{F(k{-}1)\,\eta(k)}{u_1(k{-}1)}\,\phi_1(k{-}1) \\[8pt]
+%         -F(k{-}1)\,\eta(k)\,\phi_1(k{-}1) \\[6pt]
+%         \dfrac{u_2(k{-}1)}{F(k{-}1)}\,\phi_2(k{-}1)
+%     }
+% \end{align*}
 
 % --- Parametrize eta_sat ---
 \subsubsection{Saturated Ceiling}
