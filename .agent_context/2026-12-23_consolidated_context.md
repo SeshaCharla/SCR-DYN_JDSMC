@@ -52,7 +52,7 @@ Rejected or dropped:
   - `intro_review_1/tasks.md` (7/7 completed)
   - `prof_meckl_review_1/SCRdynamics_journal_phm_edits_annotations.md` (20/20 completed)
   - `review_2/tasks.md` (`R2-1` to `R2-6` and `R2-8` completed; `R2-7` partial, Fig. 3 PNG legend optional)
-  - `agent_review/review_findings.md` (9/21 completed: `AR-1`, `AR-2`, `AR-3`, `AR-4`, `AR-14`, `AR-15`, `AR-16`, `AR-19`, `AR-20`; `AR-21` partial; `AR-17`/`AR-18` blocked)
+  - `agent_review/review_findings.md` (10/21 completed: `AR-1` to `AR-5`, `AR-14`, `AR-15`, `AR-16`, `AR-19`, `AR-20`; `AR-21` partial; `AR-6` deferred; `AR-17`/`AR-18` blocked)
 - External reference repositories (`.agents/ref_repos.md`, do not modify silently):
   - Thesis: `/home/scharla/GoogleDrive/scharla/ResearchWork/Thesis`
   - SatSys paper (`DS-26-1173`): `/home/scharla/GoogleDrive/scharla/ResearchWork/SCR-OBD/Publications/SCR_SatSysID_JDSMC`
@@ -79,7 +79,7 @@ Rejected or dropped:
    - Drive cycles in `3.4` (`3b-results.tex`): RMC ($250$ to $350\,{}^\circ\text{C}$, $N = 2402$), hot-FTP ($200$ to $300\,{}^\circ\text{C}$, $N = 634$ to $638$ retained over $1200\,\text{s}$), and cold-FTP (starting $< 200\,{}^\circ\text{C}$). All 11 Section 3 floats are ordered sequentially (`Figs. 6-8`, `Table 1`, `Fig. 9`, `Tables 2-3`, `Figs. 10-12`, `Table 4`).
 
 4. Practical constraints and cross-sensitivity (Sec. 4):
-   - Temperature bounds (Table 5), residence-time flow bound $F > \tau_0/t_s$ with $\tau_0 = V_{scr}\rho_0 \approx 30\,\text{g}$ (Eq. 40 labeled `\label{eqn::res_time}`; note open item `AR-5`: $1.2\,\text{kg/m}^3$ matches ambient air near $20\,{}^\circ\text{C}$, whereas $250\,{}^\circ\text{C}$ ideal gas is $\approx 0.67\,\text{kg/m}^3$ giving $\tau_0 \approx 17\,\text{g}$, so $30\,\text{g}$ is conservative).
+   - Temperature bounds (Table 5), residence-time flow bound $F > \tau_0/t_s$ with $\tau_0 = V_{scr}\rho_0 \approx 30\,\text{g}$ (Eq. 40 labeled `\label{eqn::res_time}`; `AR-5` resolved: $\rho_0 \approx 1.2\,\text{kg/m}^3$ is ambient near $20\,{}^\circ\text{C}$, vs. $\approx 0.67\,\text{kg/m}^3$ ideal gas at $250\,{}^\circ\text{C}$ giving $\tau_0 \approx 17\,\text{g}$, so $30\,\text{g}$ is a conservative bound).
    - Fig. 13 (`aged_hftp`, $t = 560$ to $1200\,\text{s}$): $[\text{NO}_x]^{out}$ FTIR (blue), commercial sensor (orange), $[\text{NH}_3]^{out}$ FTIR (green); positive bias across $t \approx 660$ to $950\,\text{s}$ (e.g., $\approx 0.93$ vs. $\approx 0.40 \times 10^{-3}\,\text{mol/m}^3$ at $t \approx 750\,\text{s}$ with $[\text{NH}_3]^{out} \approx 0.24 \times 10^{-3}\,\text{mol/m}^3$).
    - Cross-sensitivity bias (`AR-2`): decomposing $\varepsilon_\chi(k+1) = \phi_{\text{sat}}^T(k)\theta_{\varepsilon_\chi} + \Delta\varepsilon_\chi(k+1)$ (Eq. 49) and substituting $\eta_\chi(k+1) = \eta(k+1) - \varepsilon_\chi(k+1)$ yields the shifted LP objective (with true $\eta(k+1)$) and constraint (Eq. 50), giving $\hat\theta_{\text{sat},\chi} \approx \hat\theta_{\text{sat}} - \theta_{\varepsilon_\chi}$ *(was `+\theta_{\varepsilon_\chi}` with double-counted `\eta_\chi`)* for negligible $\Delta\varepsilon_\chi$. Verified against Thesis/SatSys Table 5.1 vs. Table 5.2 $\hat\theta_3$ shifts (Hot-FTP: `-2.45`, `-1.83`, `-3.07`, `-2.27`; RMC: `-0.26`, `-0.18`, `+0.21`, `+0.86`).
    - Unsaturated difference (`AR-4`): Eqs. (52) and (53) aligned to forward first difference $y_{\text{NO}_x}(k) = \bar\eta_F(k+1) - \bar\eta_F(k)$ matching Eq. (38) *(was backward difference `k` minus `k-1`)*.
@@ -127,8 +127,7 @@ latexmk -pdf -interaction=nonstopmode SCRdynamics_journal.tex
 ## 7. Open Items (Deduplicated, Priority Order)
 
 1. Tier 1 math/technical (`reviews/agent_review/review_findings.md`):
-   - `AR-5`: Clarify $\rho_0 \approx 1.2\,\text{kg/m}^3$ vs. ideal gas at $250\,{}^\circ\text{C}$ (`secs/4-practical_considerations/1-model_validity_constraints.tex`).
-   - `AR-6`: Explain Table 1 `cold-FTP low` aging reversal (`45.00 -> 50.63`).
+   - `AR-6` (Deferred): Explain Table 1 `cold-FTP low` aging reversal (`45.00 -> 50.63`).
    - `AR-7`: Non-integer $n_\tau$, Eq. (16) urea slug/32.5 wt%/units vs. Fig. 9 `ml/sec`, Eq. (15) time args, $u_1 = 0$ guard.
    - `AR-8`: Boundary LP regularity for Wald test (Eq. 55) and inner variable/preview in Eq. (57).
 2. Tier 2 reviewer-proofing: `AR-9` (novelty vs. `charla2026modelling` and `charla2024reduced`), `AR-10` (engine/catalyst/aging/filtering specs), `AR-11` (explicit $\phi_{\text{NO}_x}$ and $\hat\theta_{\text{NO}_x}$ table), `AR-12` (LP outlier slack, $\epsilon_{\text{sat}}$ vs. Fig. 9), `AR-13` (CSTR baseline spec, Cold-FTP Table 2, aged CV). *(Completed: `AR-14`, `AR-15`.)*

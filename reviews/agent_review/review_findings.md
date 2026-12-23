@@ -46,8 +46,8 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
 | AR-2 | Tier 1, Sec. 4.2.2 (p. 10) | Sign error and missing scaling in Eqs. (49) to (51) | Completed |
 | AR-3 | Tier 1, Sec. 2.4.5 (p. 6) | Depletion trap and guard lag in Eq. (34) | Completed |
 | AR-4 | Tier 1, Sec. 4.2.2 (p. 10) | Index shift for $y_{\text{NO}_x}(k)$ in Eqs. (52) to (53) | Completed |
-| AR-5 | Tier 1, Sec. 4.1.2 (p. 9) | Wrong $\rho_0 = 1.2\,\text{kg/m}^3$ at $250\,{}^\circ\text{C}$ | Pending |
-| AR-6 | Tier 1, Sec. 3.4.1 (p. 7) | Unexplained cold-FTP low-zone reversal in Table 1 | Pending |
+| AR-5 | Tier 1, Sec. 4.1.2 (p. 9) | Wrong $\rho_0 = 1.2\,\text{kg/m}^3$ at $250\,{}^\circ\text{C}$ | Completed |
+| AR-6 | Tier 1, Sec. 3.4.1 (p. 7) | Unexplained cold-FTP low-zone reversal in Table 1 | Deferred |
 | AR-7 | Tier 1, Secs. 2.1, 2.2.3 | Non-integer $n_\tau$ and urea slug assumptions | Pending |
 | AR-8 | Tier 1, Sec. 5.1 (pp. 10-11) | Boundary LP Wald regularity and Eq. (57) gaps | Pending |
 | AR-9 | Tier 2, Sec. 1 | Novelty delta vs. `[40]` (`DS-26-1173`) and `[28]` | Pending |
@@ -100,13 +100,12 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
 - Locations: `secs/4-practical_considerations/2-cross_sensitivity.tex` (Eqs. 52 to 53), synced with `secs/3-sysID/3-unsat_estimation.tex` (line 10, Eq. 38) and `ref_notes/NotesMD/4-PracticalConsiderations.md`.
 - Applied fix: Updated Eqs. (52) and (53) to the forward first-difference index $y_{\text{NO}_x}(k) = \bar\eta_F(k+1) - \bar\eta_F(k)$, $y_{\text{NO}_x,\chi}(k) = \bar\eta_{F,\chi}(k+1) - \bar\eta_{F,\chi}(k) = y_{\text{NO}_x}(k) - \Delta\varepsilon_{\bar\eta_F}(k)$, and $\Delta\varepsilon_{\bar\eta_F}(k) = \varepsilon_{\bar\eta_F}(k+1) - \varepsilon_{\bar\eta_F}(k)$, changing "backward difference" to "first difference".
 
-### AR-5: Physically Incorrect Exhaust Density Value ($\rho_0$)
+### AR-5: Physically Incorrect Exhaust Density Value ($\rho_0$) [Completed]
 
-- Location: `secs/4-practical_considerations/1-model_validity_constraints.tex` (lines 41 to 43), PDF p. 9
-- Issue: Text states $\rho_0 \approx 1.2\,\text{kg/m}^3$ at $250\,{}^\circ\text{C}$. Ambient air/exhaust at $20\,{}^\circ\text{C}$ and $1\,\text{atm}$ has density $\approx 1.2\,\text{kg/m}^3$; ideal-gas exhaust at $250\,{}^\circ\text{C}$ ($523.15\,\text{K}$) has density $\approx 0.67\,\text{kg/m}^3$, yielding $\tau_0 \approx 17\,\text{g}$ and $F > 17\,\text{g/s}$.
-- Recommended fix: Clarify that $\rho_0 = 1.2\,\text{kg/m}^3$ is the cold/ambient reference density yielding a conservative flow threshold ($F > 30\,\text{g/s}$ safely enforces the hot-exhaust bound $F > 17\,\text{g/s}$).
+- Location: `secs/4-practical_considerations/1-model_validity_constraints.tex` (lines 41 to 46), PDF p. 9
+- Applied fix: Clarified that $\rho_0 \approx 1.2\,\text{kg/m}^3$ is the ambient reference density (near $20\,{}^\circ\text{C}$, $1\,\text{atm}$), noted that ideal-gas exhaust at $250\,{}^\circ\text{C}$ is $\approx 0.67\,\text{kg/m}^3$ ($\tau_0 \approx 17\,\text{g}$, $F > 17\,\text{g/s}$), and stated that $\tau_0 = 30\,\text{g}$ ($F > 30\,\text{g/s}$) serves as a conservative bound safely enforcing the hot-exhaust condition. Synced `ref_notes/NotesMD/4-PracticalConsiderations.md` (already noted in `derivation.md` line 413).
 
-### AR-6: Unexplained Cold-FTP Low-Zone Reversal in Table 1
+### AR-6: Unexplained Cold-FTP Low-Zone Reversal in Table 1 [Deferred]
 
 - Location: `secs/3-sysID/3b-results.tex` (lines 70 to 75, 90, 97), PDF p. 7
 - Issue: In Table 1, the dominant constant Chebyshev coefficient $[0]$ drops for all three high-temperature zones under aging, but for `cold-FTP low` ($< 200\,{}^\circ\text{C}$) it increases from $45.00$ (degreened) to $50.63$ (aged), a $+12.5\%$ shift in the opposite direction. The text silently restricts its claim to "every high temperature zone" without explaining the low-zone anomaly.

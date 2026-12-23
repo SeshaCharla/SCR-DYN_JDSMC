@@ -38,10 +38,12 @@ the condition $n_\tau > 1$ imposes a strict lower bound on the mass flow rate:
 \begin{align}
     n_\tau = \frac{t_s}{\tau} = \frac{t_s F}{\tau_0} > 1 \implies \boxed{F > \frac{\tau_0}{t_s}} \label{eqn::flow_lower_bound}
 \end{align}
-For an SCR-ASC chamber volume $V_{scr} \approx 2.5 \times 10^{-2}\,\text{m}^3$ and exhaust gas density
-$\rho_0 \approx 1.2\,\text{kg/m}^3$ at $250\,{}^\circ\text{C}$ \cite{charla2026board}, the characteristic mass constant is
+For an SCR-ASC chamber volume $V_{scr} \approx 2.5 \times 10^{-2}\,\text{m}^3$ and an ambient reference exhaust density
+$\rho_0 \approx 1.2\,\text{kg/m}^3$ (near $20\,{}^\circ\text{C}$, $1\,\text{atm}$) \cite{charla2026board}, the characteristic mass constant is
 $\tau_0 = V_{scr} \rho_0 \approx 30\,\text{g}$~(\ref{eqn::res_time}). At a sampling interval of $t_s = 1\,\text{s}$, this condition requires $F > 30\,\text{g/s}$
-($1.8\,\text{kg/min}$).
+($1.8\,\text{kg/min}$). At $250\,{}^\circ\text{C}$, ideal-gas exhaust density drops to $\approx 0.67\,\text{kg/m}^3$
+($\tau_0 \approx 17\,\text{g}$, requiring $F > 17\,\text{g/s}$), so using $\tau_0 = 30\,\text{g}$ yields a conservative
+lower flow bound that safely satisfies the hot-exhaust condition.
 Samples below this threshold, as well as near-zero flow conditions where flow-normalized variables $u_{1F} = u_1 / F$ and
 $u_{2F} = u_2 / F$ encounter numerical singularities, must be removed.
 
