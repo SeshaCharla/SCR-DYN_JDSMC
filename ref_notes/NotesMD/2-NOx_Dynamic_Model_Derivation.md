@@ -259,26 +259,26 @@ $\theta_{sat}$ is a separate parameter vector (not shared with the unsaturated d
 
 ### 4c. Guard condition
 
-The adsorption-related terms in (D) are $u_{2F}\,\phi_2^T\,\theta_\Gamma - u_{2F}\,\bar{\eta}_F\,\phi_1^T\,\theta_{\eta_{ads}}$. The catalyst remains unsaturated when this is non-negative, which rearranges to:
+The adsorption-related terms in (D) are $u_{2F}\phi_2^T\theta_\Gamma - u_{2F}\bar{\eta}_F\phi_1^T\theta_{\eta_{ads}}$. Setting the adsorption rate onto free sites non-negative and canceling $u_{2F}(k{-}1)$ rearranges to:
 
 $$
-\phi_g^T(k)\,\theta_{NO_x} \le 0, \qquad
-\phi_g(k) = \begin{bmatrix} \bar{\eta}_F(k)\,\phi_1(k{-}1) \\ \mathbf{0} \\ \mathbf{0} \\ -\phi_2(k{-}1) \end{bmatrix}, \quad
+\phi_g^T(k)\theta_{NO_x} \le 0, \qquad
+\phi_g(k) = \begin{bmatrix} \bar{\eta}_F(k)\phi_1(k{-}1) \\ \mathbf{0} \\ \mathbf{0} \\ -\phi_2(k{-}1) \end{bmatrix}, \quad
 \theta_{NO_x} = \begin{bmatrix} \theta_{\eta_{ads}} \\ \theta_{\eta_{od}} \\ \theta_{\eta_{scr}} \\ \theta_\Gamma \end{bmatrix}
 $$
 
-This guard condition is *linear in the model parameters* and can be evaluated without knowing $\sigma$. The threshold depends on $\bar{\eta}_F(k)$ itself, making the model a **Self-Excited Threshold Nonlinear ARX (SETNARX)** system.
+This guard condition is linear in the model parameters and can be evaluated without knowing $\sigma$. Under A9, $\phi_g^T(k)\theta_{NO_x} = t_s\nu_u k_{ads}(k{-}1)(\bar{\eta}_F(k) - \bar{\eta}_{F,sat}(k{-}1))$, so it tests $\bar{\eta}_F(k) \le \bar{\eta}_{F,sat}(k{-}1)$ even at $u_{2F}(k{-}1) = 0$ (a one-step lag relative to (SW), omitting desorption and SCR loss terms from the switching test). The threshold depends on $\bar{\eta}_F(k)$ itself, making the model a Self-Excited Threshold Nonlinear ARX (SETNARX) system.
 
 ### 4d. The switched model
 
-Let $G(k) = \phi_g^T(k)\,\theta_{NO_x}$. The switched dynamics in $\bar{\eta}_F$ space are:
+Let $G(k) = \phi_g^T(k)\theta_{NO_x}$ and define the unbounded update $\bar{\eta}_F^{ub}(k{+}1) = \bar{\eta}_F(k) + \phi_{NO_x}^T(k)\theta_{NO_x}$. The switched dynamics in $\bar{\eta}_F$ space are:
 
 $$
 \boxed{
 \bar{\eta}_F(k{+}1) = \begin{cases}
-\bar{\eta}_F(k) + \phi_{NO_x}^T(k)\,\theta_{NO_x} & G(k) \le 0,\; \bar{\eta}_F > 0 \\[4pt]
-\phi_2^T(k)\,\theta_{sat} & G(k) > 0 \\[4pt]
-0 & \bar{\eta}_F = 0,\; G(k) \le 0
+\bar{\eta}_F^{ub}(k{+}1) & G(k) \le 0,\; \bar{\eta}_F^{ub}(k{+}1) > 0 \\[4pt]
+\phi_2^T(k)\theta_{sat} & G(k) > 0 \\[4pt]
+0 & G(k) \le 0,\; \bar{\eta}_F^{ub}(k{+}1) \le 0
 \end{cases}
 }
 $$

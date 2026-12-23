@@ -52,7 +52,7 @@ Rejected or dropped:
   - `intro_review_1/tasks.md` (7/7 completed)
   - `prof_meckl_review_1/SCRdynamics_journal_phm_edits_annotations.md` (20/20 completed)
   - `review_2/tasks.md` (`R2-1` to `R2-6` and `R2-8` completed; `R2-7` partial, Fig. 3 PNG legend optional)
-  - `agent_review/review_findings.md` (7/21 completed: `AR-1`, `AR-2`, `AR-4`, `AR-15`, `AR-16`, `AR-19`, `AR-20`; `AR-21` partial; `AR-17`/`AR-18` blocked)
+  - `agent_review/review_findings.md` (8/21 completed: `AR-1`, `AR-2`, `AR-3`, `AR-4`, `AR-15`, `AR-16`, `AR-19`, `AR-20`; `AR-21` partial; `AR-17`/`AR-18` blocked)
 - External reference repositories (`.agents/ref_repos.md`, do not modify silently):
   - Thesis: `/home/scharla/GoogleDrive/scharla/ResearchWork/Thesis`
   - SatSys paper (`DS-26-1173`): `/home/scharla/GoogleDrive/scharla/ResearchWork/SCR-OBD/Publications/SCR_SatSysID_JDSMC`
@@ -71,8 +71,7 @@ Rejected or dropped:
    - Unbounded reduction $\eta^{ub}(k+1)$ *(was `f_\sigma(k)`)* eliminates $\sigma$ (Eqs. 22, 24, 26).
    - Switching inputs in Sec. 2.3.2 explicitly list $(u_1, u_2, F, T)$.
    - Multiplying Eq. (24) by $F(k)/u_1(k)$ cancels $u_1(k)$ in the adsorption source term and uses $F(k)\tau(k) = \tau_0$, explaining why no $u_1$ factor appears in $u_{2F}(k-1)\phi_2^T(k-1)\theta_\Gamma$ in Eq. (30) (full Term 1 to Term 3 proof retained in `ref_notes/NotesMD/derivation.md`).
-   - Guard condition (Eq. 33): $G(k) = t_s\nu_u k_{ads}(k-1)(\bar\eta_F(k) - \bar\eta_{F,\text{sat}}(k-1)) \le 0$; $u_{2F}$ cancels unconditionally (one-step lag relative to Eq. 26).
-   - Note on Eq. (34) Branch 3 (open item `AR-3`): writing `0 if \bar\eta_F=0, G(k)<=0` traps empty-catalyst dosing; physically should clamp on $\bar\eta_F(k) + \phi_{\text{NO}_x}^T(k)\theta_{\text{NO}_x} \le 0$.
+   - Guard condition (Eq. 33) and switched model (Eq. 34, `AR-3` resolved): $G(k) = t_s\nu_u k_{ads}(k-1)(\bar\eta_F(k) - \bar\eta_{F,\text{sat}}(k-1)) \le 0$ (one-step lag relative to Eq. 26, omitting desorption/SCR losses; $u_{2F}$ cancels unconditionally). Defining $\bar\eta_F^{ub}(k+1) = \bar\eta_F(k) + \phi_{\text{NO}_x}^T(k)\theta_{\text{NO}_x}$, Eq. (34) clamps Branch 3 on $\bar\eta_F^{ub}(k+1) \le 0$ *(was `\bar\eta_F = 0, G(k) \le 0`)*.
 
 3. System identification and LP interpretation (Sec. 3):
    - Eq. (35) aligns to $\eta_{\text{sat}}(k) = \phi_{\text{sat}}^T(k)\theta_{\text{sat}} \ge \eta(k+1)$ for $k \in \{1, \ldots, N-1\}$; stacking row-wise yields $\Phi_{\text{sat}}\theta_{\text{sat}} \succeq H$ (Eq. 36). Downstream comparisons in Eqs. (37), (47), (48), and (50) match $\eta(k+1)$ / $\eta_\chi(k+1)$.
@@ -128,7 +127,6 @@ latexmk -pdf -interaction=nonstopmode SCRdynamics_journal.tex
 ## 7. Open Items (Deduplicated, Priority Order)
 
 1. Tier 1 math/technical (`reviews/agent_review/review_findings.md`):
-   - `AR-3`: Eq. (34) Branch 3 depletion trap and guard lag (`secs/2-modeling/4-parametrization.tex`).
    - `AR-5`: Clarify $\rho_0 \approx 1.2\,\text{kg/m}^3$ vs. ideal gas at $250\,{}^\circ\text{C}$ (`secs/4-practical_considerations/1-model_validity_constraints.tex`).
    - `AR-6`: Explain Table 1 `cold-FTP low` aging reversal (`45.00 -> 50.63`).
    - `AR-7`: Non-integer $n_\tau$, Eq. (16) urea slug/32.5 wt%/units vs. Fig. 9 `ml/sec`, Eq. (15) time args, $u_1 = 0$ guard.

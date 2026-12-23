@@ -44,7 +44,7 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
 | --- | --- | --- | --- |
 | AR-1 | Tier 1, Sec. 3.1.2 (p. 6) | Half-normal vs. exponential MLE in Eq. (36) | Completed |
 | AR-2 | Tier 1, Sec. 4.2.2 (p. 10) | Sign error and missing scaling in Eqs. (49) to (51) | Completed |
-| AR-3 | Tier 1, Sec. 2.4.5 (p. 6) | Depletion trap and guard lag in Eq. (34) | Pending |
+| AR-3 | Tier 1, Sec. 2.4.5 (p. 6) | Depletion trap and guard lag in Eq. (34) | Completed |
 | AR-4 | Tier 1, Sec. 4.2.2 (p. 10) | Index shift for $y_{\text{NO}_x}(k)$ in Eqs. (52) to (53) | Completed |
 | AR-5 | Tier 1, Sec. 4.1.2 (p. 9) | Wrong $\rho_0 = 1.2\,\text{kg/m}^3$ at $250\,{}^\circ\text{C}$ | Pending |
 | AR-6 | Tier 1, Sec. 3.4.1 (p. 7) | Unexplained cold-FTP low-zone reversal in Table 1 | Pending |
@@ -87,13 +87,13 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
   - Distinguished $\hat\theta_{\text{sat},\chi}$ from $\hat\theta_{\text{sat}}$ and corrected Eq. (51) to $\hat\theta_{\text{sat},\chi} \approx \hat\theta_{\text{sat}} - \theta_{\varepsilon_\chi}$ under negligible residual $\Delta\varepsilon_\chi$.
   - Synced `ref_notes/NotesMD/4-PracticalConsiderations.md`.
 
-### AR-3: Depletion Trap and Guard Lag in Switched Model (Eq. 34)
+### AR-3: Depletion Trap and Guard Lag in Switched Model (Eq. 34) [Completed]
 
-- Location: `secs/2-modeling/4-parametrization.tex` (lines 93 to 122), PDF p. 6
-- Issue:
-  - Branch 3 of Eq. (34) outputs $0$ whenever $\bar\eta_F(k) = 0$ and $G(k) \le 0$. If the catalyst starts empty ($\bar\eta_F(k) = 0$) and urea is dosed ($u_{2F}(k-1) > 0$), Eq. (30) predicts positive adsorption $\bar\eta_F(k+1) = u_{2F}(k-1)\phi_2^T(k-1)\theta_\Gamma > 0$, yet Eq. (34) locks $\bar\eta_F(k+1) = 0$ permanently as long as $G(k) \le 0$.
-  - Evaluating $G(k) = t_s \nu_u k_{ads}(k-1)(\bar\eta_F(k) - \bar\eta_{F,\text{sat}}(k-1))$ tests step $k$ against the ceiling at $k-1$ (a one-step lag relative to Eq. 26's $\eta^{ub}(k+1) > \eta_{\text{sat}}(k)$) and omits the desorption/oxidation/SCR consumption terms when testing whether free sites refill.
-- Recommended fix: Replace Branch 3's condition with $\bar\eta_F(k) + \phi_{\text{NO}_x}^T(k)\theta_{\text{NO}_x} \le 0$ (and Branch 1 with $> 0$), matching Eq. (26) and the audited derivation in `ref_notes/NotesMD/derivation.md`. Explicitly state the one-step approximation inherent in $G(k)$.
+- Location: `secs/2-modeling/4-parametrization.tex` (lines 93 to 125), PDF p. 6
+- Applied fix:
+  - Corrected "net adsorption" to "adsorption rate onto free sites", stated $u_{2F}(k-1)$ cancellation, and added the explicit identity $\phi_g^T(k)\theta_{\text{NO}_x} = t_s\nu_u k_{ads}(k-1)(\bar\eta_F(k) - \bar\eta_{F,\text{sat}}(k-1))$ noting the one-step lag relative to Eq. (26) and omitted desorption/SCR loss terms.
+  - Defined $\bar\eta_F^{ub}(k+1) = \bar\eta_F(k) + \phi_{\text{NO}_x}^T(k)\theta_{\text{NO}_x}$ and updated Eq. (34) Branches 1 and 3 to switch on $\bar\eta_F^{ub}(k+1) > 0$ vs. $\le 0$, eliminating the empty-catalyst dosing trap.
+  - Synced `ref_notes/NotesMD/2-NOx_Dynamic_Model_Derivation.md` and `derivation.md`.
 
 ### AR-4: Time-Index Mismatch for $y_{\text{NO}_x}(k)$ (Eqs. 52 to 53 vs. Eq. 38) [Completed]
 

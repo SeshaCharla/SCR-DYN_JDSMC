@@ -348,23 +348,23 @@ $$
 G(k) = \underbrace{\begin{bmatrix} \bar\eta_F(k) \phi_1^T(k-1) & \mathbf{0}_{1\times 2} & \mathbf{0}_{1\times 2} & -\phi_2^T(k-1) \end{bmatrix}}_{\phi_g(k)^T \in \mathbb{R}^{1\times 9}} \theta_{\text{NO}_x} \le 0
 $$
 
-Note on switching timing and depletion branch: $G(k) > 0$ tests whether $\bar\eta_F(k)$ has reached $\bar\eta_{F,sat}(k-1)$ (a 1-step lag relative to Eq. (26)'s next-step condition $\eta^{ub}(k+1) > \eta_{sat}(k)$). Furthermore, manuscript Eq. (34) writes the third branch as $0$ when $\bar\eta_F(k) = 0$ and $G(k) \le 0$; physically, if $\bar\eta_F(k) = 0$ while urea is dosed ($u_{2F}(k-1) > 0$), Eq. (30) gives $\bar\eta_F(k+1) = u_{2F}(k-1)\phi_2^T(k-1)\theta_\Gamma > 0$ rather than remaining at $0$. Clamping to $0$ only applies when the unbounded update goes negative ($\bar\eta_F(k) + \phi_{\text{NO}_x}^T(k)\theta_{\text{NO}_x} \le 0$), consistent with Eq. (26).
+Note on switching timing and depletion branch (`AR-3`, resolved): $G(k) > 0$ tests whether $\bar\eta_F(k)$ has reached $\bar\eta_{F,sat}(k-1)$ (a one-step lag relative to Eq. (26)'s next-step condition $\eta^{ub}(k+1) > \eta_{sat}(k)$, omitting desorption and SCR loss terms). Manuscript Eq. (34) now defines $\bar\eta_F^{ub}(k+1) = \bar\eta_F(k) + \phi_{\text{NO}_x}^T(k)\theta_{\text{NO}_x}$ and clamps to $0$ only when $\bar\eta_F^{ub}(k+1) \le 0$, eliminating the empty-catalyst dosing trap.
 
 ## 4. Key Result
 
-Physically consistent SETNARX switched model (aligned with Eq. (26)'s non-negative clamping):
+Physically consistent SETNARX switched model (aligned with manuscript Eq. (34) and Eq. (26)'s non-negative clamping):
 
 $$
 \boxed{
 \bar\eta_F(k+1) = \begin{cases}
-\bar\eta_F(k) + \phi_{\text{NO}_x}^T(k)\theta_{\text{NO}_x} & \text{if } G(k) \le 0, \; \bar\eta_F(k) + \phi_{\text{NO}_x}^T(k)\theta_{\text{NO}_x} > 0 \\
+\bar\eta_F^{ub}(k+1) & \text{if } G(k) \le 0, \; \bar\eta_F^{ub}(k+1) > 0 \\
 \phi_2^T(k)\theta_{sat} & \text{if } G(k) > 0 \\
-0 & \text{if } G(k) \le 0, \; \bar\eta_F(k) + \phi_{\text{NO}_x}^T(k)\theta_{\text{NO}_x} \le 0
+0 & \text{if } G(k) \le 0, \; \bar\eta_F^{ub}(k+1) \le 0
 \end{cases}
 }
 $$
 
-(Manuscript Eq. (34) replaces the third condition with $\bar\eta_F(k) = 0, \; G(k) \le 0$, which assumes $u_{2F}(k-1) = 0$ when $\bar\eta_F(k) = 0$.) Physical tailpipe NOx is recovered via $\eta(k+1) = (u_1(k)/F(k))\bar\eta_F(k+1)$ and $x_1(k+1) = u_1(k) - \eta(k+1)$.
+Physical tailpipe NOx is recovered via $\eta(k+1) = (u_1(k)/F(k))\bar\eta_F(k+1)$ and $x_1(k+1) = u_1(k) - \eta(k+1)$.
 
 ## 5. Constraint Analysis
 

@@ -90,10 +90,10 @@ unsaturated dynamics).
 % --- Guard condition ---
 \subsubsection{Guard Condition}
 
-The catalyst remains unsaturated when the net adsorption onto free sites is non-negative.
+The catalyst remains unsaturated when the adsorption rate onto free sites is non-negative.
 In~(\ref{eqn::eta_bar_dynamics}), the adsorption-related terms are
-$u_{2F}\,\phi_2^T\,\theta_\Gamma - u_{2F}\,\bar\eta_F\,\phi_1^T\,\theta_{\eta_{ads}}$. Setting this $\geq 0$ and
-rearranging into a single inner product:
+$u_{2F}\,\phi_2^T\,\theta_\Gamma - u_{2F}\,\bar\eta_F\,\phi_1^T\,\theta_{\eta_{ads}}$. Setting this $\geq 0$,
+canceling $u_{2F}(k{-}1)$, and rearranging into a single inner product:
 \begin{align}
     \underbrace{\bm{ \bar \eta_F(k)\, \phi_1^T(k{-}1)
                     & \pmb 0 & \pmb 0 & - \phi_2^T(k{-}1) }}_{\phi_g^T(k)}
@@ -101,22 +101,27 @@ rearranging into a single inner product:
     \label{eqn::guard_condition}
 \end{align}
 This guard condition is linear in the model parameters and can be evaluated from the current state and inputs without
-knowledge of $\sigma$. The threshold depends on the state $\bar\eta_F(k)$ itself, making the model a
+knowledge of $\sigma$. Under $A_9$, substituting the physical parameter definitions shows that
+$\phi_g^T(k)\,\theta_{\nox} = t_s\nu_u k_{ads}(k{-}1)\lr{\bar\eta_F(k) - \bar\eta_{F,\sat}(k{-}1)}$, so
+(\ref{eqn::guard_condition}) tests $\bar\eta_F(k) \le \bar\eta_{F,\sat}(k{-}1)$ even when $u_{2F}(k{-}1) = 0$ (a
+one-step lag relative to~(\ref{eqn::eta_switched}), omitting desorption and SCR loss terms from the switching test).
+The threshold depends on the state $\bar\eta_F(k)$ itself, making the model a
 \textit{self-excited threshold nonlinear autoregressive with exogenous input} (SETNARX) structure.
 
 % --- Switched model ---
 \subsubsection{Switched Model}
 
 Using the guard condition~(\ref{eqn::guard_condition}) and the saturation ceiling~(\ref{eqn::eta_sat}), let
-$G(k) = \phi_g^T(k)\,\theta_{\nox}$. The switched dynamics are:
+$G(k) = \phi_g^T(k)\,\theta_{\nox}$ and define the unbounded update
+$\bar\eta_F^{ub}(k{+}1) = \bar\eta_F(k) + \phi_{\nox}^T(k)\,\theta_{\nox}$. The switched dynamics are:
 \begin{align}
     \bar\eta_F(k{+}1) = \begin{cases}
-        \bar\eta_F(k) + \phi_{\nox}^T(k)\,\theta_{\nox}
-            & G(k) \leq 0,\; \bar\eta_F > 0 \\[4pt]
+        \bar\eta_F^{ub}(k{+}1)
+            & G(k) \leq 0,\; \bar\eta_F^{ub}(k{+}1) > 0 \\[4pt]
         \phi_2^T(k)\, \theta_{\sat}
             & G(k) > 0 \\[4pt]
         0
-            & \bar\eta_F = 0,\; G(k) \leq 0
+            & G(k) \leq 0,\; \bar\eta_F^{ub}(k{+}1) \leq 0
     \end{cases}
     \label{eqn::switched_model}
 \end{align}
