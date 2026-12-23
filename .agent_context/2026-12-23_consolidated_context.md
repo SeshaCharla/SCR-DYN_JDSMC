@@ -52,7 +52,7 @@ Rejected or dropped:
   - `intro_review_1/tasks.md` (7/7 completed)
   - `prof_meckl_review_1/SCRdynamics_journal_phm_edits_annotations.md` (20/20 completed)
   - `review_2/tasks.md` (`R2-1` to `R2-6` and `R2-8` completed; `R2-7` partial, Fig. 3 PNG legend optional)
-  - `agent_review/review_findings.md` (11/21 completed: `AR-1` to `AR-5`, `AR-8`, `AR-14`, `AR-15`, `AR-16`, `AR-19`, `AR-20`; `AR-11`/`AR-21` partial; `AR-6` deferred; `AR-17`/`AR-18` blocked)
+  - `agent_review/review_findings.md` (12/21 completed: `AR-1` to `AR-5`, `AR-7`, `AR-8`, `AR-14`, `AR-15`, `AR-16`, `AR-19`, `AR-20`; `AR-11`/`AR-21` partial; `AR-6` deferred; `AR-17`/`AR-18` blocked)
 - External reference repositories (`.agents/ref_repos.md`, do not modify silently):
   - Thesis: `/home/scharla/GoogleDrive/scharla/ResearchWork/Thesis`
   - SatSys paper (`DS-26-1173`): `/home/scharla/GoogleDrive/scharla/ResearchWork/SCR-OBD/Publications/SCR_SatSysID_JDSMC`
@@ -127,8 +127,7 @@ latexmk -pdf -interaction=nonstopmode SCRdynamics_journal.tex
 ## 7. Open Items (Deduplicated, Priority Order)
 
 1. Tier 1 math/technical (`reviews/agent_review/review_findings.md`):
-   - `AR-6` (Deferred): Explain Table 1 `cold-FTP low` aging reversal (`45.00 -> 50.63`).
-   - `AR-7`: Non-integer $n_\tau$, Eq. (16) urea slug/32.5 wt%/units vs. Fig. 9 `ml/sec`, Eq. (15) time args, $u_1 = 0$ guard.
+   - `AR-6` (Deferred): Explain Table 1 `cold-FTP low` aging reversal (`45.00 -> 50.63`). *(All other Tier 1 items `AR-1` to `AR-5`, `AR-7`, `AR-8` completed.)*
 2. Tier 2 reviewer-proofing: `AR-9` (novelty vs. `charla2026modelling` and `charla2024reduced`), `AR-10` (engine/catalyst/aging/filtering specs), `AR-11` (Partial: $F$/$u_1$ cancellations noted in Secs. 2.4.2/3.3, explicit $\phi_{\text{NO}_x}(k)$ commented out below Eq. 31 and kept in `NotesMD`; $\hat\theta_{\text{NO}_x}$ table/conditioning needs author outputs), `AR-12` (LP outlier slack, $\epsilon_{\text{sat}}$ vs. Fig. 9), `AR-13` (CSTR baseline spec, Cold-FTP Table 2, aged CV). *(Completed: `AR-14`, `AR-15`.)*
 3. Tier 3 remaining: `AR-17` (Blocked: needs plotting scripts for Figs. 6-14), `AR-18` (Blocked: needs source exports for Figs. 3-4; `Thesis/figs/4-NOx_mdl/hybrid_model.drawio` exists for Fig. 5), `AR-21` remainder (`hiremath2015development` degree/school and 7 SAE paper numbers), and clarifying `V` vs. `V_{scr}` equivalence in prose. *(Completed: `AR-16`, `AR-19`, `AR-20`.)*
 

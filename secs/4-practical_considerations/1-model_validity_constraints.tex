@@ -44,8 +44,9 @@ $\tau_0 = V_{scr} \rho_0 \approx 30\,\text{g}$~(\ref{eqn::res_time}). At a sampl
 ($1.8\,\text{kg/min}$). At $250\,{}^\circ\text{C}$, ideal-gas exhaust density drops to $\approx 0.67\,\text{kg/m}^3$
 ($\tau_0 \approx 17\,\text{g}$, requiring $F > 17\,\text{g/s}$), so using $\tau_0 = 30\,\text{g}$ yields a conservative
 lower flow bound that safely satisfies the hot-exhaust condition.
-Samples below this threshold, as well as near-zero flow conditions where flow-normalized variables $u_{1F} = u_1 / F$ and
-$u_{2F} = u_2 / F$ encounter numerical singularities, must be removed.
+Samples below this threshold, as well as near-zero flow ($F \le F_{\min}$) or near-zero inlet $\nox$
+($u_1 \le u_{1,\min}$) conditions where $u_{1F} = u_1/F$, $u_{2F} = u_2/F$, and $\bar\eta_F$ encounter numerical
+singularities, must be removed.
 
 At the opposite extreme, exceptionally high flow rates create a hydrodynamic ceiling on $\nox$ conversion efficiency.
 When exhaust velocity is very high, the shortened residence time limits the contact duration between gaseous $\nox$ and

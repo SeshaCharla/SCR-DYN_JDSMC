@@ -48,7 +48,7 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
 | AR-4 | Tier 1, Sec. 4.2.2 (p. 10) | Index shift for $y_{\text{NO}_x}(k)$ in Eqs. (52) to (53) | Completed |
 | AR-5 | Tier 1, Sec. 4.1.2 (p. 9) | Wrong $\rho_0 = 1.2\,\text{kg/m}^3$ at $250\,{}^\circ\text{C}$ | Completed |
 | AR-6 | Tier 1, Sec. 3.4.1 (p. 7) | Unexplained cold-FTP low-zone reversal in Table 1 | Deferred |
-| AR-7 | Tier 1, Secs. 2.1, 2.2.3 | Non-integer $n_\tau$ and urea slug assumptions | Pending |
+| AR-7 | Tier 1, Secs. 2.1, 2.2.3 | Non-integer $n_\tau$ and urea slug assumptions | Completed |
 | AR-8 | Tier 1, Sec. 5.1 (pp. 10-11) | Boundary LP Wald regularity and Eq. (57) gaps | Completed |
 | AR-9 | Tier 2, Sec. 1 | Novelty delta vs. `[40]` (`DS-26-1173`) and `[28]` | Pending |
 | AR-10 | Tier 2, Sec. 3.4 | Missing engine, catalyst, aging, filtering specs | Pending |
@@ -111,13 +111,15 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
 - Issue: In Table 1, the dominant constant Chebyshev coefficient $[0]$ drops for all three high-temperature zones under aging, but for `cold-FTP low` ($< 200\,{}^\circ\text{C}$) it increases from $45.00$ (degreened) to $50.63$ (aged), a $+12.5\%$ shift in the opposite direction. The text silently restricts its claim to "every high temperature zone" without explaining the low-zone anomaly.
 - Recommended fix: Explain the physical or numerical cause (e.g., sub-$200\,{}^\circ\text{C}$ kinetics, unmodeled AMOX/selectivity violations, transient spikes, or LP sensitivity to few extreme samples in the cold-start window).
 
-### AR-7: Non-Integer $n_\tau$ and Urea Dosing Idealization
+### AR-7: Non-Integer $n_\tau$ and Urea Dosing Idealization [Completed]
 
-- Locations:
-  - `secs/2-modeling/1-reactions.tex` (line 21), PDF p. 3: Assumption $A_5$ requires $n_\tau \in \mathbb{Z}^+$, yet $\tau = \tau_0/F(k)$ varies continuously over transient drive cycles. Discuss the approximation error from fractional $n_\tau = t_s/\tau(k)$.
-  - `secs/2-modeling/2-physical_models.tex` (lines 87 to 91), PDF p. 4: Eq. (16) treats the entire injected slug volume $t_s u_2(k)$ as decomposing at constant rate $2 r_u$ over $t_s$, omits explicit AdBlue concentration (32.5 wt%) and injection ramp/delay effects, and assumes `u_2` in $\text{m}^3/\text{s}$ while Fig. 9 legend labels `u_2` in `ml/sec`.
-  - `secs/2-modeling/2-physical_models.tex` (line 72) vs. `3-NOx_IO_model.tex` (line 11): Eq. (15) omits time argument $(k)$ on $\tau$ and $k_{scr}$, whereas Eq. (20) includes them.
-  - Singularities: Eqs. (21) and (29) divide by $u_1(k)$ and $F(k)$, requiring an explicit $u_1(k) > u_{1,\min}$ and $F(k) > F_{\min}$ guard (shown only in Fig. 5, omitted from Section 4.1).
+- Locations: `secs/2-modeling/1-reactions.tex` (lines 23 to 25), `2-physical_models.tex` (lines 71 to 97), `3-NOx_IO_model.tex` (line 13), `secs/4-practical_considerations/1-model_validity_constraints.tex` (lines 46 to 49)
+- Applied fixes:
+  - Added effective-integer / fractional-remainder note after Eq. (2) ($A_5$).
+  - Added explicit $\tau(k)$ and $k_{scr}(k)$ arguments in Eq. (15) matching Eq. (20).
+  - Noted AdBlue's $32.5\%$ aqueous urea concentration, neglected ramp/delay dynamics, and absorption of constant geometric/unit factors (`mL/s` in Fig. 9 vs. `m^3/s`) into $\nu_u$, $\theta_\Gamma$, and $\theta_{\eta_{ads}}$.
+  - Added explicit positivity conditions ($u_1(k) > 0, \tau(k) > 0, k_{scr}(k) > 0$) before Eq. (21) and added $u_1 \le u_{1,\min}$ / $F \le F_{\min}$ filtering to Section 4.1.2 (aligning with Fig. 5).
+  - Synced `ref_notes/NotesMD/2-NOx_Dynamic_Model_Derivation.md` and `4-PracticalConsiderations.md`.
 
 ### AR-8: Boundary LP Regularity for Wald Test and Conceptual Control Eq. (57) [Completed]
 

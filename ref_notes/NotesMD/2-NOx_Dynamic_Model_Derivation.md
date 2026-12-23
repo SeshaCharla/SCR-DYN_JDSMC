@@ -104,12 +104,12 @@ $$
 There is no telescopic accumulation. The measured outlet NOx corresponds to the last residence time ($i = n_\tau{-}1$). Applying ZOH for inlet NOx ($u_1(k)$) and the same surface approximation ($\sigma(k)$):
 
 $$
-x_1(k{+}1) = u_1(k)\bigl(1 - \tau\,k_{s2v}\,k_{scr}\,\sigma(k)\bigr) \tag{N}
+x_1(k{+}1) = u_1(k)\bigl(1 - \tau(k) k_{s2v} k_{scr}(k) \sigma(k)\bigr) \tag{N}
 $$
 
 ### 2c. Urea dosing
 
-The injected urea solution (AdBlue) undergoes evaporation, thermal decomposition, and isocyanic acid hydrolysis. These three steps aggregate to:
+The injected urea solution (AdBlue, 32.5% aqueous urea) undergoes evaporation, thermal decomposition, and isocyanic acid hydrolysis. These three steps aggregate to:
 
 $$
 \text{NH}_2\text{-CO-NH}_2 \;\longrightarrow\; 2\,\text{NH}_3 + \text{CO}_2 + x\,\text{H}_2\text{O}
@@ -120,6 +120,8 @@ Since the urea concentration in AdBlue is fixed, the urea decomposition rate $r_
 $$
 \{\text{NH}_3\}^{in}(k) = \underbrace{2\,r_u}_{\text{NH}_3\text{ rate}} \times \underbrace{t_s\,u_2(k)}_{\text{volume injected}} \times \underbrace{t_s}_{\text{duration}}
 $$
+
+This slug approximation neglects injection ramp and delay dynamics; any constant geometric or unit-conversion factor (e.g., logging $u_2$ in mL/s rather than $\text{m}^3/\text{s}$) is absorbed into $\nu_u$ and the identified parameters $\theta_\Gamma, \theta_{\eta_{ads}}$.
 
 These moles are distributed evenly over the $n_\tau$ residence times. Dividing by the chamber volume $V$ and substituting $n_\tau = t_s/\tau$:
 
@@ -149,7 +151,7 @@ $$
 \eta(k) = u_1(k{-}1) - x_1(k)
 $$
 
-From (N), $x_1(k{+}1) = u_1(k)(1 - \tau\,k_{s2v}\,k_{scr}\,\sigma(k))$, so $\eta(k{+}1) = \tau(k)\,k_{s2v}\,k_{scr}(k)\,u_1(k)\,\sigma(k)$. Hence:
+From (N), $x_1(k{+}1) = u_1(k)(1 - \tau(k) k_{s2v} k_{scr}(k) \sigma(k))$, so $\eta(k{+}1) = \tau(k) k_{s2v} k_{scr}(k) u_1(k) \sigma(k)$. Hence, assuming $u_1(k) > 0$, $\tau(k) > 0$, and $k_{scr}(k) > 0$:
 
 $$
 \sigma(k) = \frac{\eta(k{+}1)}{\tau(k)\,k_{s2v}\,k_{scr}(k)\,u_1(k)} \tag{E}
