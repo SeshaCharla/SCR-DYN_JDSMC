@@ -12,7 +12,7 @@ Note on volume symbols: the Nomenclature (`0-symb_list.tex`) defines $V$ as the 
 | --- | --- | --- |
 | $t_s$ | Sensor sampling period | $\text{s}$ |
 | $\tau$ | Exhaust residence time | $\text{s}$ |
-| $n$ | Residence times per sample | dimensionless |
+| $n_\tau$ | Residence times per sample | dimensionless |
 | $V, V_{scr}$ | System / SCR chamber volume | $\text{m}^3$ |
 | $A_{scr}$ | Catalytic surface area | $\text{m}^2$ |
 | $k_{s2v}$ | Surface-to-volume ratio | $\text{m}^{-1}$ |
@@ -44,7 +44,7 @@ Note on volume symbols: the Nomenclature (`0-symb_list.tex`) defines $V$ as the 
 - $A_4$: Standard SCR follows the Eley-Rideal mechanism (gaseous NOx reacts with surface-adsorbed $\text{NH}_3$).
 - $A_5$: The sensor sampling period is an integer multiple of the residence time:
 
-$$t_s = n\tau, \qquad n \in \mathbb{Z}^+, \; n > 1$$
+$$t_s = n_\tau\tau, \qquad n_\tau \in \mathbb{Z}^+, \; n_\tau > 1$$
 
 - $A_6$: The SCR-ASC chamber is modeled as a discrete plug-flow reactor; reaction rates over each residence time are governed by inlet gas-phase concentrations.
 - $A_7$: Zero-order hold (ZOH) for the sample-averaged surface concentration: $\sigma(k) \approx [\text{NH}_3]^{ads}(k)$.
@@ -81,43 +81,43 @@ $$
 
 ### 3.1 Discrete Surface NH3 Dynamics (Manuscript Eqs. (8) to (13))
 
-Under $A_5$ and $A_6$, each sampling period $t_s$ comprises $n$ sequential residence-time sub-steps indexed by $i = 0, 1, \ldots, n-1$. Throughout this derivation, the shorthand argument $k+i\tau$ denotes physical time $k t_s + i\tau$, so $k+n\tau = (k+1)t_s \equiv k+1$. Over sub-step $i$, integrating Eq. (6) with the surface rate treated as constant gives manuscript Eq. (8):
+Under $A_5$ and $A_6$, each sampling period $t_s$ comprises $n_\tau$ sequential residence-time sub-steps indexed by $i = 0, 1, \ldots, n_\tau-1$. Throughout this derivation, the shorthand argument $k+i\tau$ denotes physical time $k t_s + i\tau$, so $k+n_\tau\tau = (k+1)t_s \equiv k+1$. Over sub-step $i$, integrating Eq. (6) with the surface rate treated as constant gives manuscript Eq. (8):
 
 $$
 [\text{NH}_3]^{ads}(k+(i+1)\tau) - [\text{NH}_3]^{ads}(k+i\tau) = \tau \dot{[\text{NH}_3]}^{ads}(k+i\tau)
 $$
 
-Holding gaseous inputs $[\text{NH}_3]^{in}(k)$ and $[\text{NO}_x]^{in}(k)$ constant across all $n$ sub-steps of sample $k$ (ZOH) and defining $\gamma_{ads}(k) = k_{ads} [\text{NH}_3]^{in}(k)$ and $\gamma_{des}(k) = k_{ads} [\text{NH}_3]^{in}(k) + k_{des} + k_{scr} [\text{NO}_x]^{in}(k) + k_{oxi}$, Eq. (6) at sub-step $k+i\tau$ becomes:
+Holding gaseous inputs $[\text{NH}_3]^{in}(k)$ and $[\text{NO}_x]^{in}(k)$ constant across all $n_\tau$ sub-steps of sample $k$ (ZOH) and defining $\gamma_{ads}(k) = k_{ads} [\text{NH}_3]^{in}(k)$ and $\gamma_{des}(k) = k_{ads} [\text{NH}_3]^{in}(k) + k_{des} + k_{scr} [\text{NO}_x]^{in}(k) + k_{oxi}$, Eq. (6) at sub-step $k+i\tau$ becomes:
 
 $$
 \dot{[\text{NH}_3]}^{ads}(k+i\tau) = \Gamma \gamma_{ads}(k) - [\text{NH}_3]^{ads}(k+i\tau) \gamma_{des}(k)
 $$
 
-Summing Eq. (8) telescopically from $i = 0$ to $n-1$ cancels all intermediate sub-step terms and yields manuscript Eq. (9):
+Summing Eq. (8) telescopically from $i = 0$ to $n_\tau-1$ cancels all intermediate sub-step terms and yields manuscript Eq. (9):
 
 $$
 \begin{aligned}
-[\text{NH}_3]^{ads}(k+1) - [\text{NH}_3]^{ads}(k) &= \sum_{i=0}^{n-1} \left([\text{NH}_3]^{ads}(k+(i+1)\tau) - [\text{NH}_3]^{ads}(k+i\tau)\right) \\
-&= \tau \sum_{i=0}^{n-1} \left(\Gamma \gamma_{ads}(k) - [\text{NH}_3]^{ads}(k+i\tau) \gamma_{des}(k)\right)
+[\text{NH}_3]^{ads}(k+1) - [\text{NH}_3]^{ads}(k) &= \sum_{i=0}^{n_\tau-1} \left([\text{NH}_3]^{ads}(k+(i+1)\tau) - [\text{NH}_3]^{ads}(k+i\tau)\right) \\
+&= \tau \sum_{i=0}^{n_\tau-1} \left(\Gamma \gamma_{ads}(k) - [\text{NH}_3]^{ads}(k+i\tau) \gamma_{des}(k)\right)
 \end{aligned}
 $$
 
 Factoring out terms independent of $i$ and substituting the sample-averaged surface concentration $\sigma(k)$ (manuscript Eq. (10)):
 
 $$
-\sigma(k) = \frac{1}{n}\sum_{i=0}^{n-1} [\text{NH}_3]^{ads}(k+i\tau)
+\sigma(k) = \frac{1}{n_\tau}\sum_{i=0}^{n_\tau-1} [\text{NH}_3]^{ads}(k+i\tau)
 $$
 
 gives:
 
 $$
 \begin{aligned}
-[\text{NH}_3]^{ads}(k+1) - [\text{NH}_3]^{ads}(k) &= n\tau \Gamma \gamma_{ads}(k) - n\tau \sigma(k) \gamma_{des}(k) \\
+[\text{NH}_3]^{ads}(k+1) - [\text{NH}_3]^{ads}(k) &= n_\tau\tau \Gamma \gamma_{ads}(k) - n_\tau\tau \sigma(k) \gamma_{des}(k) \\
 &= t_s \Gamma k_{ads} [\text{NH}_3]^{in}(k) - t_s \sigma(k) \left(k_{ads} [\text{NH}_3]^{in}(k) + k_{des} + k_{oxi} + k_{scr} u_1(k)\right)
 \end{aligned}
 $$
 
-where $n\tau = t_s$ ($A_5$) and $u_1(k) = [\text{NO}_x]^{in}(k)$. Defining the combined oxidation and desorption rate constant $k_{od} = k_{des} + k_{oxi}$ and applying $A_7$ ($\sigma(k) \approx [\text{NH}_3]^{ads}(k)$ and unbounded update $\sigma^{ub}(k+1) \approx [\text{NH}_3]^{ads}(k+1)$) yields manuscript Eq. (11):
+where $n_\tau\tau = t_s$ ($A_5$) and $u_1(k) = [\text{NO}_x]^{in}(k)$. Defining the combined oxidation and desorption rate constant $k_{od} = k_{des} + k_{oxi}$ and applying $A_7$ ($\sigma(k) \approx [\text{NH}_3]^{ads}(k)$ and unbounded update $\sigma^{ub}(k+1) \approx [\text{NH}_3]^{ads}(k+1)$) yields manuscript Eq. (11):
 
 $$
 \sigma^{ub}(k+1) = \sigma(k) + t_s k_{ads} [\text{NH}_3]^{in}(k) (\Gamma - \sigma(k)) - t_s k_{od} \sigma(k) - t_s k_{scr} u_1(k) \sigma(k)
@@ -143,7 +143,7 @@ $$
 [\text{NO}_x]^{out}(k+(i+1)\tau) = [\text{NO}_x]^{in}(k+i\tau) - \tau(k) k_{s2v} k_{scr}(k) [\text{NH}_3]^{ads}(k+i\tau) [\text{NO}_x]^{in}(k+i\tau)
 $$
 
-At the last residence time of sample $k$ ($i = n-1$, so $k+n\tau = k+1$), applying ZOH for inlet NOx ($[\text{NO}_x]^{in}(k+(n-1)\tau) = u_1(k)$) and $A_7$ for surface coverage ($[\text{NH}_3]^{ads}(k+(n-1)\tau) \approx \sigma(k)$) gives manuscript Eq. (15) (writing time arguments on $\tau(k)$ and $k_{scr}(k)$ explicitly for consistency with Eq. (20)):
+At the last residence time of sample $k$ ($i = n_\tau-1$, so $k+n_\tau\tau = k+1$), applying ZOH for inlet NOx ($[\text{NO}_x]^{in}(k+(n_\tau-1)\tau) = u_1(k)$) and $A_7$ for surface coverage ($[\text{NH}_3]^{ads}(k+(n_\tau-1)\tau) \approx \sigma(k)$) gives manuscript Eq. (15) (writing time arguments on $\tau(k)$ and $k_{scr}(k)$ explicitly for consistency with Eq. (20)):
 
 $$
 x_1(k+1) = u_1(k) \left(1 - \tau(k) k_{s2v} k_{scr}(k) \sigma(k)\right)
@@ -155,10 +155,10 @@ $$
 \{\text{NH}_3\}^{in}(k) = 2 r_u (t_s u_2(k)) t_s = 2 r_u t_s^2 u_2(k)
 $$
 
-(Note: if continuous ramp injection over $[0, t_s]$ were integrated directly, a $1/2$ factor would appear; any constant geometric or unit-conversion factor, such as $u_2$ logged in $\text{mL/s}$ rather than $\text{m}^3/\text{s}$, is absorbed into $\nu_u$ and the identified parameters $\theta_\Gamma, \theta_{\eta_{ads}}$.) Distributing these moles evenly across $n = t_s/\tau$ residence times of volume $V$ cancels one factor of $t_s$ (manuscript Eq. (17)):
+(Note: if continuous ramp injection over $[0, t_s]$ were integrated directly, a $1/2$ factor would appear; any constant geometric or unit-conversion factor, such as $u_2$ logged in $\text{mL/s}$ rather than $\text{m}^3/\text{s}$, is absorbed into $\nu_u$ and the identified parameters $\theta_\Gamma, \theta_{\eta_{ads}}$.) Distributing these moles evenly across $n_\tau = t_s/\tau$ residence times of volume $V$ cancels one factor of $t_s$ (manuscript Eq. (17)):
 
 $$
-[\text{NH}_3]^{in}(k) = \frac{\{\text{NH}_3\}^{in}(k)}{n V} = \frac{2 r_u t_s^2 u_2(k)}{(t_s/\tau) V} = \frac{2 r_u t_s \tau(k)}{V} u_2(k)
+[\text{NH}_3]^{in}(k) = \frac{\{\text{NH}_3\}^{in}(k)}{n_\tau V} = \frac{2 r_u t_s^2 u_2(k)}{(t_s/\tau) V} = \frac{2 r_u t_s \tau(k)}{V} u_2(k)
 $$
 
 Substituting $\tau(k) = V\rho_0/F(k)$ ($A_{10}$, requiring $F(k) > 0$) cancels $V$ and defines $\nu_u = 2 r_u t_s \rho_0$ (manuscript Eq. (18)):
@@ -371,7 +371,7 @@ $$
 Constraint 1 (sampling vs. residence time, $A_5$, Eq. (41)):
 
 $$
-n = \frac{t_s}{\tau} = \frac{t_s F}{\tau_0} > 1 \implies \boxed{F > \frac{\tau_0}{t_s}}
+n_\tau = \frac{t_s}{\tau} = \frac{t_s F}{\tau_0} > 1 \implies \boxed{F > \frac{\tau_0}{t_s}}
 $$
 
 When $F \le \tau_0/t_s$, the sample captures less than one full chamber volume exchange, violating intra-sample plug-flow integration. Near-zero $F$ also creates singularities in $u_{2F} = u_2/F$ and $\bar\eta_F$.
@@ -409,6 +409,6 @@ $$
 
 Constraint checks at $t_s = 1\,\text{s}$:
 
-- Flow bound: $F > \tau_0/t_s = 30\,\text{g} \div 1\,\text{s} = 30\,\text{g/s} = 1.8\,\text{kg/min}$. Samples with $F > 30\,\text{g/s}$ pass (✓) and satisfy $n > 1$; samples with $F \le 30\,\text{g/s}$ fail (✗) and are removed.
+- Flow bound: $F > \tau_0/t_s = 30\,\text{g} \div 1\,\text{s} = 30\,\text{g/s} = 1.8\,\text{kg/min}$. Samples with $F > 30\,\text{g/s}$ pass (✓) and satisfy $n_\tau > 1$; samples with $F \le 30\,\text{g/s}$ fail (✗) and are removed.
 - Density note: $1.2\,\text{kg/m}^3$ matches ambient air/exhaust at $\sim 20\,{}^\circ\text{C}$ ($1\text{ atm}$), whereas ideal-gas exhaust density at $250\,{}^\circ\text{C}$ ($523.15\,\text{K}$) and $1\text{ atm}$ is $\rho \approx 0.67\,\text{kg/m}^3$ (which would yield $\tau_0 \approx 17\,\text{g}$ and $F > 17\,\text{g/s}$). Because $\tau_0 = 30\,\text{g}$ is more conservative, any sample passing $F > 30\,\text{g/s}$ also passes the hot-gas bound $F > 17\,\text{g/s}$.
 - Selectivity bound: RMC ($250$ to $350\,{}^\circ\text{C}$) passes $T > 225\,{}^\circ\text{C}$ (✓); Hot-FTP ($200$ to $300\,{}^\circ\text{C}$) passes above $225\,{}^\circ\text{C}$ (✓) and approaches the boundary between $200$ and $225\,{}^\circ\text{C}$; Cold-FTP lower zone ($< 200\,{}^\circ\text{C}$) fails $T > 225\,{}^\circ\text{C}$ (✗) and relies on low-temperature kinetics where AMOX is inactive.

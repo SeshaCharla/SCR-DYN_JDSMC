@@ -14,7 +14,7 @@
 | $\Gamma$ | Total surface site concentration (mol/m²) |
 | $k_{s2v} = A_{scr}/V$ | Surface-to-volume factor (m⁻¹) |
 | $\tau = \tau_0/F$ | Residence time; $\tau_0 = V\rho_0$ |
-| $t_s = n\tau$ | Sampling period ($n$ residence times per sample) |
+| $t_s = n_\tau\tau$ | Sampling period ($n_\tau$ residence times per sample) |
 | $u_1 = [\text{NO}_x]^{in}$, $x_1 = [\text{NO}_x]^{out}$ | Inlet / outlet NOx |
 | $u_2$ | Urea volumetric injection rate ($\text{m}^3/\text{s}$ or $\text{ml/s}$); $F$ = exhaust mass flow; $T$ = temperature |
 | $k_{od} = k_{des} + k_{oxi}$ | Combined desorption and oxidation rate constant |
@@ -53,7 +53,7 @@ These two rate equations are coupled through $[\text{NH}_3]^{ads}$. The surface 
 
 *(LaTeX: `2-physical_models.tex`)*
 
-The system is modelled as a discrete plug-flow system. Within each sampling period $t_s$, there are $n$ residence times. At each residence time, a fresh parcel of exhaust gas enters and reacts with the catalyst surface. We now discretize each governing equation by tracking what happens across these $n$ sub-steps.
+The system is modelled as a discrete plug-flow system. Within each sampling period $t_s$, there are $n_\tau$ residence times. At each residence time, a fresh parcel of exhaust gas enters and reacts with the catalyst surface. We now discretize each governing equation by tracking what happens across these $n_\tau$ sub-steps.
 
 ### 2a. Surface NH$_3$ dynamics
 
@@ -65,10 +65,10 @@ $$
 [\text{NH}_3]^{ads}(k{+}(i{+}1)\tau) = [\text{NH}_3]^{ads}(k{+}i\tau) + \tau\,\dot{[\text{NH}_3]}^{ads}(k{+}i\tau)
 $$
 
-where the rate is treated as constant within each residence time. The gaseous inputs ($[\text{NH}_3]^{in}$, $[\text{NO}_x]^{in}$) are held constant (ZOH) across the entire sample, so only the surface concentration changes sub-step to sub-step. Summing telescopically from $i = 0$ to $n{-}1$ (all intermediate terms cancel):
+where the rate is treated as constant within each residence time. The gaseous inputs ($[\text{NH}_3]^{in}$, $[\text{NO}_x]^{in}$) are held constant (ZOH) across the entire sample, so only the surface concentration changes sub-step to sub-step. Summing telescopically from $i = 0$ to $n_\tau{-}1$ (all intermediate terms cancel):
 
 $$
-[\text{NH}_3]^{ads}(k{+}1) - [\text{NH}_3]^{ads}(k) = \tau \sum_{i=0}^{n-1} \bigl(\Gamma\,\gamma_{ads}(k) - [\text{NH}_3]^{ads}(k{+}i\tau)\,\gamma_{des}(k)\bigr)
+[\text{NH}_3]^{ads}(k{+}1) - [\text{NH}_3]^{ads}(k) = \tau \sum_{i=0}^{n_\tau-1} \bigl(\Gamma\,\gamma_{ads}(k) - [\text{NH}_3]^{ads}(k{+}i\tau)\,\gamma_{des}(k)\bigr)
 $$
 
 where $\gamma_{ads} = k_{ads}\,[\text{NH}_3]^{in}$ and $\gamma_{des} = k_{ads}\,[\text{NH}_3]^{in} + k_{des} + k_{scr}\,[\text{NO}_x]^{in} + k_{oxi}$.
@@ -76,12 +76,12 @@ where $\gamma_{ads} = k_{ads}\,[\text{NH}_3]^{in}$ and $\gamma_{des} = k_{ads}\,
 The sum over the unknown sub-step values $[\text{NH}_3]^{ads}(k{+}i\tau)$ defines the **average surface concentration** within the sample:
 
 $$
-\sigma(k) \;=\; \frac{1}{n}\sum_{i=0}^{n-1}[\text{NH}_3]^{ads}(k + i\tau)
+\sigma(k) \;=\; \frac{1}{n_\tau}\sum_{i=0}^{n_\tau-1}[\text{NH}_3]^{ads}(k + i\tau)
 $$
 
 This $\sigma(k)$ is unobservable. We cannot measure the surface concentration at each sub-step.
 
-**A7 (ZOH):** $\sigma(k) \approx [\text{NH}_3]^{ads}(k)$, i.e., the surface concentration at the start of the sample dominates the average. Substituting $\sigma(k)$ into the telescopic sum collapses it to $n\tau(\Gamma\gamma_{ads}(k) - \sigma(k)\gamma_{des}(k))$, which equals the surface rate equation evaluated at $\sigma(k)$ and integrated over $t_s = n\tau$. Grouping $k_{od} = k_{des} + k_{oxi}$ and letting $u_1(k) = [\text{NO}_x]^{in}(k)$ yields:
+**A7 (ZOH):** $\sigma(k) \approx [\text{NH}_3]^{ads}(k)$, i.e., the surface concentration at the start of the sample dominates the average. Substituting $\sigma(k)$ into the telescopic sum collapses it to $n_\tau\tau(\Gamma\gamma_{ads}(k) - \sigma(k)\gamma_{des}(k))$, which equals the surface rate equation evaluated at $\sigma(k)$ and integrated over $t_s = n_\tau\tau$. Grouping $k_{od} = k_{des} + k_{oxi}$ and letting $u_1(k) = [\text{NO}_x]^{in}(k)$ yields:
 
 $$
 \sigma^{ub}(k{+}1) = \sigma(k) + t_s\,k_{ads}\,[\text{NH}_3]^{in}(k)\bigl(\Gamma - \sigma(k)\bigr) - t_s\,k_{od}\,\sigma(k) - t_s\,k_{scr}\,u_1(k)\,\sigma(k) \tag{S}
@@ -101,7 +101,7 @@ $$
 [\text{NO}_x]^{out}(k{+}(i{+}1)\tau) = [\text{NO}_x]^{in}(k{+}i\tau) - \tau\,k_{s2v}\,k_{scr}\,[\text{NH}_3]^{ads}(k{+}i\tau)\,[\text{NO}_x]^{in}(k{+}i\tau)
 $$
 
-There is no telescopic accumulation. The measured outlet NOx corresponds to the last residence time ($i = n{-}1$). Applying ZOH for inlet NOx ($u_1(k)$) and the same surface approximation ($\sigma(k)$):
+There is no telescopic accumulation. The measured outlet NOx corresponds to the last residence time ($i = n_\tau{-}1$). Applying ZOH for inlet NOx ($u_1(k)$) and the same surface approximation ($\sigma(k)$):
 
 $$
 x_1(k{+}1) = u_1(k)\bigl(1 - \tau\,k_{s2v}\,k_{scr}\,\sigma(k)\bigr) \tag{N}
@@ -121,10 +121,10 @@ $$
 \{\text{NH}_3\}^{in}(k) = \underbrace{2\,r_u}_{\text{NH}_3\text{ rate}} \times \underbrace{t_s\,u_2(k)}_{\text{volume injected}} \times \underbrace{t_s}_{\text{duration}}
 $$
 
-These moles are distributed evenly over the $n$ residence times. Dividing by the chamber volume $V$ and substituting $n = t_s/\tau$:
+These moles are distributed evenly over the $n_\tau$ residence times. Dividing by the chamber volume $V$ and substituting $n_\tau = t_s/\tau$:
 
 $$
-[\text{NH}_3]^{in}(k) = \frac{\{\text{NH}_3\}^{in}(k)}{n\,V} = \frac{2\,r_u\,t_s\,\tau}{V}\;u_2(k)
+[\text{NH}_3]^{in}(k) = \frac{\{\text{NH}_3\}^{in}(k)}{n_\tau V} = \frac{2\,r_u\,t_s\,\tau}{V}\;u_2(k)
 $$
 
 Substituting $\tau = V\rho_0/F(k)$ and defining $\nu_u = 2\,r_u\,t_s\,\rho_0$:
@@ -217,7 +217,7 @@ $$
 \bar{\eta}_F(k) = \frac{F(k{-}1)}{u_1(k{-}1)}\;\eta(k)
 $$
 
-Multiplying $\eta^{ub}(k{+}1)$ by $F(k)/u_1(k)$ converts $\eta \to \bar{\eta}_F$ on both sides: the ratio prefactor becomes unity, while in the adsorption source term $u_1(k)$ cancels and $F(k)\tau(k) = \tau_0$ (so no $u_1$ factor appears in the $\theta_\Gamma$ term).
+Multiplying $\eta^{ub}(k{+}1)$ by $F(k)/u_1(k)$ converts $\eta \to \bar{\eta}_F$ on both sides.
 
 **A11:** Urea model (U) applies: $[\text{NH}_3]^{in}(k) = \nu_u\,u_2(k)/F(k)$.
 

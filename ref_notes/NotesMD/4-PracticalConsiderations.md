@@ -33,7 +33,7 @@ The temperature basis is partitioned into two zones for saturated parameter esti
 
 ### 1b. Residence time and flow rate bounds
 
-The discrete model formulation requires the sensor sampling interval $t_s$ to span at least one complete residence time ($n = t_s / \tau > 1$). If this condition is violated, intra-sample integration of the plug-flow transport equations fails because the state is sampled before a full volume exchange occurs.
+The discrete model formulation requires the sensor sampling interval $t_s$ to span at least one complete residence time ($n_\tau = t_s / \tau > 1$). If this condition is violated, intra-sample integration of the plug-flow transport equations fails because the state is sampled before a full volume exchange occurs.
 
 Since the residence time is inversely proportional to exhaust mass flow:
 
@@ -41,10 +41,10 @@ $$
 \tau = \frac{\tau_0}{F}, \qquad \tau_0 = V_{scr} \rho_0
 $$
 
-the condition $n > 1$ imposes a strict lower bound on the mass flow rate:
+the condition $n_\tau > 1$ imposes a strict lower bound on the mass flow rate:
 
 $$
-n = \frac{t_s}{\tau} = \frac{t_s F}{\tau_0} > 1 \implies \boxed{F > \frac{\tau_0}{t_s}}
+n_\tau = \frac{t_s}{\tau} = \frac{t_s F}{\tau_0} > 1 \implies \boxed{F > \frac{\tau_0}{t_s}}
 $$
 
 For an SCR-ASC chamber volume $V_{scr} \approx 2.5 \times 10^{-2}\ \text{m}^3$ and exhaust gas density $\rho_0 \approx 1.2\ \text{kg/m}^3$ at $250^\circ\text{C}$, the characteristic mass constant is $\tau_0 = V_{scr}\rho_0 \approx 30\ \text{g}$. At a sampling interval of $t_s = 1\ \text{s}$, this condition requires $F > 30\ \text{g/s}$ ($1.8\ \text{kg/min}$). Samples below this threshold, as well as near-zero flow conditions where flow-normalized variables $u_{1F} = u_1 / F$ and $u_{2F} = u_2 / F$ encounter numerical singularities, must be removed.

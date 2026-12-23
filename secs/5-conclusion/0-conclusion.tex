@@ -8,14 +8,14 @@ experimental validation.
 Conventional aftertreatment models rely on continuous-time CSTR chains that suffer from causality reversal upon single-cell
 reduction, non-unique parameter estimates from multiexponential forms, and severe time-scale mismatch with slow production
 sensors. The proposed framework resolves these issues by modeling the discrete measurement process directly over
-intra-sample residence times ($t_s = n \tau$). Tracking the inter-sample $\nox$ reduction eliminates the unmeasured surface
+intra-sample residence times ($t_s = n_\tau \tau$). Tracking the inter-sample $\nox$ reduction eliminates the unmeasured surface
 ammonia state, yielding an identifiable linear-in-parameters switched model~(\ref{eqn::switched_model}) in flow-scaled
 reduction space governed by an observable guard condition~(\ref{eqn::guard_condition}).
 
 Practical implementation requires respecting the operating boundaries of the model established in
 Section~\ref{sec::practical_considerations}. Arrhenius reaction kinetics are approximated using Chebyshev polynomials
 within bounded temperature windows (Table~\ref{tab::temp_ranges}). A lower mass flow rate bound $F > \tau_0 / t_s$
-(\ref{eqn::flow_lower_bound}) guarantees that each sample spans at least one residence time ($n > 1$) while avoiding
+(\ref{eqn::flow_lower_bound}) guarantees that each sample spans at least one residence time ($n_\tau > 1$) while avoiding
 low-flow division singularities. Furthermore, although tailpipe ammonia slip introduces a non-negative directional error
 into commercial $\nox$ sensor measurements, the saturated upper bounding ceiling remains unconditionally valid
 (\ref{eqn::eta_sat_bound_cross}). This preserves linear programming feasibility for estimating the saturation ceiling

@@ -22,7 +22,7 @@ distribution of these components are key design variables.
 % ============================================================
 
 The primary function of the SCR system is to convert engine-out $\nox$ into nitrogen and water using ammonia derived
-from urea dosing, which is adsorbed onto the catalyst. Regulation of this catalytic reduction process aims to minimize
+from urea dosing, which is adsorbed onto the catalyst. Control of this catalytic reduction process aims to minimize
 ammonia slip in tailpipe exhaust by two approaches. The first approach employs feedback control, adjusting urea dosing
 based on $\nox$ concentrations at the SCR inlet and tailpipe. The second approach utilizes Ammonia Slip Catalysis, which
 oxidizes excess ammonia at the end of the SCR bed (Figure~\ref{fig::exhaust_scheme}). Thus, the overall SCR-ASC system involves a complex network of chemical reactions both on the SCR and ASC beds and in the chamber, including:
@@ -152,7 +152,6 @@ uniform mixing assumption, reversing the physical causality when the CSTR count 
 CSTRs introduces intermediate states, which alleviates the impact of this causality reversal. As a result, a valid CSTR
 model generally contains more states than can be measured, making the system unobservable. This limitation is one of the
 two key motivations behind the discrete nonlinear model developed in this paper.
-
 % =======================================================================================================================
 % \begin{figure}[!ht]
 %     \centering
@@ -196,12 +195,12 @@ two key motivations behind the discrete nonlinear model developed in this paper.
 
 Furthermore, continuous-time reaction models inherently couple high-frequency reaction kinetics with exhaust mass flow.
 The slowest process, or dominant mode, can be approximated as a first-order system with residence time $\tau$ as the
-time constant. For effective sampling of such continuous dynamics, the sampling frequency should be $n$ times (at least
+time constant. For effective sampling of such continuous dynamics, the sampling frequency should be $n_f$ times (at least
 twice) the inverse of the residence time. Let $\tau$ be the residence time of the reacting flow through the SCR-ASC
 system, then the sampling frequency $f_s = 1/t_s$ should be:
 \begin{align}
-    f_s & \geq \frac{n}{\tau}
-    \implies t_s \leq \frac{\tau}{n}, \qquad n \geq 2
+    f_s & \geq \frac{n_f}{\tau}
+    \implies t_s \leq \frac{\tau}{n_f}, \qquad n_f \geq 2
 \end{align}
 Thus, the CSTR model is valid only for high sampling frequencies. If we plot the residence time on the y-axis and the
 sampling time on the x-axis, the valid region for the CSTR model lies in the shaded area of

@@ -1,8 +1,8 @@
 \subsection{Discrete Nonlinear Dynamics}
 
-The system is modelled as a discrete plug-flow system. Within each sampling period $t_s$, there are $n$ residence
+The system is modelled as a discrete plug-flow system. Within each sampling period $t_s$, there are $n_\tau$ residence
 times. At each residence time, a fresh parcel of exhaust gas enters and reacts with the catalyst surface. We now
-discretize each governing equation by tracking what happens across these $n$ sub-steps.
+discretize each governing equation by tracking what happens across these $n_\tau$ sub-steps.
 
 \subsubsection{Surface $\ammonia$ Dynamics}
 We first derive the unbounded surface dynamics assuming no saturation constraints, then introduce the switching function
@@ -15,11 +15,11 @@ At each sub-step (residence time) $i$, molar conservation on the catalyst surfac
 \end{align}
 where the rate is treated as constant within each residence time. The gaseous inputs
 ($\con{\ammonia}^{in}$, $\con{\nox}^{in}$) are held constant (ZOH) across the entire sample, so only the surface
-concentration changes sub-step to sub-step. Summing telescopically from $i = 0$ to $n{-}1$ (all intermediate terms
+concentration changes sub-step to sub-step. Summing telescopically from $i = 0$ to $n_\tau{-}1$ (all intermediate terms
 cancel):
 \begin{multline}
     \con{\ammonia}^{ads}(k{+}1) - \con{\ammonia}^{ads}(k) = \\
-    \tau \!\sum_{i=0}^{n-1}\! \lr{\Gamma\gamma_{ads}(k) - \con{\ammonia}^{ads}(k{+}i\tau)\gamma_{des}(k)}
+    \tau \!\sum_{i=0}^{n_\tau-1}\! \lr{\Gamma\gamma_{ads}(k) - \con{\ammonia}^{ads}(k{+}i\tau)\gamma_{des}(k)}
     \label{eqn::telescopic_ads}
 \end{multline}
 where $\gamma_{ads} = k_{ads}\,\con{\ammonia}^{in}$ and
@@ -28,15 +28,15 @@ $\gamma_{des} = k_{ads}\,\con{\ammonia}^{in} + k_{des} + k_{scr}\,\con{\nox}^{in
 The sum over the unknown sub-step values $\con{\ammonia}^{ads}(k{+}i\tau)$ defines the \textit{average surface
 concentration} within the sample:
 \begin{align}
-    \sigma(k) = \frac{1}{n}\sum_{i=0}^{n-1}\con{\ammonia}^{ads}(k + i\tau)
+    \sigma(k) = \frac{1}{n_\tau}\sum_{i=0}^{n_\tau-1}\con{\ammonia}^{ads}(k + i\tau)
     \label{eqn::sigma_avg}
 \end{align}
 This $\sigma(k)$ is unobservable. We cannot measure the surface concentration at each sub-step.
 
 \itbf{$A_7$:} Zero-order hold for the average surface concentration: $\sigma(k) \approx \con{\ammonia}^{ads}(k)$,
 i.e., the surface concentration at the start of the sample dominates the average. Substituting~(\ref{eqn::sigma_avg})
-into~(\ref{eqn::telescopic_ads}) collapses the sub-step sum to $n\tau\lr{\Gamma\gamma_{ads}(k) - \sigma(k)\gamma_{des}(k)}$,
-which equals the surface rate~(\ref{eqn::nh3_ads_rate}) evaluated at $\sigma(k)$ and integrated over $t_s = n\tau$.
+into~(\ref{eqn::telescopic_ads}) collapses the sub-step sum to $n_\tau\tau\lr{\Gamma\gamma_{ads}(k) - \sigma(k)\gamma_{des}(k)}$,
+which equals the surface rate~(\ref{eqn::nh3_ads_rate}) evaluated at $\sigma(k)$ and integrated over $t_s = n_\tau\tau$.
 Applying $A_7$, grouping the combined desorption and oxidation rate constant $k_{od} = k_{des} + k_{oxi}$, and letting
 $u_1(k) = \con{\nox}^{in}(k)$ yields:
 \begin{multline}
@@ -66,7 +66,7 @@ depends only on the inlet concentration and the surface state during that sub-st
     \con{\nox}^{out}(k{+}(i{+}1)\tau) = \con{\nox}^{in}(k{+}i\tau) \\
         - \tau k_{s2v} k_{scr}\con{\ammonia}^{ads}(k{+}i\tau)\con{\nox}^{in}(k{+}i\tau)
 \end{multline}
-There is no telescopic accumulation. The measured outlet $\nox$ corresponds to the last residence time ($i = n{-}1$).
+There is no telescopic accumulation. The measured outlet $\nox$ corresponds to the last residence time ($i = n_\tau{-}1$).
 Applying ZOH for inlet $\nox$ ($u_1(k)$) and the same surface approximation ($\sigma(k)$):
 \begin{align}
     x_1(k{+}1) = u_1(k)\lr{1 - \tau\,k_{s2v}\,k_{scr}\,\sigma(k)}
@@ -89,10 +89,10 @@ $\ammonia$ produced in one sampling period depend only on the injected volume $t
         \times \underbrace{t_s\,u_2(k)}_{\text{volume injected}}
         \times \underbrace{t_s}_{\text{duration}}
 \end{align}
-These moles are distributed evenly over the $n$ residence times. Dividing by the chamber volume $V$ and substituting
-$n = t_s/\tau$:
+These moles are distributed evenly over the $n_\tau$ residence times. Dividing by the chamber volume $V$ and substituting
+$n_\tau = t_s/\tau$:
 \begin{align}
-    \con{\ammonia}^{in}(k) = \frac{\mol{\ammonia}^{in}(k)}{nV}
+    \con{\ammonia}^{in}(k) = \frac{\mol{\ammonia}^{in}(k)}{n_\tau V}
         = \frac{2\,r_u\,t_s\,\tau}{V}\;u_2(k)
 \end{align}
 Substituting $\tau = V\rho_0/F(k)$ and defining $\nu_u = 2\,r_u\,t_s\,\rho_0$:

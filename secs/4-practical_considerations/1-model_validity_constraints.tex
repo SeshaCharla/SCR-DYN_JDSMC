@@ -27,16 +27,16 @@ thermal regime and do not generalize across distinct operating profiles. The tem
 
 \subsubsection{Residence Time and Flow Rate Bounds}
 The discrete model formulation requires the sensor sampling interval $t_s$ to span at least one complete residence time
-($n = t_s / \tau > 1$). If this condition is violated, intra-sample integration of the plug-flow transport equations
+($n_\tau = t_s / \tau > 1$). If this condition is violated, intra-sample integration of the plug-flow transport equations
 fails because the state is sampled before a full volume exchange occurs.
 
 Since the residence time is inversely proportional to exhaust mass flow:
 \begin{align}
     \tau = \frac{\tau_0}{F}, \qquad \tau_0 = V_{scr} \rho_0 \label{eqn::res_time}
 \end{align}
-the condition $n > 1$ imposes a strict lower bound on the mass flow rate:
+the condition $n_\tau > 1$ imposes a strict lower bound on the mass flow rate:
 \begin{align}
-    n = \frac{t_s}{\tau} = \frac{t_s F}{\tau_0} > 1 \implies \boxed{F > \frac{\tau_0}{t_s}} \label{eqn::flow_lower_bound}
+    n_\tau = \frac{t_s}{\tau} = \frac{t_s F}{\tau_0} > 1 \implies \boxed{F > \frac{\tau_0}{t_s}} \label{eqn::flow_lower_bound}
 \end{align}
 For an SCR-ASC chamber volume $V_{scr} \approx 2.5 \times 10^{-2}\,\text{m}^3$ and exhaust gas density
 $\rho_0 \approx 1.2\,\text{kg/m}^3$ at $250\,{}^\circ\text{C}$ \cite{charla2026board}, the characteristic mass constant is
