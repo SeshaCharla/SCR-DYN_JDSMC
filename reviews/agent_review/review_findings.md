@@ -56,10 +56,10 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
 | AR-12 | Tier 2, Secs. 3.1.2, 3.2 | Hard-LP outlier risk; $\epsilon_{\text{sat}}$ vs. Fig. 9 | Pending |
 | AR-13 | Tier 2, Secs. 3.4, 3.5 | CSTR baseline spec, Cold-FTP Table 2, aged CV | Pending |
 | AR-14 | Tier 2, Title and Abstract | "and Control" scope gap; >50% CV qualification | Pending |
-| AR-15 | Tier 2, Sec. 4.1 (p. 9) | $A_1$ to $A_9$ text vs. $A_1$ to $A_{10}$ in Sec. 2 | Pending |
+| AR-15 | Tier 2, Sec. 4.1 (p. 9) | $A_1$ to $A_9$ text vs. $A_1$ to $A_{10}$ in Sec. 2 | Completed |
 | AR-16 | Tier 3, Page 1 | Footer overlap and 2025 vs. 2026 date mismatch | Completed |
-| AR-17 | Tier 3, Figs. 6 to 14 | Tiny plots, raw titles, overlapping Fig. 14 bands | Pending |
-| AR-18 | Tier 3, Figs. 3 to 5 | Stale labels ($n$, $u_{inj}$, $x_2/x_3$, $\eta$) | Pending |
+| AR-17 | Tier 3, Figs. 6 to 14 | Tiny plots, raw titles, overlapping Fig. 14 bands | Blocked |
+| AR-18 | Tier 3, Figs. 3 to 5 | Stale labels ($n$, $u_{inj}$, $x_2/x_3$, $\eta$) | Blocked |
 | AR-19 | Tier 3, Layout and prose | Sec. 2.3 orphan $\sigma$, Eq. (8), spelling, decimals | Completed |
 | AR-20 | Tier 3, Nomenclature | Unused CSTR entries, $\tau_0$ label, missing symbols | Completed |
 | AR-21 | Tier 3, `refs.bib` | Broken `[17]`, `[32]`, `[41]`; missing SAE numbers | Partial |
@@ -170,10 +170,10 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
   - Appending "and Control" to the title implies controller synthesis and closed-loop validation, yet control is limited to one conceptual paragraph and Eq. (57) in Section 5.1. Either add a closed-loop simulation demonstration or remove "and Control" from the title (or reframe clearly as "Implications for Diagnostics and Control").
   - The abstract states "achieving fits above $50\%$," which holds for training data (Table 3: $52.9\%$ to $71.9\%$) but not for cold-FTP cross-validation (Table 4: $39.41\%$ to $42.17\%$). Qualify "above $50\%$ on training data" and report the cross-validation range honestly.
 
-### AR-15: Assumption Count Mismatch in Section 4.1
+### AR-15: Assumption Count Mismatch in Section 4.1 [Completed]
 
 - Location: `secs/4-practical_considerations/1-model_validity_constraints.tex` (line 3), PDF p. 9
-- Issue: States "Several assumptions ($A_1$ to $A_9$)", whereas Section 2 defines $A_1$ through $A_{10}$ (plus an unnumbered constant-$\Gamma$ assumption in Section 2.4.2).
+- Applied fix: Updated `($A_1$ to $A_9$)` to `($A_1$ to $A_{10}$)` matching Section 2, and synced `ref_notes/NotesMD/4-PracticalConsiderations.md` and `ref_notes/NotesMD/derivation.md`.
 
 ---
 

@@ -17,7 +17,7 @@ This document formalizes the consequences of these considerations on model valid
 
 ## 1. State and Input Constraints for Model Validity
 
-Several assumptions ($A_1$ to $A_9$) underpin the discrete SETNARX model to reduce mathematical complexity while preserving identifiability. These assumptions restrict model validity to specific operating regions.
+Several assumptions ($A_1$ to $A_{10}$) underpin the discrete SETNARX model to reduce mathematical complexity while preserving identifiability. These assumptions restrict model validity to specific operating regions.
 
 ### 1a. Operating temperature range
 

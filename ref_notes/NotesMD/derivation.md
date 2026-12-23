@@ -51,7 +51,7 @@ $$t_s = n_\tau\tau, \qquad n_\tau \in \mathbb{Z}^+, \; n_\tau > 1$$
 - $A_8$: Rate constants vary polynomially with temperature over a bounded interval $[T_{min}, T_{max}]$, justified by Taylor expansion of Arrhenius kinetics $k = A\exp(-E/RT)$ for sufficiently small perturbations about a reference temperature.
 - $A_9$: Temperature varies slowly relative to the sampling period, so $T(k) \approx T(k-1)$, $k_{scr}(k)/k_{scr}(k-1) \approx 1$, and $k_{scr}(k) k_{ads}(k-1) \approx k_{scr/ads}(k-1)$.
 - $A_{10}$: Exhaust density variations with temperature are negligible ($\rho \approx \rho_0$), so $\tau(k) = \tau_0/F(k)$ with $\tau_0 = V\rho_0$ and $\tau(k)/\tau(k-1) = F(k-1)/F(k)$.
-- Unnumbered assumption in Sec. 2.4.2 (note: manuscript labels $A_1$ to $A_{10}$ in Sec. 2, while Sec. 4.1 mentions $A_1$ to $A_9$): total surface site concentration $\Gamma$ is constant over a drive cycle's operating window and changes only slowly with catalyst aging.
+- Unnumbered assumption in Sec. 2.4.2: total surface site concentration $\Gamma$ is constant over a drive cycle's operating window and changes only slowly with catalyst aging.
 
 ## 2. Governing Equations
 

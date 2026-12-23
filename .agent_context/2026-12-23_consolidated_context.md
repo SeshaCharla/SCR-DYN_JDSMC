@@ -52,7 +52,7 @@ Rejected or dropped:
   - `intro_review_1/tasks.md` (7/7 completed)
   - `prof_meckl_review_1/SCRdynamics_journal_phm_edits_annotations.md` (20/20 completed)
   - `review_2/tasks.md` (`R2-1` to `R2-6` and `R2-8` completed; `R2-7` partial, Fig. 3 PNG legend optional)
-  - `agent_review/review_findings.md` (6/21 completed: `AR-1`, `AR-2`, `AR-4`, `AR-16`, `AR-19`, `AR-20`; `AR-21` partial; `AR-17`/`AR-18` blocked on sources)
+  - `agent_review/review_findings.md` (7/21 completed: `AR-1`, `AR-2`, `AR-4`, `AR-15`, `AR-16`, `AR-19`, `AR-20`; `AR-21` partial; `AR-17`/`AR-18` blocked)
 - External reference repositories (`.agents/ref_repos.md`, do not modify silently):
   - Thesis: `/home/scharla/GoogleDrive/scharla/ResearchWork/Thesis`
   - SatSys paper (`DS-26-1173`): `/home/scharla/GoogleDrive/scharla/ResearchWork/SCR-OBD/Publications/SCR_SatSysID_JDSMC`
@@ -133,8 +133,8 @@ latexmk -pdf -interaction=nonstopmode SCRdynamics_journal.tex
    - `AR-6`: Explain Table 1 `cold-FTP low` aging reversal (`45.00 -> 50.63`).
    - `AR-7`: Non-integer $n_\tau$, Eq. (16) urea slug/32.5 wt%/units vs. Fig. 9 `ml/sec`, Eq. (15) time args, $u_1 = 0$ guard.
    - `AR-8`: Boundary LP regularity for Wald test (Eq. 55) and inner variable/preview in Eq. (57).
-2. Tier 2 reviewer-proofing: `AR-9` (novelty vs. `charla2026modelling` and `charla2024reduced`), `AR-10` (engine/catalyst/aging/filtering specs), `AR-11` (explicit $\phi_{\text{NO}_x}$ and $\hat\theta_{\text{NO}_x}$ table), `AR-12` (LP outlier slack, $\epsilon_{\text{sat}}$ vs. Fig. 9), `AR-13` (CSTR baseline spec, Cold-FTP Table 2, aged CV), `AR-14` (`"and Control"` title scope and $>50\%$ CV qualification), `AR-15` ($A_1$-$A_9$ vs. $A_1$-$A_{10}$).
-3. Tier 3 remaining: `AR-17` (needs plotting scripts for Figs. 6-14), `AR-18` (needs source exports for Figs. 3-4; `Thesis/figs/4-NOx_mdl/hybrid_model.drawio` exists for Fig. 5), `AR-21` remainder (`hiremath2015development` degree/school and 7 SAE paper numbers), and clarifying `V` vs. `V_{scr}` equivalence in prose. *(Completed: `AR-16`, `AR-19`, `AR-20`.)*
+2. Tier 2 reviewer-proofing: `AR-9` (novelty vs. `charla2026modelling` and `charla2024reduced`), `AR-10` (engine/catalyst/aging/filtering specs), `AR-11` (explicit $\phi_{\text{NO}_x}$ and $\hat\theta_{\text{NO}_x}$ table), `AR-12` (LP outlier slack, $\epsilon_{\text{sat}}$ vs. Fig. 9), `AR-13` (CSTR baseline spec, Cold-FTP Table 2, aged CV), `AR-14` (`"and Control"` title scope and $>50\%$ CV qualification). *(Completed: `AR-15`.)*
+3. Tier 3 remaining: `AR-17` (Blocked: needs plotting scripts for Figs. 6-14), `AR-18` (Blocked: needs source exports for Figs. 3-4; `Thesis/figs/4-NOx_mdl/hybrid_model.drawio` exists for Fig. 5), `AR-21` remainder (`hiremath2015development` degree/school and 7 SAE paper numbers), and clarifying `V` vs. `V_{scr}` equivalence in prose. *(Completed: `AR-16`, `AR-19`, `AR-20`.)*
 
 ---
 
