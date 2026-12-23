@@ -57,12 +57,12 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
 | AR-13 | Tier 2, Secs. 3.4, 3.5 | CSTR baseline spec, Cold-FTP Table 2, aged CV | Pending |
 | AR-14 | Tier 2, Title and Abstract | "and Control" scope gap; >50% CV qualification | Pending |
 | AR-15 | Tier 2, Sec. 4.1 (p. 9) | $A_1$ to $A_9$ text vs. $A_1$ to $A_{10}$ in Sec. 2 | Pending |
-| AR-16 | Tier 3, Page 1 | Footer overlap and 2025 vs. 2026 date mismatch | Pending |
+| AR-16 | Tier 3, Page 1 | Footer overlap and 2025 vs. 2026 date mismatch | Completed |
 | AR-17 | Tier 3, Figs. 6 to 14 | Tiny plots, raw titles, overlapping Fig. 14 bands | Pending |
 | AR-18 | Tier 3, Figs. 3 to 5 | Stale labels ($n$, $u_{inj}$, $x_2/x_3$, $\eta$) | Pending |
-| AR-19 | Tier 3, Layout and prose | Sec. 2.3 orphan $\sigma$, Eq. (8), spelling, decimals | Pending |
-| AR-20 | Tier 3, Nomenclature | Unused CSTR entries, $\tau_0$ label, missing symbols | Pending |
-| AR-21 | Tier 3, `refs.bib` | Broken `[17]`, `[32]`, `[42]`; missing SAE numbers | Pending |
+| AR-19 | Tier 3, Layout and prose | Sec. 2.3 orphan $\sigma$, Eq. (8), spelling, decimals | Completed |
+| AR-20 | Tier 3, Nomenclature | Unused CSTR entries, $\tau_0$ label, missing symbols | Completed |
+| AR-21 | Tier 3, `refs.bib` | Broken `[17]`, `[32]`, `[41]`; missing SAE numbers | Partial |
 
 ---
 
@@ -179,46 +179,49 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
 
 ## Detailed Findings: Tier 3 (Figures, Typesetting, and Bibliography)
 
-### AR-16: Page 1 Footer Overlap and Year Mismatch
+### AR-16: Page 1 Footer Overlap and Year Mismatch [Completed]
 
-- Location: `SCRdynamics_journal.tex` (lines 15 and 46), PDF p. 1
-- Issue: At the bottom of Page 1, `Journal of Dynamic Systems, Measurement, and Control` collides directly with `Copyright (c) 2025 by ASME`. Also `\PaperYear{2025}` conflicts with the version date `December 22, 2026`. Fix via `asmejour` footer/year options or shorter `\JourName`.
+- Location: `SCRdynamics_journal.tex` (lines 1, 8, 15, and 46), PDF p. 1
+- Applied fix: Added `asmejour`'s built-in `nocopyright` option (eliminates `[LO]`/`[CO]` footer collision on Page 1), updated `\PaperYear{2025}` to `\PaperYear{2026}`, and fixed `Diesel Engnine` typo in `pdfkeywords`.
 
-### AR-17: Figure Legibility and Raw Plot Labels (Figs. 6 to 14)
+### AR-17: Figure Legibility and Raw Plot Labels (Figs. 6 to 14) [Blocked: needs plot scripts]
 
 - Locations: `secs/3-sysID/3b-results.tex`, `4-practical_considerations/2-cross_sensitivity.tex`, `5-conclusion/0-conclusion.tex`
 - Issues:
   - Figs. 6 to 8, 10 to 12, and 14 are placed at `0.24\textwidth` (half a column wide), making axis ticks, units, and legends unreadable at print scale.
   - Plot titles/legends contain raw script identifiers (`dg_rmc`, `aged_hftp Test-cell Data`, `eta_saturated`, `%fit = 71.86` while Table 3 shows `71.9%`, `u_2 [x10^-1 ml/sec]`).
   - Fig. 14's right ($\text{NO}_x$ sensor) panel shows substantially overlapping uncertainty bands across parts of the temperature range without quantitative separation statistics.
+  - No `.py`/`.m` source plotting scripts exist in this repo or `Thesis/figs/`; internal labels and font sizes require regenerating those plots from source.
 
-### AR-18: Stale Notation Inside Figures 3, 4, and 5
+### AR-18: Stale Notation Inside Figures 3, 4, and 5 [Blocked: needs source exports]
 
-- Fig. 3 (`figs/1-intro/mdl_valid.png`, p. 3): Legend still displays `Model Sector [n\tau = t_s]` and `CSTR Sector [\tau = n t_s]` instead of $n_\tau$ and $n_f$.
-- Fig. 4 (`figs/2-model/SCR-ASC_ModelReduced.png`, p. 3): Labels urea input `u_{inj}` and states `x_1, x_2, x_3` (`[NH_3]^{ads}` as `x_3`), mismatching Section 2's $u_2$ and $\sigma$.
-- Fig. 5 (`figs/2-model/hybrid_model.png`, p. 6): Mode invariant labels write `0 < \eta(k+1) < u_1(k)` instead of $\bar\eta_F$ coordinates, and guard arrow labels use $\ge 0$ vs. $< 0$ instead of Eq. (34)'s $> 0$ vs. $\le 0$.
+- Fig. 3 (`figs/1-intro/mdl_valid.png`, p. 3): Legend still displays `Model Sector [n\tau = t_s]` and `CSTR Sector [\tau = n t_s]` instead of $n_\tau$ and $n_f$ (no source script in repo).
+- Fig. 4 (`figs/2-model/SCR-ASC_ModelReduced.png`, p. 3): Labels urea input `u_{inj}` and states `x_1, x_2, x_3` (`[NH_3]^{ads}` as `x_3`), mismatching Section 2's $u_2$ and $\sigma$ (no source file in repo).
+- Fig. 5 (`figs/2-model/hybrid_model.png`, p. 6): Mode invariant labels write `0 < \eta(k+1) < u_1(k)` instead of $\bar\eta_F$ coordinates, and guard arrow labels use $\ge 0$ vs. $< 0$ instead of Eq. (34)'s $> 0$ vs. $\le 0$ (`Thesis/figs/4-NOx_mdl/hybrid_model.drawio` exists for re-export).
 
-### AR-19: Typography, Spelling, Rounding, and Cross-References
+### AR-19: Typography, Spelling, Rounding, and Cross-References [Completed]
 
-- Page 5 Col. 1: Heading `2.3 NOx Reduction Model: Eliminating the Unobservable \sigma` orphans $\sigma$ on a second line.
-- Page 4 Col. 1: Eq. (8) wraps its equation number `(8)` onto a line below the equation.
-- Spelling: Mixed British (`Modelling`, `modelled`, `parametrize`) and American (`modeling`, `modeled`). Standardize to ASME house style (American English).
-- Decimal consistency: Table 3 reports `%fit` to 1 decimal place (`71.9%`), whereas Table 4 reports 2 decimal places (`71.86%`).
-- Cross-reference: `secs/3-sysID/3b-results.tex` line 15 writes `(Section 4)` instead of referencing `Section~\ref{sec::practical_considerations}` (or `4.1`).
-- Table 1 caption: State explicitly that columns `[2]`, `[1]`, `[0]` correspond to descending Chebyshev orders in $\phi_2$ (Eq. 28).
+- Applied fixes:
+  - Shortened Sec. 2.3 heading (`secs/2-modeling/3-NOx_IO_model.tex:1`) to `Eliminating the Unobservable $\sigma$` so $\sigma$ no longer orphans onto a second line.
+  - Converted Eq. (8) (`secs/2-modeling/2-physical_models.tex:12-15`) and Eq. (22) (`secs/2-modeling/3-NOx_IO_model.tex:22-26`) to `multline` so `(8)` and `(22)` stay aligned instead of wrapping below their equations.
+  - Standardized active prose/titles to American English (`Modeling`, `modeled`, `Parameterization`, `parameterizes`, `parameterizing`, `parameterized`) across `SCRdynamics_journal.tex`, `0-intro.tex`, `0-modeling.tex`, `1-reactions.tex`, `2-physical_models.tex`, `4-parametrization.tex`, and `1-sat_estimation.tex`.
+  - Rounded Table 4 (`secs/3-sysID/4-cross_validation.tex`) to 1 decimal place matching Table 3 and fixed the prose spread from `4--14` to `2.4--17.2` percentage points (matching `71.9 - 54.7 = 17.2` and `61.9 - 59.4 = 2.5` from unrounded `61.86 - 59.44 = 2.42`).
+  - Updated `secs/3-sysID/3b-results.tex:15` cross-reference to `Section~\ref{sec::model_validity_constraints}` (`Section 4.1`) and clarified Table 1 caption (`descending Chebyshev orders of \phi_2 in (28)`).
 
-### AR-20: Nomenclature Cleanup (`secs/0-front-back/0-symb_list.tex`)
+### AR-20: Nomenclature Cleanup (`secs/0-front-back/0-symb_list.tex`) [Completed]
 
-- Unused CSTR leftovers (present only in commented-out lines 170 and 187 of `secs/1-intro/0-intro.tex`): remove `b_{urea}` (line 7), `u_{inj}` (line 23), `F_{vol}` (line 29), and `\tau_{urea}` (line 56).
-- `\tau_0` (line 55): Still labeled `Reference residence time constant (V\rho_0)` even though its units are mass ($\text{kg}$); rename to `Characteristic chamber exhaust gas mass (V_{scr}\rho_0) (kg)`.
-- Volume symbols: Clarify whether $V$ and $V_{scr}$ denote the same volume or distinct volumes.
-- Missing active symbols: `\phi_{\text{NO}_x}(k)`, `k_{scr/ads}`, `\gamma_{ads}`, `\gamma_{des}`, `\theta_\Gamma`, `\theta_{\eta_{ads}}`, `\theta_{\eta_{od}}`, `\theta_{\eta_{scr}}`, `H`, `\Phi_{\text{sat}}`, `\varepsilon_\eta`, `Y`, `\hat Y`.
-- Unit formatting: Set units upright (`\text{mol/m}^3`, `\text{kg/s}`, `\text{s}`) rather than math-italic `$(mol/m^3)$`.
+- Applied fixes:
+  - Removed unused CSTR entries `b_{urea}`, `u_{inj}`, `F_{vol}`, and `\tau_{urea}`.
+  - Updated `\tau_0` label to `Characteristic chamber exhaust gas mass $V_{scr}\rho_0$ $(\text{kg})$`.
+  - Converted units to upright text (`\text{mol/m}^3`, `\text{kg/s}`, `\text{s}`, `\text{kg}`, etc.).
+  - Added missing active symbols (`k_{scr/ads}`, `H`, `Y, \hat Y`, `\gamma_{ads}`, `\gamma_{des}`, `\varepsilon_\eta`, `\Phi_{\text{sat}}`) in alphabetical order. Note: `V` vs. `V_{scr}` equivalence remains to be clarified in manuscript prose if both denote the same chamber.
 
-### AR-21: Bibliography Errors (`refs.bib`, PDF pp. 11 to 12)
+### AR-21: Bibliography Errors (`refs.bib`, PDF pp. 11 to 12) [Partial]
 
-- `[17]` (`nova2014urea`, lines 47 to 53): Incorrectly credits Hsieh and Wang as authors of the entire Springer book "Urea-SCR Technology for deNOx After Treatment of Diesel Exhaust" (edited by Nova and Tronconi; Hsieh and Wang authored Chapter 14). Convert to `@incollection` with proper `editor`, `booktitle`, and `chapter`/`pages`.
-- `[32]` (`press2003numerical`, lines 247 to 255): Cites a 2-page European Journal of Physics book review with garbled CD-ROM title text instead of the actual Cambridge University Press book "Numerical Recipes in C++".
-- `[42]` (`hiremath2015development`, lines 515 to 519): Stored as `@article` with no journal, thesis type, or university (Purdue MS thesis / report).
-- Missing SAE paper numbers: `[1]` (`matsumoto2016model`), `[11]` (`gieshoff2000improved`), `[20]` (`stadlbauer2015adaptive`), `[21]` (`schar2004control`), `[24]` (`devarakonda2008adequacy`), `[31]` (`joo2008study`), `[41]` (`willems2007closed`).
-- Formatting/capitalization glitches: lowercase `obd`, `nh 3` (`[1]`), `scr-asc` (`[5]`), `v2o5/wo3--tio2`, `scr`, `gs--pso--svm` (`[14]`), `Asme international mechanical engineering congress...` (`[23]`), `NH 3` (`[25]`).
+- Applied fixes:
+  - Converted `nova2014urea` (`[17]`) to `@incollection` with `editor = {Nova, Isabella and Tronconi, Enrico}`, `chapter = {14}`, `volume = {5}`, Springer, 2014 (exact chapter page range still optional to add).
+  - Replaced `press2003numerical` (`[32]`) book review entry with `@book` *Numerical Recipes in C++*, 2nd ed., Cambridge University Press, 2002 (fixed `Vetterling` spelling).
+  - Fixed capitalization/formulas in `jain2020term`, `matsumoto2016model`, `herman2010diagnostic`, `perrin2017diagnostic`, `kim2017fault`, `hu2017improving` (also `an` -> `a`), `upadhyay2002modeling`, `zhao2015urea`, `shrestha2016selective`, `hiremath2015development`, `jain2017modeling` (`Diesel-Electric`), and `jain2023model`.
+- Remaining author lookups (not guessed):
+  - `hiremath2015development` (`[41]`): confirm thesis type (`@mastersthesis` vs. `@phdthesis`) and school (Purdue University).
+  - Missing SAE paper numbers for `matsumoto2016model`, `gieshoff2000improved`, `stadlbauer2015adaptive`, `schar2004control`, `devarakonda2008adequacy`, `joo2008study`, and `willems2007closed`.

@@ -95,10 +95,10 @@ specific system dynamics and comparing the resulting responses to a known refere
 actively modifying system inputs. This approach involves a dynamic model for the system that is consistent with the observed data.
 
 % ============================================================
-\subsection{SCR-ASC Modelling: State of the Art}
+\subsection{SCR-ASC Modeling: State of the Art}
 A deductive approach to aging diagnostics models the dynamics of the signal-generating system, specifically the SCR-ASC
 system, and incorporates aging effects by tracking changes in selected model parameters. Numerous studies have addressed
-the modelling and control of SCR-ASC systems \cite{yuan2015diesel}. A common modelling strategy involves approximating
+the modeling and control of SCR-ASC systems \cite{yuan2015diesel}. A common modeling strategy involves approximating
 the partial differential equation (PDE) model for the plug flow reaction as a set of ordinary differential equations
 (ODEs) using a series of Continuously Stirred Tank Reactors (CSTRs) \cite{hsieh2011development,nova2014urea}. The number
 of CSTRs implemented often serves as an indicator of model fidelity. For instance,
@@ -108,7 +108,7 @@ of CSTRs implemented often serves as an indicator of model fidelity. For instanc
 approach was initially justified in \cite{devarakonda2008adequacy}, where a nonlinear model was developed based on these
 assumptions and subsequently linearized for feedback control design \cite{devarakonda2009model}. Observers have been
 developed to estimate the states associated with catalyst storage \cite{ma2017observer,jain2020term}. A method for
-detecting catalyst aging by observing changes in the catalyst's maximum storage capacity, modelled as an exponential
+detecting catalyst aging by observing changes in the catalyst's maximum storage capacity, modeled as an exponential
 function of temperature, was also introduced in \cite{ma2017observer,jiang2019hydrothermal}. Additionally, an on-board
 diagnostics (OBD) approach for catalyst aging, utilizing tailpipe $\nox$ and ammonia measurements, was proposed in
 \cite{jain2023diagnostics, jain2023model} using a greybox single continuous stirred-tank reactor (CSTR) model. The state
@@ -206,7 +206,7 @@ Thus, the CSTR model is valid only for high sampling frequencies. If we plot the
 sampling time on the x-axis, the valid region for the CSTR model lies in the shaded area of
 Figure~\ref{fig::mdl_validity}. The above analysis highlights the limitations of the CSTR model in practical
 applications, particularly regarding sampling frequency requirements. This insight further motivates the development of
-alternative modelling approaches that can accommodate lower sampling frequencies while still accurately capturing the
+alternative modeling approaches that can accommodate lower sampling frequencies while still accurately capturing the
 dynamics of the SCR-ASC system.
 
 The sensor limitations and identifiability requirements outlined necessitate the development of a dynamic model for the
@@ -242,7 +242,7 @@ sampling period. This methodology explicitly incorporates both residence time an
 
 The remainder of this paper is organized as follows.
 Section~\ref{sec::modeling} develops the discrete-time mathematical model for catalytic $\nox$ reduction from molar
-conservation over intra-sample residence times, eliminates the unobservable surface coverage state, and parametrizes the
+conservation over intra-sample residence times, eliminates the unobservable surface coverage state, and parameterizes the
 dynamics using Chebyshev polynomials.
 Section~\ref{sec::sysID} presents the switched system identification methodology, utilizing linear programming to
 estimate the saturated ceiling parameters and linear regression for the unsaturated dynamics, followed by validation on test-cell data.

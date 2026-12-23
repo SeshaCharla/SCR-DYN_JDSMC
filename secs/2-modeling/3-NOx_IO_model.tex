@@ -1,4 +1,4 @@
-\subsection{$\nox$ Reduction Model: Eliminating the Unobservable $\sigma$ \label{sec::nox_io_model}}
+\subsection{Eliminating the Unobservable $\sigma$ \label{sec::nox_io_model}}
 
 The internal state $\sigma(k)$ is not directly measurable. To obtain an identifiable input-output model, $\sigma$ is
 eliminated using the $\nox$ output equation~(\ref{eqn::nox_output}). Define the \textit{$\nox$ reduction per sample}:
@@ -19,10 +19,11 @@ Hence the average surface concentration can be expressed as:
 % --- Unsaturated recursion ---
 \subsubsection{Unsaturated $\eta$-Dynamics}
 Rewrite the unbounded surface dynamics~(\ref{eqn::sigma_dynamics}) one step back as:
-\begin{align}
-    \sigma^{ub}(k) &= \sigma(k{-}1)\,\gamma_{proc}(k{-}1) + \Gamma\, t_s\, k_{ads}(k{-}1)\, \con{\ammonia}^{in}(k{-}1)
+\begin{multline}
+    \sigma^{ub}(k) = \sigma(k{-}1)\,\gamma_{proc}(k{-}1) \\
+        + \Gamma\, t_s\, k_{ads}(k{-}1)\, \con{\ammonia}^{in}(k{-}1)
     \label{eqn::sigma_compact}
-\end{align}
+\end{multline}
 where
 \begin{align}
     \gamma_{proc}(k) &= 1 - t_s \Bigl[ k_{ads}(k)\con{\ammonia}^{in}(k) \nonumber \\

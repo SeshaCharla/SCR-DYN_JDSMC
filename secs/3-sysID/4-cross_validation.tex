@@ -11,23 +11,23 @@ degreened catalyst runs (DG\_1, DG\_2, DG\_3) to test generalization across runs
         \hline \hline
         Age & Test & $\%$fit \\
         \hline \hline
-        Degreened (train) & RMC      & 71.86 \\
-        DG\_1             & RMC      & 67.12 \\
-        DG\_2             & RMC      & 54.71 \\
-        DG\_3             & RMC      & 67.01 \\ \hline
-        Degreened (train) & hot-FTP  & 61.86 \\
-        DG\_1             & hot-FTP  & 54.87 \\
-        DG\_2             & hot-FTP  & 59.44 \\
-        DG\_3             & hot-FTP  & 50.17 \\ \hline
-        Degreened (train) & cold-FTP & 52.87 \\
-        DG\_1             & cold-FTP & 39.41 \\
-        DG\_2             & cold-FTP & 41.52 \\
-        DG\_3             & cold-FTP & 42.17 \\
+        Degreened (train) & RMC      & 71.9 \\
+        DG\_1             & RMC      & 67.1 \\
+        DG\_2             & RMC      & 54.7 \\
+        DG\_3             & RMC      & 67.0 \\ \hline
+        Degreened (train) & hot-FTP  & 61.9 \\
+        DG\_1             & hot-FTP  & 54.9 \\
+        DG\_2             & hot-FTP  & 59.4 \\
+        DG\_3             & hot-FTP  & 50.2 \\ \hline
+        Degreened (train) & cold-FTP & 52.9 \\
+        DG\_1             & cold-FTP & 39.4 \\
+        DG\_2             & cold-FTP & 41.5 \\
+        DG\_3             & cold-FTP & 42.2 \\
         \hline \hline
     \end{tabular}
 \end{table}
 
 As summarized in Table~\ref{tab::cross_valid}, the model generalizes consistently across independent runs, maintaining
-cross-validation $\%$fit values within $4$--$14$ percentage points of the training fit on RMC ($54.71\%$--$67.12\%$ vs.
-$71.86\%$) and hot-FTP ($50.17\%$--$59.44\%$ vs. $61.86\%$), while cold-FTP exhibits slightly lower generalization
-($39.41\%$--$42.17\%$ vs. $52.87\%$) due to run-to-run cold-start thermal variability below $200\,{}^\circ\text{C}$.
+cross-validation $\%$fit values within $2.4$--$17.2$ percentage points of the training fit on RMC ($54.7\%$--$67.1\%$ vs.
+$71.9\%$) and hot-FTP ($50.2\%$--$59.4\%$ vs. $61.9\%$), while cold-FTP exhibits slightly lower generalization
+($39.4\%$--$42.2\%$ vs. $52.9\%$) due to run-to-run cold-start thermal variability below $200\,{}^\circ\text{C}$.

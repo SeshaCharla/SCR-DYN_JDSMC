@@ -1,6 +1,6 @@
 \subsection{Discrete Nonlinear Dynamics}
 
-The system is modelled as a discrete plug-flow system. Within each sampling period $t_s$, there are $n_\tau$ residence
+The system is modeled as a discrete plug-flow system. Within each sampling period $t_s$, there are $n_\tau$ residence
 times. At each residence time, a fresh parcel of exhaust gas enters and reacts with the catalyst surface. We now
 discretize each governing equation by tracking what happens across these $n_\tau$ sub-steps.
 
@@ -9,10 +9,10 @@ We first derive the unbounded surface dynamics assuming no saturation constraint
 that enforces the physical bounds $0 \leq \sigma \leq \Gamma$.
 
 At each sub-step (residence time) $i$, molar conservation on the catalyst surface gives:
-\begin{align}
-    \con{\ammonia}^{ads}(k{+}(i{+}1)\tau) = \con{\ammonia}^{ads}(k{+}i\tau)
+\begin{multline}
+    \con{\ammonia}^{ads}(k{+}(i{+}1)\tau) = \con{\ammonia}^{ads}(k{+}i\tau) \\
         + \tau\,\dot{\con{\ammonia}}^{ads}(k{+}i\tau)
-\end{align}
+\end{multline}
 where the rate is treated as constant within each residence time. The gaseous inputs
 ($\con{\ammonia}^{in}$, $\con{\nox}^{in}$) are held constant (ZOH) across the entire sample, so only the surface
 concentration changes sub-step to sub-step. Summing telescopically from $i = 0$ to $n_\tau{-}1$ (all intermediate terms

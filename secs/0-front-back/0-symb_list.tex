@@ -1,59 +1,61 @@
 % \section*{Nomenclature}
 \begin{nomenclature}
     % --- Brackets and Bullets ---
-    \entry{$\lrb{\bullet}$}{Concentration of species $\bullet$ $(mol/m^3)$}
-    \entry{$\mol{\bullet}$}{Number of moles of species $\bullet$ $(mol)$}
+    \entry{$\lrb{\bullet}$}{Concentration of species $\bullet$ $(\text{mol/m}^3)$}
+    \entry{$\mol{\bullet}$}{Number of moles of species $\bullet$ $(\text{mol})$}
     % --- Small Alphabets ---
-    \entry{$b_{urea}$}{Urea-to-ammonia conversion factor}
-    \entry{$f_s$}{Sampling frequency $(Hz)$}
+    \entry{$f_s$}{Sampling frequency $(\text{Hz})$}
     \entry{$g_{\sat}(\sigma)$}{Saturation switching function for adsorbed ammonia}
     \entry{$k_{ads}$}{Ammonia adsorption rate constant}
     \entry{$k_{des}$}{Ammonia desorption rate constant}
     \entry{$k_{od}$}{Combined oxidation and desorption rate constant ($k_{oxi} + k_{des}$)}
     \entry{$k_{oxi}$}{Ammonia oxidation (AMOX) rate constant}
-    \entry{$k_{s2v}$}{Surface-to-volume ratio $A_{scr}/V$ $(m^{-1})$}
+    \entry{$k_{s2v}$}{Surface-to-volume ratio $A_{scr}/V$ $(\text{m}^{-1})$}
     \entry{$k_{scr}$}{Standard SCR reaction rate constant}
+    \entry{$k_{scr/ads}$}{Combined SCR and adsorption rate constant $k_{scr}(k)k_{ads}(k{-}1)$}
     \entry{$n_f$}{Sampling frequency multiplier relative to inverse residence time}
     \entry{$n_\tau$}{Number of residence times per sampling period}
-    \entry{$r_u$}{Urea decomposition rate $(mol/(m^3\cdot s))$}
-    \entry{$t_s$}{Sampling time $(s)$}
-    \entry{$u_1(k)$}{Inlet $\nox$ concentration $\con{\nox}^{in}(k)$ $(mol/m^3)$}
-    \entry{$u_2(k)$}{Urea volumetric injection rate $(m^3/s)$}
+    \entry{$r_u$}{Urea decomposition rate $(\text{mol}/(\text{m}^3\cdot\text{s}))$}
+    \entry{$t_s$}{Sampling time $(\text{s})$}
+    \entry{$u_1(k)$}{Inlet $\nox$ concentration $\con{\nox}^{in}(k)$ $(\text{mol/m}^3)$}
+    \entry{$u_2(k)$}{Urea volumetric injection rate $(\text{m}^3/\text{s})$}
     \entry{$u_{2F}(k)$}{Flow-normalized urea injection rate $u_2(k)/F(k)$}
-    \entry{$u_{inj}$}{Urea injection rate (CSTR model)}
-    \entry{$x_1(k)$}{Outlet $\nox$ concentration $\con{\nox}^{out}(k)$ $(mol/m^3)$}
-    \entry{$y_1(k)$}{Tailpipe $\nox$ sensor measurement $(mol/m^3)$}
+    \entry{$x_1(k)$}{Outlet $\nox$ concentration $\con{\nox}^{out}(k)$ $(\text{mol/m}^3)$}
+    \entry{$y_1(k)$}{Tailpipe $\nox$ sensor measurement $(\text{mol/m}^3)$}
     \entry{$y_{\nox}(k)$}{Regression output for unsaturated dynamics}
     % --- Capital Alphabets ---
-    \entry{$F(k)$}{Exhaust mass flow rate $(kg/s)$}
-    \entry{$F_{vol}$}{Volumetric flow rate of exhaust gases $(m^3/s)$}
+    \entry{$F(k)$}{Exhaust mass flow rate $(\text{kg/s})$}
     \entry{$G(k)$}{Guard condition for mode switching}
+    \entry{$H$}{Stacked $\nox$ reduction vector $\lrb{\eta(2), \ldots, \eta(N)}^T$}
     \entry{$I(\theta)$}{Fisher information matrix}
     \entry{$N$}{Total number of samples in dataset}
     \entry{$N_{\sat}$}{Number of near-saturation samples}
-    \entry{$T(k)$}{Temperature $(K)$}
+    \entry{$T(k)$}{Temperature $(\text{K})$}
     \entry{$T_w$}{Wald test statistic for aging detection}
-    \entry{$V$}{Chamber volume of SCR-ASC system $(m^3)$}
-    \entry{$V_{scr}$}{Volume of the SCR catalyst chamber $(m^3)$}
+    \entry{$V$}{Chamber volume of SCR-ASC system $(\text{m}^3)$}
+    \entry{$V_{scr}$}{Volume of the SCR catalyst chamber $(\text{m}^3)$}
+    \entry{$Y, \hat Y$}{Measured and simulated output vectors in $\%\text{fit}$}
     % --- Small Greek ---
     \entry{$\alpha_{\sat}(k)$}{Catalyst aging factor}
     \entry{$\beta$}{Detection threshold for Wald hypothesis test}
+    \entry{$\gamma_{ads}(k)$}{Adsorption rate factor $k_{ads}\con{\ammonia}^{in}(k)$}
+    \entry{$\gamma_{des}(k)$}{Combined surface loss rate factor}
     \entry{$\gamma_{proc}(k)$}{Process dynamics rate factor}
     \entry{$\delta$}{Near-saturation operating band parameter}
-    \entry{$\epsilon_{\sat}$}{Saturation detection threshold $(mol/m^3)$}
-    \entry{$\varepsilon_\chi(k)$}{$\nox$ sensor ammonia cross-sensitivity error $(mol/m^3)$}
-    \entry{$\eta(k)$}{$\nox$ reduction per sample $(mol/m^3)$}
+    \entry{$\epsilon_{\sat}$}{Saturation detection threshold $(\text{mol/m}^3)$}
+    \entry{$\varepsilon_\eta(k)$}{One-sided saturation model error $\eta_{\sat}(k) - \eta(k{+}1)$ $(\text{mol/m}^3)$}
+    \entry{$\varepsilon_\chi(k)$}{$\nox$ sensor ammonia cross-sensitivity error $(\text{mol/m}^3)$}
+    \entry{$\eta(k)$}{$\nox$ reduction per sample $(\text{mol/m}^3)$}
     \entry{$\bar\eta_F(k)$}{Flow-scaled $\nox$ reduction}
     \entry{$\eta_{\sat}(k)$}{$\nox$ reduction ceiling at catalyst saturation}
-    \entry{$\eta^{ub}(k+1)$}{Unbounded $\nox$ reduction per sample $(mol/m^3)$}
+    \entry{$\eta^{ub}(k+1)$}{Unbounded $\nox$ reduction per sample $(\text{mol/m}^3)$}
     \entry{$\theta_{\sat}$}{Parameter vector for saturated model}
     \entry{$\theta_{\nox}$}{Parameter vector for unsaturated dynamics and guard condition}
-    \entry{$\nu_u$}{Urea dosing constant $(2 r_u t_s \rho_0)$}
-    \entry{$\rho_0$}{Reference exhaust gas density $(kg/m^3)$}
-    \entry{$\sigma(k)$}{Average surface concentration of adsorbed ammonia $(mol/m^2)$}
-    \entry{$\tau$}{Residence time of exhaust flow through SCR-ASC system $(s)$}
-    \entry{$\tau_0$}{Reference residence time constant $(V \rho_0)$}
-    \entry{$\tau_{urea}$}{Time constant for urea-to-ammonia conversion $(s)$}
+    \entry{$\nu_u$}{Urea dosing constant ($2r_u t_s \rho_0$)}
+    \entry{$\rho_0$}{Reference exhaust gas density $(\text{kg/m}^3)$}
+    \entry{$\sigma(k)$}{Average surface concentration of adsorbed ammonia $(\text{mol/m}^2)$}
+    \entry{$\tau$}{Residence time of exhaust flow through SCR-ASC system $(\text{s})$}
+    \entry{$\tau_0$}{Characteristic chamber exhaust gas mass $V_{scr}\rho_0$ $(\text{kg})$}
     \entry{$\phi_1(k)$}{First-order Chebyshev basis vector for temperature}
     \entry{$\phi_2(k)$}{Second-order Chebyshev basis vector for temperature}
     \entry{$\phi_{\nox}(k)$}{Regressor vector for unsaturated $\nox$ dynamics}
@@ -61,6 +63,7 @@
     \entry{$\phi_g(k)$}{Guard condition regressor vector}
     \entry{$\chi(T)$}{$\nox$ sensor ammonia cross-sensitivity coefficient}
     % --- Capital Greek ---
-    \entry{$\Gamma$}{Total surface concentration of adsorption sites $(mol/m^2)$}
+    \entry{$\Gamma$}{Total surface concentration of adsorption sites $(\text{mol/m}^2)$}
     \entry{$\Theta_{free}$}{Free adsorption sites on catalyst surface}
+    \entry{$\Phi_{\sat}$}{Stacked saturated regressor matrix $\lrb{\phi_{\sat}(1), \ldots, \phi_{\sat}(N{-}1)}^T$}
 \end{nomenclature}
