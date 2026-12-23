@@ -38,31 +38,31 @@ Before submission, the manuscript requires fixes for several concrete mathematic
 
 ## Master Tracking Table
 
-Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing and validation), and Tier 3 (production polish).
+Items are ordered by completeness (`Partial`, `Deferred`, `Blocked`, then `Completed`), preserving original `AR-#` IDs.
 
 | ID | Tier and Location | Finding Summary | Status |
 | --- | --- | --- | --- |
+| AR-11 | Tier 2, Secs. 2.4.2, 3.3 | Undefined $\phi_{\text{NO}_x}(k)$; no $\hat\theta_{\text{NO}_x}$ table | Partial |
+| AR-21 | Tier 3, `refs.bib` | Broken `[17]`, `[32]`, `[41]`; missing SAE numbers | Partial |
+| AR-6 | Tier 1, Sec. 3.4.1 (p. 7) | Unexplained cold-FTP low-zone reversal in Table 1 | Deferred |
+| AR-9 | Tier 2, Sec. 1 | Novelty delta vs. `[35]` (`DS-26-1173`) and `[28]` | Deferred |
+| AR-10 | Tier 2, Sec. 3.4 | Missing engine, catalyst, aging, filtering specs | Deferred |
+| AR-13 | Tier 2, Secs. 3.4, 3.5 | CSTR baseline spec, Cold-FTP Table 2, aged CV | Deferred |
+| AR-17 | Tier 3, Figs. 6 to 14 | Tiny plots, raw titles, overlapping Fig. 14 bands | Blocked |
+| AR-18 | Tier 3, Figs. 3 to 5 | Stale labels ($n$, $u_{inj}$, $x_2/x_3$, $\eta$) | Blocked |
 | AR-1 | Tier 1, Sec. 3.1.2 (p. 6) | Half-normal vs. exponential MLE in Eq. (36) | Completed |
 | AR-2 | Tier 1, Sec. 4.2.2 (p. 10) | Sign error and missing scaling in Eqs. (49) to (51) | Completed |
 | AR-3 | Tier 1, Sec. 2.4.5 (p. 6) | Depletion trap and guard lag in Eq. (34) | Completed |
 | AR-4 | Tier 1, Sec. 4.2.2 (p. 10) | Index shift for $y_{\text{NO}_x}(k)$ in Eqs. (52) to (53) | Completed |
 | AR-5 | Tier 1, Sec. 4.1.2 (p. 9) | Wrong $\rho_0 = 1.2\,\text{kg/m}^3$ at $250\,{}^\circ\text{C}$ | Completed |
-| AR-6 | Tier 1, Sec. 3.4.1 (p. 7) | Unexplained cold-FTP low-zone reversal in Table 1 | Deferred |
 | AR-7 | Tier 1, Secs. 2.1, 2.2.3 | Non-integer $n_\tau$ and urea slug assumptions | Completed |
 | AR-8 | Tier 1, Sec. 5.1 (pp. 10-11) | Boundary LP Wald regularity and Eq. (57) gaps | Completed |
-| AR-9 | Tier 2, Sec. 1 | Novelty delta vs. `[35]` (`DS-26-1173`) and `[28]` | Deferred |
-| AR-10 | Tier 2, Sec. 3.4 | Missing engine, catalyst, aging, filtering specs | Deferred |
-| AR-11 | Tier 2, Secs. 2.4.2, 3.3 | Undefined $\phi_{\text{NO}_x}(k)$; no $\hat\theta_{\text{NO}_x}$ table | Partial |
 | AR-12 | Tier 2, Secs. 3.1.2, 3.2 | Hard-LP outlier risk; $\epsilon_{\text{sat}}$ vs. Fig. 9 | Completed |
-| AR-13 | Tier 2, Secs. 3.4, 3.5 | CSTR baseline spec, Cold-FTP Table 2, aged CV | Deferred |
 | AR-14 | Tier 2, Title and Abstract | "and Control" scope gap; >50% CV qualification | Completed |
 | AR-15 | Tier 2, Sec. 4.1 (p. 9) | $A_1$ to $A_9$ text vs. $A_1$ to $A_{10}$ in Sec. 2 | Completed |
 | AR-16 | Tier 3, Page 1 | Footer overlap and 2025 vs. 2026 date mismatch | Completed |
-| AR-17 | Tier 3, Figs. 6 to 14 | Tiny plots, raw titles, overlapping Fig. 14 bands | Blocked |
-| AR-18 | Tier 3, Figs. 3 to 5 | Stale labels ($n$, $u_{inj}$, $x_2/x_3$, $\eta$) | Blocked |
 | AR-19 | Tier 3, Layout and prose | Sec. 2.3 orphan $\sigma$, Eq. (8), spelling, decimals | Completed |
 | AR-20 | Tier 3, Nomenclature | Unused CSTR entries, $\tau_0$ label, missing symbols | Completed |
-| AR-21 | Tier 3, `refs.bib` | Broken `[17]`, `[32]`, `[41]`; missing SAE numbers | Partial |
 
 ---
 

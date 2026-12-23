@@ -6,7 +6,7 @@ Single source of truth for this repository. Update this file in place when recor
 - Workspace: `/home/scharla/GoogleDrive/scharla/ResearchWork/SCR-OBD/Publications/SCR-dynamics_JDSMC`
 - Target journal: ASME Journal of Dynamic Systems, Measurement, and Control (JDSMC)
 - Branch and remote: `main`, `origin` -> `git@github.com:SeshaCharla/SCR-DYN_JDSMC.git` *(verified 2026-12-23)*
-- Latest manuscript commit: `904825e` *(was `2d05436`, preceded by `21a510e`, `3603b94`, `ea7d74a`)*
+- Latest manuscript commit: `eee9ac9` *(was `904825e`, preceded by `db60cad`, `06eecd9`, `d12563f`, `7839e1a`, `febc16d`, `ebc2a7c`, `2d05436`, `21a510e`, `3603b94`, `ea7d74a`)*
 
 ---
 
@@ -29,6 +29,10 @@ Single source of truth for this repository. Update this file in place when recor
 | D13 | Sec. 2.4.2 (`R2-8`) | Removed inline Eq. (24) $u_1$-cancellation prose, merged para, `(18);` (proof kept in `derivation.md`) |
 | D14 | Eq. (57) horizon | Shifted horizon to $k+2$ and bounded inner max by $G(k+2) \le 0$ (`ea7d74a`) |
 | D15 | Tier 3 polish (`904825e`) | `nocopyright` + `\PaperYear{2026}`, US spelling, Table 4 1-decimal (`2.4-17.2`), `multline` Eqs. (8,22), Nomenclature cleanup, verified `refs.bib` fixes |
+| D16 | `AR-15` and `AR-14` | Updated `A_1-A_9` to `A_1-A_{10}` (`ebc2a7c`); kept `and Control` title per `R2-1` and qualified training vs. CV fits in Abstract/Conclusion (`7839e1a`) |
+| D17 | `AR-3` and `AR-5` | Added $\bar\eta_F^{ub}(k+1)$ clamping and guard lag note (`febc16d`); framed $\rho_0 = 1.2\,\text{kg/m}^3$ as ambient conservative bound (`d12563f`) |
+| D18 | `AR-8` and `AR-11` | Qualified Wald regularity citing `[27,35]`, added $\tilde u_2(k)$ and $T(k+1)$ in Eq. (57); commented out $\phi_{\text{NO}_x}(k)$ below Eq. (31) while noting cancellations (`06eecd9`) |
+| D19 | `AR-7` and `AR-12` | Effective-integer $n_\tau$, 32.5% AdBlue/slug/unit notes, Eq. (15) $(k)$ args, $u_1/F$ guards (`db60cad`); LP outlier caveat, Fig. 9 $\sigma_{\eta_{\text{sat}}}$, Table 2 $\epsilon_{\text{sat}}$ (`eee9ac9`) |
 
 Rejected or dropped:
 - Bare `N` for residence times per sampling period (collides with dataset sample count $N$ and $N_{\text{sat}}$ in Sec. 4).
@@ -75,7 +79,8 @@ Rejected or dropped:
 
 3. System identification and LP interpretation (Sec. 3):
    - Eq. (35) aligns to $\eta_{\text{sat}}(k) = \phi_{\text{sat}}^T(k)\theta_{\text{sat}} \ge \eta(k+1)$ for $k \in \{1, \ldots, N-1\}$; stacking row-wise yields $\Phi_{\text{sat}}\theta_{\text{sat}} \succeq H$ (Eq. 36). Downstream comparisons in Eqs. (37), (47), (48), and (50) match $\eta(k+1)$ / $\eta_\chi(k+1)$.
-   - Statistical interpretation (`AR-1`, Option A): under half-normal $\varepsilon_\eta(k) \ge 0$ (`byers2014half`), the exact MLE is the constrained QP ($\min \|\Phi_{\text{sat}}\theta_{\text{sat}} - H\|_2^2$ s.t. $\Phi_{\text{sat}}\theta_{\text{sat}} \succeq H$, unnumbered `align*` preserving Eq. 36 to 57 numbering). Using $\|\varepsilon_\eta\|_2 \le \|\varepsilon_\eta\|_1$ gives Eq. (36) as an $\ell_1$ upper-bound LP relaxation (distinct minimizer in general; norm equivalence does not preserve minimizers), citing `charla2026modelling` (`[35]`).
+   - Statistical interpretation (`AR-1`, Option A): under half-normal $\varepsilon_\eta(k) \ge 0$ (`byers2014half`), the exact MLE is the constrained QP ($\min \|\Phi_{\text{sat}}\theta_{\text{sat}} - H\|_2^2$ s.t. $\Phi_{\text{sat}}\theta_{\text{sat}} \succeq H$, unnumbered `align*` preserving Eq. 36 to 57 numbering). Using $\|\varepsilon_\eta\|_2 \le \|\varepsilon_\eta\|_1$ gives Eq. (36) as an $\ell_1$ upper-bound LP relaxation (distinct minimizer in general; norm equivalence does not preserve minimizers), citing `charla2026modelling` (`[35]`). Hard-LP outlier caveat added (`AR-12`).
+   - Fig. 9 and Table 2 thresholds (`AR-12` resolved): zoomed inspection of `SatDetect_dg_rmc_1_FTIR.png` confirmed the shaded band reads $\eta_{sat} \pm 3\sigma_{\eta_{sat}}$ (propagated prediction std. dev. $\sqrt{\phi_{\text{sat}}^T(k)I^{-1}(\hat\theta_{\text{sat}})\phi_{\text{sat}}(k)}$), distinct from the fixed $\epsilon_{\text{sat}} = 2.5\times 10^{-3}\,\text{mol/m}^3$ used for orange markers and for both FTIR and $\text{NO}_x$ sensor counts in Table 2 (verified in `Thesis/secs/5-sat_detect/3_subs/1_cat_mode.tex:9`). Sec. 4.2.1 softened to `"can be adjusted upward"`.
    - Drive cycles in `3.4` (`3b-results.tex`): RMC ($250$ to $350\,{}^\circ\text{C}$, $N = 2402$), hot-FTP ($200$ to $300\,{}^\circ\text{C}$, $N = 634$ to $638$ retained over $1200\,\text{s}$), and cold-FTP (starting $< 200\,{}^\circ\text{C}$). All 11 Section 3 floats are ordered sequentially (`Figs. 6-8`, `Table 1`, `Fig. 9`, `Tables 2-3`, `Figs. 10-12`, `Table 4`).
 
 4. Practical constraints and cross-sensitivity (Sec. 4):
@@ -112,7 +117,7 @@ Rejected or dropped:
 
 ## 6. Build and Verification Baseline
 
-- Verified at commit `904825e` *(was `2d05436`)*:
+- Verified at commit `eee9ac9` *(was `904825e` / `2d05436`)*:
 
 ```bash
 pdflatex -interaction=nonstopmode SCRdynamics_journal.tex
@@ -120,16 +125,20 @@ bibtex SCRdynamics_journal
 latexmk -pdf -interaction=nonstopmode SCRdynamics_journal.tex
 ```
 
-- Outcome: 13-page `SCRdynamics_journal.pdf` *(was 12 pages before adding `3b-results.tex` and Fig. 8)*, 0 errors, 0 overfull `\hbox`, 0 undefined citations or references; only pre-existing `hyperref` math-in-PDF-string warnings. Equation numbers `(36)` to `(57)` preserved; Page 1 footer overlap resolved (`nocopyright`); Eqs. (8), (22), (30), and (57) render cleanly without orphan numbers or splits.
+- Outcome: 14-page `SCRdynamics_journal.pdf` *(was 13 pages before `AR-7`/`AR-8`/`AR-12` prose additions; refs `[30]`-`[41]` spilled onto Page 13, Lists on Page 14)*, 0 errors, 0 overfull `\hbox`, 0 undefined citations or references; only pre-existing `hyperref` math-in-PDF-string warnings. Equation numbers `(36)` to `(57)` preserved; Page 1 footer overlap resolved (`nocopyright`).
 
 ---
 
-## 7. Open Items (Deduplicated, Priority Order)
+## 7. Agent Review Status (Ordered by Completeness, 0 Pending)
 
-1. Tier 1 math/technical (`reviews/agent_review/review_findings.md`):
-   - `AR-6` (Deferred): Explain Table 1 `cold-FTP low` aging reversal (`45.00 -> 50.63`). *(All other Tier 1 items `AR-1` to `AR-5`, `AR-7`, `AR-8` completed.)*
-2. Tier 2 reviewer-proofing: `AR-9` (Deferred: novelty vs. `charla2026modelling` and `charla2024reduced`), `AR-10` (Deferred: engine/catalyst/aging/filtering specs; Thesis documents 5 Hz->1 Hz decimation and 7th-order Chebyshev smoothing), `AR-11` (Partial: $F$/$u_1$ cancellations noted in Secs. 2.4.2/3.3, explicit $\phi_{\text{NO}_x}(k)$ commented out below Eq. 31 and kept in `NotesMD`; $\hat\theta_{\text{NO}_x}$ table/conditioning needs author outputs), `AR-13` (Deferred: CSTR baseline spec, Cold-FTP Table 2, aged CV). *(Completed: `AR-12`, `AR-14`, `AR-15`.)*
-3. Tier 3 remaining: `AR-17` (Blocked: needs plotting scripts for Figs. 6-14), `AR-18` (Blocked: needs source exports for Figs. 3-4; `Thesis/figs/4-NOx_mdl/hybrid_model.drawio` exists for Fig. 5), `AR-21` remainder (`hiremath2015development` degree/school and 7 SAE paper numbers), and clarifying `V` vs. `V_{scr}` equivalence in prose. *(Completed: `AR-16`, `AR-19`, `AR-20`.)*
+| Status | Count | Item IDs and Remaining Action |
+| --- | --- | --- |
+| Partial | 2 | `AR-11` ($\hat\theta_{\text{NO}_x}$ table/conditioning needs author outputs); `AR-21` (`hiremath2015development` degree/school and 7 SAE numbers) |
+| Deferred | 4 | `AR-6` (Table 1 `cold-FTP low` reversal); `AR-9` (novelty vs. `[35,28]`); `AR-10` (engine/catalyst/aging/filter specs; Thesis has 5 Hz->1 Hz and Chebyshev smoothing); `AR-13` (CSTR baseline spec, Cold-FTP Table 2, aged CV) |
+| Blocked | 2 | `AR-17` (needs plot scripts for Figs. 6-14); `AR-18` (needs source exports for Figs. 3-4; `Thesis/figs/4-NOx_mdl/hybrid_model.drawio` exists for Fig. 5) |
+| Completed | 13 | `AR-1`, `AR-2`, `AR-3`, `AR-4`, `AR-5`, `AR-7`, `AR-8`, `AR-12`, `AR-14`, `AR-15`, `AR-16`, `AR-19`, `AR-20` |
+
+Additional minor note: clarify `V` vs. `V_{scr}` equivalence in prose if both denote the same chamber; compact prose/spacing by ~12 lines if returning to 13 pages is desired.
 
 ---
 
