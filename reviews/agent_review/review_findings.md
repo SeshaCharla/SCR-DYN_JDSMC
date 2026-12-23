@@ -42,7 +42,7 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
 
 | ID | Tier and Location | Finding Summary | Status |
 | --- | --- | --- | --- |
-| AR-1 | Tier 1, Sec. 3.1.2 (p. 6) | Half-normal vs. exponential MLE in Eq. (36) | Pending |
+| AR-1 | Tier 1, Sec. 3.1.2 (p. 6) | Half-normal vs. exponential MLE in Eq. (36) | Completed |
 | AR-2 | Tier 1, Sec. 4.2.2 (p. 10) | Sign error and missing scaling in Eqs. (49) to (51) | Pending |
 | AR-3 | Tier 1, Sec. 2.4.5 (p. 6) | Depletion trap and guard lag in Eq. (34) | Pending |
 | AR-4 | Tier 1, Sec. 4.2.2 (p. 10) | Index shift for $y_{\text{NO}_x}(k)$ in Eqs. (52) to (53) | Pending |
@@ -68,18 +68,14 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
 
 ## Detailed Findings: Tier 1 (Technical and Mathematical Correctness)
 
-### AR-1: Incorrect Noise Distribution for LP-as-MLE (Eq. 36)
+### AR-1: Incorrect Noise Distribution for LP-as-MLE (Eq. 36) [Completed, Option A]
 
-- Location: `secs/3-sysID/1-sat_estimation.tex` (lines 29 to 31), PDF p. 6
-- Issue: The text states that assuming a half-normal distribution for the one-sided error $\varepsilon_\eta(k) = \eta_{\text{sat}}(k) - \eta(k+1) \ge 0$ makes the linear program (Eq. 36) the maximum likelihood estimator, citing Byers `[34]` and Trump `[35]` (`942636`).
-- Mathematical check:
-  - Half-normal density: $p(\varepsilon) \propto \exp(-\varepsilon^2 / (2\sigma^2))$ for $\varepsilon \ge 0$. Maximizing the log-likelihood minimizes $\sum_{k=1}^{N-1} \varepsilon_\eta^2(k)$ (a constrained quadratic program / constrained least squares), not the linear program $\sum_{k=1}^{N-1} \varepsilon_\eta(k)$.
-  - Exponential density: $p(\varepsilon) = \lambda \exp(-\lambda\varepsilon)$ for $\varepsilon \ge 0$. Maximizing the log-likelihood yields:
-
-$$\min_{\theta_{\text{sat}}} \sum_{k=1}^{N-1} \left(\phi_{\text{sat}}^T(k)\theta_{\text{sat}} - \eta(k+1)\right) \quad \text{s.t.} \quad \Phi_{\text{sat}}\theta_{\text{sat}} \succeq H$$
-
-  - Indeed, Trump `[35]` is titled "Maximum likelihood trend estimation in exponential noise."
-- Recommended fix: Replace "half-normal distribution `[34]`" with "exponential distribution" (retaining Trump `[35]`), or explicitly note that a half-normal assumption would yield a QP rather than Eq. (36).
+- Location: `secs/3-sysID/1-sat_estimation.tex` (lines 29 to 31), PDF p. 6; companion Fisher-information clause in `secs/5-conclusion/0-conclusion.tex` (lines 44 to 46), PDF p. 10
+- Provenance checked: Both the Thesis (`Thesis/secs/5-sat_detect/2_subs/2-1_MLE_derivation.tex` lines 7 to 53) and the SatSys paper (`SCR_SatSysID_JDSMC/secs/3-subs/3-0-Apx-MLE_derivation.tex` lines 7 to 40) derive the half-normal constrained QP MLE and then replace the $\ell_2$ norm with the $\ell_1$ norm citing "norm equivalence," while citing Trump `[35]` (`942636`, exponential noise). Norm equivalence ($\frac{1}{\sqrt{N-1}}\|\varepsilon\|_1 \le \|\varepsilon\|_2 \le \|\varepsilon\|_1$) bounds the objective rather than preserving minimizers.
+- Applied fix (Option A):
+  - Kept the half-normal model (`[34]`), stated the constrained QP as the exact half-normal MLE using an unnumbered `align*` (preserving equation numbers `(36)` to `(57)`), reframed Eq. (36) as its tractable $\ell_1$ upper-bound LP relaxation (noting the minimizer differs in general from the QP), removed the `\cite{942636}` (Trump 2001) citation, and cited `\cite{charla2026modelling}` (renumbered to `[35]` by BibTeX) at the end of that relaxation sentence.
+  - Added a clarifying clause in Section 5.1 stating that $I(\hat\theta_{\text{sat}})$ is evaluated from the half-normal (QP) log-likelihood as an asymptotic covariance approximation.
+  - Synced `ref_notes/NotesMD/3-System_Identification.md`, `6-Conclusions_and_Aging_Diagnostics.md`, and `derivation.md`. External Thesis and `SCR_SatSysID_JDSMC` repositories were left untouched.
 
 ### AR-2: Cross-Sensitivity Bias Sign Error and Missing Scaling (Eqs. 49 to 51)
 

@@ -32,6 +32,8 @@ $$
 
 where $\Phi_{sat} = [\phi_{sat}(1), \ldots, \phi_{sat}(N{-}1)]^T$, $H = [\eta(2), \ldots, \eta(N)]^T$, and $\succeq$ denotes componentwise inequality.
 
+Under a half-normal distribution for the one-sided error $\varepsilon_\eta(k) = \eta_{sat}(k) - \eta(k{+}1) \ge 0$ (Byers 2014), the exact MLE is the constrained quadratic program $\min_{\theta_{sat}} \|\Phi_{sat}\theta_{sat} - H\|_2^2$ subject to $\Phi_{sat}\theta_{sat} \succeq H$. Replacing $\|\varepsilon_\eta\|_2$ with its $\ell_1$ upper bound $\|\varepsilon_\eta\|_1 = \mathbf{1}^T(\Phi_{sat}\theta_{sat} - H)$ and dropping the constant $-\mathbf{1}^T H$ gives the LP above as a tractable relaxation (generally a distinct minimizer from the QP) [charla2026modelling].
+
 The operating temperature range is partitioned into two zones to capture the non-monotone dependence of $k_{scr}\,\Gamma$ on $T$. "High" refers to the upper partition (RMC: 250-350°C; hot-FTP: 200-300°C); "low" refers to the lower partition (cold-FTP only, below 200°C). Each zone has its own $\theta_{sat}$.
 
 | Test | Temp. zone | DG $\theta_{sat}[2]$ | DG $\theta_{sat}[1]$ | DG $\theta_{sat}[0]$ | Aged $\theta_{sat}[2]$ | Aged $\theta_{sat}[1]$ | Aged $\theta_{sat}[0]$ |

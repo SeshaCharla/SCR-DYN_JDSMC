@@ -394,6 +394,14 @@ $$
 
 (Time-index alignment: manuscript Eq. (35) and downstream comparisons in Eqs. (37), (47), (48), and (50) now match $\eta(k+1)$ / $\eta_\chi(k+1)$.)
 
+Statistical interpretation of Eq. (36) (`AR-1`, Option A): for $\varepsilon_\eta(k) = \phi_{sat}^T(k)\theta_{sat} - \eta(k+1) \ge 0$ with half-normal density $p(\varepsilon_\eta;\sigma) = \frac{\sqrt{2}}{\sigma\sqrt{\pi}}\exp(-\varepsilon_\eta^2/(2\sigma^2))$, maximizing the log-likelihood yields the constrained QP:
+
+$$
+\hat\theta_{sat,\text{QP}} = \arg\min_{\theta_{sat}} \|\Phi_{sat}\theta_{sat} - H\|_2^2 \qquad \text{s.t.} \quad \Phi_{sat}\theta_{sat} \succeq H
+$$
+
+On $\mathbb{R}^{N-1}$, norm equivalence states $\frac{1}{\sqrt{N-1}}\|\varepsilon_\eta\|_1 \le \|\varepsilon_\eta\|_2 \le \|\varepsilon_\eta\|_1$. Note that norm equivalence preserves topology and convergence, not minimizers (for example, minimizing $\varepsilon_1 + \varepsilon_2$ vs. $\varepsilon_1^2 + \varepsilon_2^2$ over $\varepsilon_1, \varepsilon_2 \ge 0$, $\varepsilon_1 + 2\varepsilon_2 \ge 4$ yields $(0, 2)$ vs. $(0.8, 1.6)$). Replacing $\|\varepsilon_\eta\|_2$ with its upper bound $\|\varepsilon_\eta\|_1 = \mathbf{1}^T(\Phi_{sat}\theta_{sat} - H)$ and dropping the constant $-\mathbf{1}^T H$ yields Eq. (36) as a tractable $\ell_1$ LP relaxation of the half-normal QP MLE [charla2026modelling].
+
 ## 6. Numerical Evaluation
 
 | Parameter / Limit | Definition | Manuscript Value |

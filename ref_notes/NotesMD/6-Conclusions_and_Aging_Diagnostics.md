@@ -57,11 +57,11 @@ $$
 
 where $\theta_{sat}^{dg}$ is the known parameter estimate for a degreened catalyst under the same input conditions (temperature, flow rate, urea dosing ranges).
 
-The LP estimate $\hat{\theta}_{sat}$ is the MLE under a half-normal distribution for the model structure error $\varepsilon_\eta(k) = \eta_{sat}(k) - \eta(k+1) \ge 0$. By asymptotic MLE theory:
+Under a half-normal distribution for the one-sided model structure error $\varepsilon_\eta(k) = \eta_{sat}(k) - \eta(k+1) \ge 0$, the exact MLE is the constrained QP ($\min \|\Phi_{sat}\theta_{sat} - H\|_2^2$ subject to $\Phi_{sat}\theta_{sat} \succeq H$), and the LP estimate $\hat{\theta}_{sat}$ serves as its $\ell_1$ upper-bound relaxation [charla2026modelling]. Using the half-normal (QP) log-likelihood as an asymptotic covariance approximation:
 
 $$
 \hat{\theta}_{sat} \sim \mathcal{N}\bigl(\theta_{sat},\; I^{-1}(\theta_{sat})\bigr), \qquad
-I(\theta_{sat}) = \frac{1}{\sigma^2}\,\Phi_{sat}^T\,\Phi_{sat}
+I(\theta_{sat}) = \frac{1}{\sigma^2}\Phi_{sat}^T\Phi_{sat}
 $$
 
 The generalized likelihood ratio test reduces to the **Wald test statistic**:
