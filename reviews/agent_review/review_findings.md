@@ -55,7 +55,7 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
 | AR-11 | Tier 2, Secs. 2.4.2, 3.3 | Undefined $\phi_{\text{NO}_x}(k)$; no $\hat\theta_{\text{NO}_x}$ table | Pending |
 | AR-12 | Tier 2, Secs. 3.1.2, 3.2 | Hard-LP outlier risk; $\epsilon_{\text{sat}}$ vs. Fig. 9 | Pending |
 | AR-13 | Tier 2, Secs. 3.4, 3.5 | CSTR baseline spec, Cold-FTP Table 2, aged CV | Pending |
-| AR-14 | Tier 2, Title and Abstract | "and Control" scope gap; >50% CV qualification | Pending |
+| AR-14 | Tier 2, Title and Abstract | "and Control" scope gap; >50% CV qualification | Completed |
 | AR-15 | Tier 2, Sec. 4.1 (p. 9) | $A_1$ to $A_9$ text vs. $A_1$ to $A_{10}$ in Sec. 2 | Completed |
 | AR-16 | Tier 3, Page 1 | Footer overlap and 2025 vs. 2026 date mismatch | Completed |
 | AR-17 | Tier 3, Figs. 6 to 14 | Tiny plots, raw titles, overlapping Fig. 14 bands | Blocked |
@@ -163,12 +163,10 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
   - Table 4 cross-validates only degreened runs (`DG_1` to `DG_3`); aged cross-validation and cross-cycle validation (e.g., RMC-trained parameters evaluated on hot-FTP) are absent.
   - Note the practical tension with Section 4.1.1 ("parameter estimates are specific to the thermal regime and do not generalize across distinct operating profiles"): clarify how an on-board system selects parameter sets across arbitrary real-world driving.
 
-### AR-14: Title-Scope Mismatch and Abstract Fit Qualification
+### AR-14: Title-Scope Mismatch and Abstract Fit Qualification [Completed]
 
-- Locations: `SCRdynamics_journal.tex` (line 37) and `secs/0-front-back/0-abstract.tex` (lines 33 to 34)
-- Issues:
-  - Appending "and Control" to the title implies controller synthesis and closed-loop validation, yet control is limited to one conceptual paragraph and Eq. (57) in Section 5.1. Either add a closed-loop simulation demonstration or remove "and Control" from the title (or reframe clearly as "Implications for Diagnostics and Control").
-  - The abstract states "achieving fits above $50\%$," which holds for training data (Table 3: $52.9\%$ to $71.9\%$) but not for cold-FTP cross-validation (Table 4: $39.41\%$ to $42.17\%$). Qualify "above $50\%$ on training data" and report the cross-validation range honestly.
+- Locations: `SCRdynamics_journal.tex` (line 37), `secs/0-front-back/0-abstract.tex` (lines 33 to 36), `secs/5-conclusion/0-conclusion.tex` (lines 26 to 28)
+- Applied fix: Retained `"...for Diagnostics and Control"` in the title per Review 2 (`R2-1`). Qualified both the abstract and conclusion to distinguish training fits (`52.9%` to `71.9%`, above `50%`) from cross-validation fits (`50.2%` to `67.1%` on RMC and hot-FTP; `39.4%` to `42.2%` on cold-FTP), and softened the abstract's final sentence to `"outlines applications to"`.
 
 ### AR-15: Assumption Count Mismatch in Section 4.1 [Completed]
 

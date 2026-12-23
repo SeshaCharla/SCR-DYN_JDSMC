@@ -12,7 +12,7 @@ Conventional aftertreatment models rely on continuous-time CSTR chains that suff
 
 Practical implementation requires respecting the operating boundaries of the model. Arrhenius reaction kinetics are approximated using Chebyshev polynomials within bounded temperature windows. A lower mass flow rate bound $F > \tau_0 / t_s$ guarantees that each sample spans at least one residence time ($n_\tau > 1$) while avoiding low-flow division singularities. Furthermore, although tailpipe ammonia slip introduces a non-negative directional error into commercial NOx sensor measurements, the saturated upper bounding ceiling remains unconditionally valid. This preserves linear programming feasibility for estimating the saturation ceiling and enables mode detection without requiring ammonia feedback.
 
-Experimental validation across diverse test-cell drive cycles (RMC, Hot-FTP, and Cold-FTP) demonstrated that the switched model accurately tracks transient and saturated NOx reduction for both degreened and hydrothermally aged catalysts. Goodness-of-fit metrics consistently exceeded $50\%$, substantially outperforming conventional linearized single-cell CSTR models whose fits remained below $30\%$.
+Experimental validation across diverse test-cell drive cycles (RMC, Hot-FTP, and Cold-FTP) demonstrated that the switched model accurately tracks transient and saturated NOx reduction for both degreened and hydrothermally aged catalysts. Training goodness-of-fit metrics consistently exceeded $50\%$ ($52.9\%$--$71.9\%$), substantially outperforming conventional linearized single-cell CSTR models whose fits remained below $30\%$, while cross-validation achieved $50.2\%$--$67.1\%$ on RMC and hot-FTP and $39.4\%$--$42.2\%$ on cold-FTP.
 
 ---
 
