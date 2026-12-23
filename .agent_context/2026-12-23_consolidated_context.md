@@ -6,7 +6,7 @@ Single source of truth for this repository. Update this file in place when recor
 - Workspace: `/home/scharla/GoogleDrive/scharla/ResearchWork/SCR-OBD/Publications/SCR-dynamics_JDSMC`
 - Target journal: ASME Journal of Dynamic Systems, Measurement, and Control (JDSMC)
 - Branch and remote: `main`, `origin` -> `git@github.com:SeshaCharla/SCR-DYN_JDSMC.git` *(verified 2026-12-23)*
-- Latest manuscript commit: `2d05436` (preceded by `21a510e`, `3603b94`, `ea7d74a`)
+- Latest manuscript commit: `904825e` *(was `2d05436`, preceded by `21a510e`, `3603b94`, `ea7d74a`)*
 
 ---
 
@@ -28,6 +28,7 @@ Single source of truth for this repository. Update this file in place when recor
 | D12 | `AR-4` (Eqs. 52-53) | Aligned $y_{\text{NO}_x}(k)$ to forward first difference $\bar\eta_F(k+1) - \bar\eta_F(k)$ matching Eq. (38) |
 | D13 | Sec. 2.4.2 (`R2-8`) | Removed inline Eq. (24) $u_1$-cancellation prose, merged para, `(18);` (proof kept in `derivation.md`) |
 | D14 | Eq. (57) horizon | Shifted horizon to $k+2$ and bounded inner max by $G(k+2) \le 0$ (`ea7d74a`) |
+| D15 | Tier 3 polish (`904825e`) | `nocopyright` + `\PaperYear{2026}`, US spelling, Table 4 1-decimal (`2.4-17.2`), `multline` Eqs. (8,22), Nomenclature cleanup, verified `refs.bib` fixes |
 
 Rejected or dropped:
 - Bare `N` for residence times per sampling period (collides with dataset sample count $N$ and $N_{\text{sat}}$ in Sec. 4).
@@ -51,7 +52,7 @@ Rejected or dropped:
   - `intro_review_1/tasks.md` (7/7 completed)
   - `prof_meckl_review_1/SCRdynamics_journal_phm_edits_annotations.md` (20/20 completed)
   - `review_2/tasks.md` (`R2-1` to `R2-6` and `R2-8` completed; `R2-7` partial, Fig. 3 PNG legend optional)
-  - `agent_review/review_findings.md` (3/21 completed: `AR-1`, `AR-2`, `AR-4`)
+  - `agent_review/review_findings.md` (6/21 completed: `AR-1`, `AR-2`, `AR-4`, `AR-16`, `AR-19`, `AR-20`; `AR-21` partial; `AR-17`/`AR-18` blocked on sources)
 - External reference repositories (`.agents/ref_repos.md`, do not modify silently):
   - Thesis: `/home/scharla/GoogleDrive/scharla/ResearchWork/Thesis`
   - SatSys paper (`DS-26-1173`): `/home/scharla/GoogleDrive/scharla/ResearchWork/SCR-OBD/Publications/SCR_SatSysID_JDSMC`
@@ -94,7 +95,7 @@ Rejected or dropped:
 
 - Compiled bibliography: 41 unique entries (`\bibitem` count in `SCRdynamics_journal.bbl`, verified 2026-12-23; *(was 42 before removing `942636`)*).
 - Key author citations: `charla2024reduced` (`[28]`), `charla2026board` (`[27]`), `charla2026modelling` (`[35]`, *was `[40]` / `[39]` before dropping `942636` and citing on Page 6*).
-- Known `refs.bib` bugs tracked under `AR-21`: `nova2014urea` (`[17]`), `press2003numerical` (`[32]`), `hiremath2015development` (`[41]`, *was `[42]`*), missing SAE paper numbers, capitalization glitches.
+- `refs.bib` (`AR-21`, partial at `904825e`): `nova2014urea` (`[17]`) converted to `@incollection` (editors Nova & Tronconi, Vol. 5, Chap. 14); `press2003numerical` (`[32]`) replaced with Cambridge University Press 2nd ed. (2002, `Vetterling`); capitalization/formulas fixed across 11 entries. Remaining author lookups: `hiremath2015development` (`[41]`) thesis type/school, and SAE paper numbers for `matsumoto2016model`, `gieshoff2000improved`, `stadlbauer2015adaptive`, `schar2004control`, `devarakonda2008adequacy`, `joo2008study`, `willems2007closed`.
 
 ---
 
@@ -112,7 +113,7 @@ Rejected or dropped:
 
 ## 6. Build and Verification Baseline
 
-- Verified at commit `2d05436` (preceded by `21a510e`, `3603b94`, `ea7d74a`):
+- Verified at commit `904825e` *(was `2d05436`)*:
 
 ```bash
 pdflatex -interaction=nonstopmode SCRdynamics_journal.tex
@@ -120,7 +121,7 @@ bibtex SCRdynamics_journal
 latexmk -pdf -interaction=nonstopmode SCRdynamics_journal.tex
 ```
 
-- Outcome: 13-page `SCRdynamics_journal.pdf` *(was 12 pages before adding `3b-results.tex` and Fig. 8)*, 0 errors, 0 overfull `\hbox`, 0 undefined citations or references; only pre-existing `hyperref` math-in-PDF-string warnings. Equation numbers `(36)` to `(57)` preserved; Eq. (30) intact on Page 5; Eq. (57) intact on Page 11.
+- Outcome: 13-page `SCRdynamics_journal.pdf` *(was 12 pages before adding `3b-results.tex` and Fig. 8)*, 0 errors, 0 overfull `\hbox`, 0 undefined citations or references; only pre-existing `hyperref` math-in-PDF-string warnings. Equation numbers `(36)` to `(57)` preserved; Page 1 footer overlap resolved (`nocopyright`); Eqs. (8), (22), (30), and (57) render cleanly without orphan numbers or splits.
 
 ---
 
@@ -133,7 +134,7 @@ latexmk -pdf -interaction=nonstopmode SCRdynamics_journal.tex
    - `AR-7`: Non-integer $n_\tau$, Eq. (16) urea slug/32.5 wt%/units vs. Fig. 9 `ml/sec`, Eq. (15) time args, $u_1 = 0$ guard.
    - `AR-8`: Boundary LP regularity for Wald test (Eq. 55) and inner variable/preview in Eq. (57).
 2. Tier 2 reviewer-proofing: `AR-9` (novelty vs. `charla2026modelling` and `charla2024reduced`), `AR-10` (engine/catalyst/aging/filtering specs), `AR-11` (explicit $\phi_{\text{NO}_x}$ and $\hat\theta_{\text{NO}_x}$ table), `AR-12` (LP outlier slack, $\epsilon_{\text{sat}}$ vs. Fig. 9), `AR-13` (CSTR baseline spec, Cold-FTP Table 2, aged CV), `AR-14` (`"and Control"` title scope and $>50\%$ CV qualification), `AR-15` ($A_1$-$A_9$ vs. $A_1$-$A_{10}$).
-3. Tier 3 production polish: `AR-16` (Page 1 footer overlap, 2025 vs. 2026 year), `AR-17` (illegible Figs. 6-14, raw titles, Fig. 14 bands), `AR-18` (stale Fig. 3 `n`, Fig. 4 `u_{inj}/x_2/x_3`, Fig. 5 `\eta`/guard sign), `AR-19` (Sec. 2.3 orphan $\sigma$, Eq. 8 wrap, US/UK spelling, Table 3 vs. 4 decimals, `Section 4` ref), `AR-20` (unused CSTR entries `b_{urea}, u_{inj}, F_{vol}, \tau_{urea}`, `\tau_0` label, missing symbols, upright units), `AR-21` (`refs.bib` fixes).
+3. Tier 3 remaining: `AR-17` (needs plotting scripts for Figs. 6-14), `AR-18` (needs source exports for Figs. 3-4; `Thesis/figs/4-NOx_mdl/hybrid_model.drawio` exists for Fig. 5), `AR-21` remainder (`hiremath2015development` degree/school and 7 SAE paper numbers), and clarifying `V` vs. `V_{scr}` equivalence in prose. *(Completed: `AR-16`, `AR-19`, `AR-20`.)*
 
 ---
 
