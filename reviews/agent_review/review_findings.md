@@ -43,9 +43,9 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
 | ID | Tier and Location | Finding Summary | Status |
 | --- | --- | --- | --- |
 | AR-1 | Tier 1, Sec. 3.1.2 (p. 6) | Half-normal vs. exponential MLE in Eq. (36) | Completed |
-| AR-2 | Tier 1, Sec. 4.2.2 (p. 10) | Sign error and missing scaling in Eqs. (49) to (51) | Pending |
+| AR-2 | Tier 1, Sec. 4.2.2 (p. 10) | Sign error and missing scaling in Eqs. (49) to (51) | Completed |
 | AR-3 | Tier 1, Sec. 2.4.5 (p. 6) | Depletion trap and guard lag in Eq. (34) | Pending |
-| AR-4 | Tier 1, Sec. 4.2.2 (p. 10) | Index shift for $y_{\text{NO}_x}(k)$ in Eqs. (52) to (53) | Pending |
+| AR-4 | Tier 1, Sec. 4.2.2 (p. 10) | Index shift for $y_{\text{NO}_x}(k)$ in Eqs. (52) to (53) | Completed |
 | AR-5 | Tier 1, Sec. 4.1.2 (p. 9) | Wrong $\rho_0 = 1.2\,\text{kg/m}^3$ at $250\,{}^\circ\text{C}$ | Pending |
 | AR-6 | Tier 1, Sec. 3.4.1 (p. 7) | Unexplained cold-FTP low-zone reversal in Table 1 | Pending |
 | AR-7 | Tier 1, Secs. 2.1, 2.2.3 | Non-integer $n_\tau$ and urea slug assumptions | Pending |
@@ -77,23 +77,15 @@ Items are grouped into Tier 1 (technical correctness), Tier 2 (reviewer-proofing
   - Added a clarifying clause in Section 5.1 stating that $I(\hat\theta_{\text{sat}})$ is evaluated from the half-normal (QP) log-likelihood as an asymptotic covariance approximation.
   - Synced `ref_notes/NotesMD/3-System_Identification.md`, `6-Conclusions_and_Aging_Diagnostics.md`, and `derivation.md`. External Thesis and `SCR_SatSysID_JDSMC` repositories were left untouched.
 
-### AR-2: Cross-Sensitivity Bias Sign Error and Missing Scaling (Eqs. 49 to 51)
+### AR-2: Cross-Sensitivity Bias Sign Error and Missing Scaling (Eqs. 49 to 51) [Completed]
 
-- Location: `secs/4-practical_considerations/2-cross_sensitivity.tex` (lines 52 to 64), PDF p. 10
-- Issue:
-  - Eq. (49) writes $\varepsilon_\chi(T) = \phi_{\text{sat}}^T(T)\theta_{\varepsilon_\chi} + \Delta\varepsilon_\chi$, dropping both the $u_1(k)/F(k)$ factor contained inside $\phi_{\text{sat}}(k) = (u_1(k)/F(k))\phi_2(T(k))$ and the time-varying concentration $[\text{NH}_3]^{out}(k)$.
-  - Eq. (50) drops $\Delta\varepsilon_\chi$ without justification (if $\Delta\varepsilon_\chi$ can be negative, feasibility requires $\theta_{\varepsilon_\chi}$ to envelope it or slack).
-  - Eq. (50) and Eq. (51) carry the wrong sign.
-- Mathematical check: From Eq. (45), $\eta_\chi(k+1) = \eta(k+1) - \varepsilon_\chi(k+1)$ with $\varepsilon_\chi \ge 0$. Substituting $\varepsilon_\chi = \phi_{\text{sat}}^T\theta_{\varepsilon_\chi} + \Delta\varepsilon_\chi$ into the true bound $\phi_{\text{sat}}^T\theta_{\text{sat}} \ge \eta$ gives:
-
-$$\eta_\chi = \eta - \phi_{\text{sat}}^T\theta_{\varepsilon_\chi} - \Delta\varepsilon_\chi \le \phi_{\text{sat}}^T(\theta_{\text{sat}} - \theta_{\varepsilon_\chi}) - \Delta\varepsilon_\chi$$
-
-  Hence the cross-sensitive upper envelope shifts downward toward $\hat\theta_{\text{sat}} \approx \theta_{\text{sat}} - \theta_{\varepsilon_\chi}$ (assuming negligible $\Delta\varepsilon_\chi$). Writing $\theta_{\text{sat}} + \theta_{\varepsilon_\chi}$ in Eq. (50) yields:
-
-$$\phi_{\text{sat}}^T(\theta_{\text{sat}} + \theta_{\varepsilon_\chi}) - \eta_\chi = (\phi_{\text{sat}}^T\theta_{\text{sat}} - \eta) + 2\varepsilon_\chi$$
-
-  which doubles the residual error rather than canceling it.
-- Recommended fix: Re-derive Eqs. (49) to (51) with explicit time index $k$, clarify whether $\varepsilon_\chi(k)$ is decomposed in $\phi_{\text{sat}}(k)$ or $\phi_2(T(k))$ space, correct the sign to $-\theta_{\varepsilon_\chi}$ (matching the physical direction that positive $\text{NH}_3$ slip lowers apparent reduction $\eta_\chi$), and state the condition on $\Delta\varepsilon_\chi$.
+- Location: `secs/4-practical_considerations/2-cross_sensitivity.tex` (lines 51 to 68), PDF p. 10
+- Provenance checked: Thesis (`Thesis/secs/5-sat_detect/3-testcell_aging.tex`, lines 35 to 39) and SatSys (`SCR_SatSysID_JDSMC/secs/3-subs/3-4-NOx_sensor_results.tex`, lines 8 to 12) had true $\eta(k)$ in the substituted cost; adapting to `SCR-dynamics_JDSMC` replaced $\eta$ with $\eta_\chi(k+1)$ (double-counting $\varepsilon_\chi$) and wrote $+\theta_{\varepsilon_\chi}$. Comparing FTIR (`Table 5.1`) vs. $\text{NO}_x$ sensor (`Table 5.2`) $\hat\theta_3$ confirms downward shifts on all four Hot-FTP runs ($-1.83$ to $-3.07$).
+- Applied fix:
+  - Restated Eq. (49) at step $k+1$ with $\phi_{\text{sat}}(k) = (u_1(k)/F(k))\phi_2(T(k))$ (noting equivalence to decomposing $\varepsilon_{\bar\eta_F}(k+1)$ onto $\phi_2(T(k))$).
+  - Rewrote Eq. (50) as the substituted sensor-data LP objective (using true $\eta(k+1)$, not $\eta_\chi(k+1)$) together with the shifted inequality constraint $\phi_{\text{sat}}^T(k)(\theta + \theta_{\varepsilon_\chi}) \ge \eta(k+1) - \Delta\varepsilon_\chi(k+1)$.
+  - Distinguished $\hat\theta_{\text{sat},\chi}$ from $\hat\theta_{\text{sat}}$ and corrected Eq. (51) to $\hat\theta_{\text{sat},\chi} \approx \hat\theta_{\text{sat}} - \theta_{\varepsilon_\chi}$ under negligible residual $\Delta\varepsilon_\chi$.
+  - Synced `ref_notes/NotesMD/4-PracticalConsiderations.md`.
 
 ### AR-3: Depletion Trap and Guard Lag in Switched Model (Eq. 34)
 
@@ -103,12 +95,10 @@ $$\phi_{\text{sat}}^T(\theta_{\text{sat}} + \theta_{\varepsilon_\chi}) - \eta_\c
   - Evaluating $G(k) = t_s \nu_u k_{ads}(k-1)(\bar\eta_F(k) - \bar\eta_{F,\text{sat}}(k-1))$ tests step $k$ against the ceiling at $k-1$ (a one-step lag relative to Eq. 26's $\eta^{ub}(k+1) > \eta_{\text{sat}}(k)$) and omits the desorption/oxidation/SCR consumption terms when testing whether free sites refill.
 - Recommended fix: Replace Branch 3's condition with $\bar\eta_F(k) + \phi_{\text{NO}_x}^T(k)\theta_{\text{NO}_x} \le 0$ (and Branch 1 with $> 0$), matching Eq. (26) and the audited derivation in `ref_notes/NotesMD/derivation.md`. Explicitly state the one-step approximation inherent in $G(k)$.
 
-### AR-4: Time-Index Mismatch for $y_{\text{NO}_x}(k)$ (Eqs. 52 to 53 vs. Eq. 38)
+### AR-4: Time-Index Mismatch for $y_{\text{NO}_x}(k)$ (Eqs. 52 to 53 vs. Eq. 38) [Completed]
 
-- Locations:
-  - `secs/3-sysID/3-unsat_estimation.tex` (line 10), PDF p. 7: defines $y_{\text{NO}_x}(k) = \bar\eta_F(k+1) - \bar\eta_F(k)$.
-  - `secs/4-practical_considerations/2-cross_sensitivity.tex` (lines 68 to 72), PDF p. 10: defines $y_{\text{NO}_x}(k) = \bar\eta_F(k) - \bar\eta_F(k-1)$ and $y_{\text{NO}_x,\chi}(k) = \bar\eta_{F,\chi}(k) - \bar\eta_{F,\chi}(k-1)$.
-- Recommended fix: Align Eqs. (52) and (53) to the forward index $\bar\eta_F(k+1) - \bar\eta_F(k)$ (and $\Delta\varepsilon_{\bar\eta_F}(k+1) = \varepsilon_{\bar\eta_F}(k+1) - \varepsilon_{\bar\eta_F}(k)$), or explicitly note the index shift if writing a backward-difference form.
+- Locations: `secs/4-practical_considerations/2-cross_sensitivity.tex` (Eqs. 52 to 53), synced with `secs/3-sysID/3-unsat_estimation.tex` (line 10, Eq. 38) and `ref_notes/NotesMD/4-PracticalConsiderations.md`.
+- Applied fix: Updated Eqs. (52) and (53) to the forward first-difference index $y_{\text{NO}_x}(k) = \bar\eta_F(k+1) - \bar\eta_F(k)$, $y_{\text{NO}_x,\chi}(k) = \bar\eta_{F,\chi}(k+1) - \bar\eta_{F,\chi}(k) = y_{\text{NO}_x}(k) - \Delta\varepsilon_{\bar\eta_F}(k)$, and $\Delta\varepsilon_{\bar\eta_F}(k) = \varepsilon_{\bar\eta_F}(k+1) - \varepsilon_{\bar\eta_F}(k)$, changing "backward difference" to "first difference".
 
 ### AR-5: Physically Incorrect Exhaust Density Value ($\rho_0$)
 

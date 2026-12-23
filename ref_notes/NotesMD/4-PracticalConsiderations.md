@@ -113,38 +113,41 @@ The threshold $\epsilon_{sat}$ is adjusted upward to absorb cross-sensitivity va
 
 ### 2b. Effect on Parameter estimation
 
-Although feasibility is preserved, cross-sensitivity introduces a systematic bias into parameter estimates of the saturated model. Decomposing the disturbance into a component spanned by the saturated regressor basis and an orthogonal residual yields:
+Although feasibility is preserved, cross-sensitivity introduces a systematic bias into parameter estimates of the saturated model. Decomposing the disturbance at step $k+1$ into a component spanned by the saturated regressor basis $\phi_{sat}(k) = \frac{u_1(k)}{F(k)}\phi_2(T(k))$ and a residual $\Delta\varepsilon_\chi(k+1)$ (equivalently decomposing $\varepsilon_{\bar{\eta}_F}(k+1)$ onto $\phi_2(T(k))$) yields:
 
 $$
-\varepsilon_\chi(T) = \phi_{sat}^T(T) \theta_{\varepsilon_\chi} + \Delta\varepsilon_\chi
+\varepsilon_\chi(k+1) = \phi_{sat}^T(k)\theta_{\varepsilon_\chi} + \Delta\varepsilon_\chi(k+1)
 $$
 
-In the LP formulation, the cost function absorbs the aligned component:
+Substituting $\eta_\chi(k+1) = \eta(k+1) - \varepsilon_\chi(k+1)$ into the sensor-data LP objective $J_\chi(\theta) = \sum_{k=1}^{N-1}(\phi_{sat}^T(k)\theta - \eta_\chi(k+1))$ and constraint $\phi_{sat}^T(k)\theta \ge \eta_\chi(k+1)$ gives:
 
 $$
-J(\theta_{sat}) = \sum_{k=1}^{N-1} \left( \phi_{sat}^T(k) (\theta_{sat} + \theta_{\varepsilon_\chi}) - \eta_\chi(k+1) \right)
+\begin{aligned}
+J_\chi(\theta) &= \sum_{k=1}^{N-1} \left(\phi_{sat}^T(k)(\theta + \theta_{\varepsilon_\chi}) - \eta(k+1) + \Delta\varepsilon_\chi(k+1)\right) \\
+\text{s.t.} \quad &\phi_{sat}^T(k)(\theta + \theta_{\varepsilon_\chi}) \ge \eta(k+1) - \Delta\varepsilon_\chi(k+1)
+\end{aligned}
 $$
 
-As a result, the estimated parameter vector becomes:
+for $k = 1, \ldots, N-1$. Letting $\tilde{\theta} = \theta + \theta_{\varepsilon_\chi}$ and dropping the constant $\sum_{k=1}^{N-1}\Delta\varepsilon_\chi(k+1)$, the problem reduces to the nominal FTIR LP in $\tilde{\theta}$ when the residual $\Delta\varepsilon_\chi$ is negligible. Thus $\tilde{\theta} \approx \hat{\theta}_{sat}$, and the sensor-based parameter estimate becomes:
 
 $$
-\hat{\theta}_{sat} \approx \theta_{sat} + \theta_{\varepsilon_\chi}
+\hat{\theta}_{sat,\chi} \approx \hat{\theta}_{sat} - \theta_{\varepsilon_\chi}
 $$
 
-Thus, the cross-sensitivity error introduces a systematic directional bias into the parameter estimates of the saturated model.
+Thus, positive ammonia cross-sensitivity ($\varepsilon_\chi \ge 0$) introduces a systematic directional bias that shifts the estimated saturation ceiling downward along the component aligned with $\phi_{sat}(k)$.
 
-For the unsaturated model, the regression output $y_{NO_x}(k)$ contains a backward difference of the measured state:
+For the unsaturated model, the regression output $y_{NO_x}(k)$ contains a first difference of the measured state (matching Eq. (38)):
 
 $$
-y_{NO_x}(k) = \bar{\eta}_F(k) - \bar{\eta}_F(k-1)
+y_{NO_x}(k) = \bar{\eta}_F(k+1) - \bar{\eta}_F(k)
 $$
 
 Under sensor cross-sensitivity, the measured regression output becomes:
 
 $$
-y_{NO_x, \chi}(k) = \bar{\eta}_{F,\chi}(k) - \bar{\eta}_{F,\chi}(k-1) = y_{NO_x}(k) - \Delta\varepsilon_{\bar{\eta}_F}(k)
+y_{NO_x, \chi}(k) = \bar{\eta}_{F,\chi}(k+1) - \bar{\eta}_{F,\chi}(k) = y_{NO_x}(k) - \Delta\varepsilon_{\bar{\eta}_F}(k)
 $$
 
-where $\Delta\varepsilon_{\bar{\eta}_F}(k) = \varepsilon_{\bar{\eta}_F}(k) - \varepsilon_{\bar{\eta}_F}(k-1)$. This differencing operation amplifies both high-frequency sensor noise and rapid cross-sensitivity transients, losing the directionality of the error. While repeatable drive cycles in a test cell permit consistent identification, parameter estimates for the unsaturated model exhibit bidirectional uncertainty under transient conditions. Because production vehicles lack tailpipe ammonia sensors, $\varepsilon_\chi$ cannot be measured directly, so this is treated as an unknown bounded disturbance.
+where $\Delta\varepsilon_{\bar{\eta}_F}(k) = \varepsilon_{\bar{\eta}_F}(k+1) - \varepsilon_{\bar{\eta}_F}(k)$. This differencing operation amplifies both high-frequency sensor noise and rapid cross-sensitivity transients, losing the directionality of the error. While repeatable drive cycles in a test cell permit consistent identification, parameter estimates for the unsaturated model exhibit bidirectional uncertainty under transient conditions. Because production vehicles lack tailpipe ammonia sensors, $\varepsilon_\chi$ cannot be measured directly, so this is treated as an unknown bounded disturbance.
 
 ---
