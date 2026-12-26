@@ -75,13 +75,8 @@ for catalytic reduction. These mechanisms include:
     mass) to rutile $\text{TiO}_2$ (lower surface area per mass) in titanium dioxide-based catalysts
     \cite{gieshoff2000improved}.
 \end{inparaenum}
-Furthermore, catalyst aging is spatially heterogeneous \cite{cheng2007laboratory}. On-engine dynamometer-accelerated
-aging results in greater degradation at the front of the catalyst compared to the aft \cite{kim2007modeling}. This
-variation is attributed not only to elevated temperatures \cite{toops2010deactivation} but also to the accumulation of
-metal and chemical deposits \cite{kim2007modeling}. Recent research on high-fidelity aging models
-\cite{daya2018development,daya2020kinetic} identifies several types of active sites for ammonia storage, including
-Br{\o}nsted acid sites, copper sites, and physisorbed ammonia sites. Two primary sites, S1 and S2, are involved in the
-aging process, and their behavior evolves as aging progresses. Mild aging increases S2 while maintaining a constant sum
+Furthermore, catalyst aging is spatially heterogeneous \cite{cheng2007laboratory}. Two primary sites, S1 and S2, are involved in the
+aging process, and their behavior evolves as aging progresses \cite{daya2018development,daya2020kinetic}. Mild aging increases S2 while maintaining a constant sum
 of S1 and S2, whereas severe aging reduces both S1 and S2. The reaction rates for adsorption and desorption remain
 unchanged during mild aging. Standard and fast SCR reactions are largely unaffected by aging \cite{daya2018development}.
 The standard reaction predominantly occurs on S1 sites in a fresh catalyst and shifts to S2 sites in an aged catalyst.
@@ -96,7 +91,7 @@ actively modifying system inputs. This approach involves a dynamic model for the
 
 % ============================================================
 \subsection{SCR-ASC Modeling: State of the Art}
-A deductive approach to aging diagnostics models the dynamics of the signal-generating system, specifically the SCR-ASC
+A deductive approach to aging diagnostics and control models the dynamics of the signal-generating system, specifically the SCR-ASC
 system, and incorporates aging effects by tracking changes in selected model parameters. Numerous studies have addressed
 the modeling and control of SCR-ASC systems \cite{yuan2015diesel}. A common modeling strategy involves approximating
 the partial differential equation (PDE) model for the plug flow reaction as a set of ordinary differential equations
@@ -213,9 +208,9 @@ The sensor limitations and identifiability requirements outlined necessitate the
 SCR-ASC system. This model must possess parameters that are identifiable from sensor data and exhibit dynamics within
 the frequency range captured by the sensors. Accordingly, the model's validity region in the $\tau-t_s$ (residence time
 versus sampling time) plane should encompass the decimated test-cell and truck data residence times
-(Figure~\ref{fig::mdl_validity}). The $\tau-t_s$ plane is the plot of the mode (central tendency measure) of the residence
+(Figure~\ref{fig::mdl_validity}). The $\tau-t_s$ plane (Figure~\ref{fig::mdl_validity}) has the plot of the mode (central tendency measure) of the residence
 time versus sampling time for a given test-cell or truck data. This representation indicates the similarity between data
-sets in terms of the frequency content of their captured dynamics. Therefore, this paper proposes a discrete nonlinear
+sets in terms of the frequency content of their captured dynamics. This paper proposes a discrete nonlinear
 state-space model for the SCR-ASC dynamics that alternates between catalyst saturation and unsaturation states.
 
 \begin{figure}[!ht]
@@ -245,8 +240,8 @@ Section~\ref{sec::modeling} develops the discrete-time mathematical model for ca
 conservation over intra-sample residence times, eliminates the unobservable surface coverage state, and parameterizes the
 dynamics using Chebyshev polynomials.
 Section~\ref{sec::sysID} presents the switched system identification methodology, utilizing linear programming to
-estimate the saturated ceiling parameters and linear regression for the unsaturated dynamics, followed by validation on test-cell data.
+estimate the saturated model parameters and linear regression for the unsaturated dynamics, followed by validation on test-cell data.
 Section~\ref{sec::practical_considerations} examines practical operating constraints, including temperature windows,
-mass flow rate limits, and the preservation of the saturation ceiling parameters under $\nox$ sensor cross-sensitivity to ammonia.
+mass flow rate limits, and the preservation of the saturation model parameters under $\nox$ sensor cross-sensitivity to ammonia.
 Section~\ref{sec::conclusion} concludes the paper and details applications of the identifiable model to on-board
 catalyst aging diagnostics via statistical hypothesis testing and closed-loop urea dosing optimization.

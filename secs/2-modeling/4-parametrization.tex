@@ -20,7 +20,8 @@ Let $T_0 = (T_{max}+T_{min})/2$ and $T_r = (T_{max}-T_{min})/2$:
     \label{eqn::phi_2}
 \end{align}
 First-order $\phi_1$ is used for individual rate constants (nearly linear in $T$). Second-order $\phi_2$ is used for
-products of rate constants and $\Gamma$, which exhibit an inflection point.
+products of rate constants and $\Gamma$, which exhibit a non-monotone dependence on temperature, as $\Gamma$ decreases
+with temperature while the rate constants increase with temperature.
 
 % --- Parametrize f_sigma ---
 \subsubsection{Unsaturated Dynamics: Flow-Scaled Parametric Form}
@@ -85,7 +86,7 @@ $F(k{-}1)$ and $u_1(k{-}1)$.
 % \end{align*}
 
 % --- Parametrize eta_sat ---
-\subsubsection{Saturated Ceiling}
+\subsubsection{Saturated Model}
 
 When $\sigma = \Gamma$, the $\nox$ reduction is $\eta_{\sat}(k) = \tau(k)\, k_{s2v}\, k_{scr}(k)\, u_1(k)\, \Gamma$.
 Converting to $\bar\eta_F$ space (multiply by $F(k)/u_1(k)$) and parameterizing $k_{scr}\,\Gamma$ with $\phi_2$
@@ -121,7 +122,7 @@ The threshold depends on the state $\bar\eta_F(k)$ itself, making the model a
 % --- Switched model ---
 \subsubsection{Switched Model}
 
-Using the guard condition~(\ref{eqn::guard_condition}) and the saturation ceiling~(\ref{eqn::eta_sat}), let
+Using the guard condition~(\ref{eqn::guard_condition}) and the saturated model~(\ref{eqn::eta_sat}), let
 $G(k) = \phi_g^T(k)\,\theta_{\nox}$ and define the unbounded update
 $\bar\eta_F^{ub}(k{+}1) = \bar\eta_F(k) + \phi_{\nox}^T(k)\,\theta_{\nox}$. The switched dynamics are:
 \begin{align}

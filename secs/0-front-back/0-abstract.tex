@@ -19,18 +19,18 @@
 
 $\indent$ This paper presents a discrete-time switched nonlinear model and parameter estimation framework for
 catalytic $\nox$ reduction dynamics in diesel engine Selective Catalytic Reduction and Ammonia Slip Catalysis (SCR-ASC)
-systems. Conventional modeling approaches approximate plug-flow reaction kinetics using spatial chains of Continuously
-Stirred Tank Reactors (CSTRs). However, CSTR models induce causality reversal when reduced to low orders, suffer from
-unobservable catalyst surface ammonia storage states, and require impractically fast sampling rates because production
+systems. Conventional modeling approaches approximate plug-flow reaction kinetics using a sequence of Continuously
+Stirred Tank Reactors (CSTRs). However, CSTR models suffer from
+unobservable catalyst surface ammonia storage states and require impractically fast sampling rates because commercial
 sensor sampling intervals typically exceed exhaust gas residence times.
 
 To overcome these limitations, the proposed approach models discrete measurement evolution directly over intra-sample
 residence times from first-principles molar conservation. Algebraically eliminating the unmeasured surface coverage
-yields an identifiable switched input-output model in flow-scaled reduction coordinates, governed by an observable guard
-condition. The saturation ceiling parameter is identified via linear programming independent of operating mode, while
+yields an identifiable switched input-output model in flow-scaled states, governed by an observable guard
+condition. The saturation model parameters are identified via linear programming independent of operating mode, while
 the unsaturated dynamics are estimated via linear regression. Practical validity bounds on exhaust flow and temperature
 are established, and the saturation upper bound is shown to remain robust to $\nox$ sensor ammonia cross-sensitivity.
-The model is evaluated on engine test-cell drive cycles across degreened and aged catalysts, achieving training fits above
+The model is evaluated on engine test-cell drive cycles across degreened and aged catalysts, achieving goodness-of-fit values above
 $50\%$ ($52.9\%$--$71.9\%$) that outperform conventional linearized CSTR models, with cross-validation fits of
-$50.2\%$--$67.1\%$ on RMC and hot-FTP and $39.4\%$--$42.2\%$ on cold-FTP. Finally, the framework outlines applications
+$50.2\%$--$67.1\%$ on RMC and hot-FTP. Finally, the framework outlines applications
 to on-board catalyst aging diagnostics using a statistical Wald test and optimal urea dosing control.

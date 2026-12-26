@@ -2,20 +2,20 @@
 
 The system is modeled as a discrete plug-flow system. Within each sampling period $t_s$, there are $n_\tau$ residence
 times. At each residence time, a fresh parcel of exhaust gas enters and reacts with the catalyst surface. We now
-discretize each governing equation by tracking what happens across these $n_\tau$ sub-steps.
+discretize each governing equation by tracking what happens across these $n_\tau$ sub-time-steps.
 
 \subsubsection{Surface $\ammonia$ Dynamics}
 We first derive the unbounded surface dynamics assuming no saturation constraints, then introduce the switching function
 that enforces the physical bounds $0 \leq \sigma \leq \Gamma$.
 
-At each sub-step (residence time) $i$, molar conservation on the catalyst surface gives:
+At each sub-time-step (residence time) $i$, molar conservation on the catalyst surface gives:
 \begin{multline}
     \con{\ammonia}^{ads}(k{+}(i{+}1)\tau) = \con{\ammonia}^{ads}(k{+}i\tau) \\
         + \tau\,\dot{\con{\ammonia}}^{ads}(k{+}i\tau)
 \end{multline}
 where the rate is treated as constant within each residence time. The gaseous inputs
 ($\con{\ammonia}^{in}$, $\con{\nox}^{in}$) are held constant (ZOH) across the entire sample, so only the surface
-concentration changes sub-step to sub-step. Summing telescopically from $i = 0$ to $n_\tau{-}1$ (all intermediate terms
+concentration changes sub-time-step to sub-time-step. Summing telescopically from $i = 0$ to $n_\tau{-}1$ (all intermediate terms
 cancel):
 \begin{multline}
     \con{\ammonia}^{ads}(k{+}1) - \con{\ammonia}^{ads}(k) = \\
@@ -25,17 +25,17 @@ cancel):
 where $\gamma_{ads} = k_{ads}\,\con{\ammonia}^{in}$ and
 $\gamma_{des} = k_{ads}\,\con{\ammonia}^{in} + k_{des} + k_{scr}\,\con{\nox}^{in} + k_{oxi}$.
 
-The sum over the unknown sub-step values $\con{\ammonia}^{ads}(k{+}i\tau)$ defines the \textit{average surface
+The sum over the unknown sub-time-step values $\con{\ammonia}^{ads}(k{+}i\tau)$ defines the \textit{average surface
 concentration} within the sample:
 \begin{align}
     \sigma(k) = \frac{1}{n_\tau}\sum_{i=0}^{n_\tau-1}\con{\ammonia}^{ads}(k + i\tau)
     \label{eqn::sigma_avg}
 \end{align}
-This $\sigma(k)$ is unobservable. We cannot measure the surface concentration at each sub-step.
+This $\sigma(k)$ is unobservable. We cannot measure the surface concentration at each sub-time-step.
 
 \itbf{$A_7$:} Zero-order hold for the average surface concentration: $\sigma(k) \approx \con{\ammonia}^{ads}(k)$,
 i.e., the surface concentration at the start of the sample dominates the average. Substituting~(\ref{eqn::sigma_avg})
-into~(\ref{eqn::telescopic_ads}) collapses the sub-step sum to $n_\tau\tau\lr{\Gamma\gamma_{ads}(k) - \sigma(k)\gamma_{des}(k)}$,
+into~(\ref{eqn::telescopic_ads}) collapses the sub-time-step sum to $n_\tau\tau\lr{\Gamma\gamma_{ads}(k) - \sigma(k)\gamma_{des}(k)}$,
 which equals the surface rate~(\ref{eqn::nh3_ads_rate}) evaluated at $\sigma(k)$ and integrated over $t_s = n_\tau\tau$.
 Applying $A_7$, grouping the combined desorption and oxidation rate constant $k_{od} = k_{des} + k_{oxi}$, and letting
 $u_1(k) = \con{\nox}^{in}(k)$ yields:
@@ -61,7 +61,7 @@ $\sigma^{ub}$:
 \subsubsection{$\nox$ Output}
 
 Unlike adsorbed $\ammonia$, $\nox$ has no storage on the surface. The outlet concentration at each residence time
-depends only on the inlet concentration and the surface state during that sub-step:
+depends only on the inlet concentration and the surface state during that sub-time-step:
 \begin{multline}
     \con{\nox}^{out}(k{+}(i{+}1)\tau) = \con{\nox}^{in}(k{+}i\tau) \\
         - \tau k_{s2v} k_{scr}\con{\ammonia}^{ads}(k{+}i\tau)\con{\nox}^{in}(k{+}i\tau)

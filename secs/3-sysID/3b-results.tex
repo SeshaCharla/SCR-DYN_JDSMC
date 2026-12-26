@@ -14,17 +14,17 @@ Test-cell instrumentation provides reference Fourier Transform Infrared (FTIR) m
 $\ammonia$ (free of cross-sensitivity) alongside commercial $\nox$ sensor measurements, decimated to a $t_s = 1\text{ s}$
 sampling period after removing near-zero flow and out-of-window temperature samples (Section~\ref{sec::model_validity_constraints}).
 
-\subsubsection{Saturated Ceiling and Parameter Estimates}
+\subsubsection{Saturated Response and Parameter Estimates}
 
 Figures~\ref{fig::eta_bounds_rmc}, \ref{fig::eta_bounds_hftp}, and~\ref{fig::eta_bounds_cftp} compare the LP-estimated
-saturation ceiling $\hat\eta_{\sat}$ against measured $\nox$ reduction $\eta$ and exhaust mass flow $F$ for the RMC,
-hot-FTP, and cold-FTP datasets, respectively. Across all three cycles and both aging states, the estimated ceiling
+saturation response $\hat\eta_{\sat}$ against measured $\nox$ reduction $\eta$ and exhaust mass flow $F$ for the RMC,
+hot-FTP, and cold-FTP datasets, respectively. Across all three cycles and both aging states, the estimated response
 forms a tight upper envelope over the measured data while varying inversely with exhaust mass flow $F$ (lower flow yields
 a longer residence time and therefore higher maximum $\nox$ reduction). Comparing degreened and aged panels shows that
-hydrothermal aging consistently depresses the saturation ceiling, for example lowering mid-cycle RMC ceilings from
+hydrothermal aging consistently depresses the saturated response, for example lowering mid-cycle RMC responses from
 approximately $14$--$17\times 10^{-3}\,\text{mol/m}^3$ to $12$--$15\times 10^{-3}\,\text{mol/m}^3$. In the cold-FTP data
 (Figure~\ref{fig::eta_bounds_cftp}), raw cold-start reduction briefly dips negative near $t \approx 50\text{ s}$ during
-rapid flow transients prior to filtering, while the two-zone ceiling bounds all valid positive reduction peaks across
+rapid flow transients prior to filtering, while the two-zone saturated response bounds all valid positive reduction peaks across
 both thermal zones.
 
 \begin{figure}[!ht]
@@ -36,7 +36,7 @@ both thermal zones.
         \centering
         \includegraphics[width=\textwidth]{./figs/3-sysID/eta_bounds_aged_rmc.png}
     \end{minipage}
-    \caption{Saturated ceiling for RMC data}
+    \caption{Saturated response for RMC data}
     \label{fig::eta_bounds_rmc}
 \end{figure}
 
@@ -49,7 +49,7 @@ both thermal zones.
         \centering
         \includegraphics[width=\textwidth]{./figs/3-sysID/eta_bounds_aged_hftp.png}
     \end{minipage}
-    \caption{Saturated ceiling for hot-FTP data}
+    \caption{Saturated response for hot-FTP data}
     \label{fig::eta_bounds_hftp}
 \end{figure}
 
@@ -62,7 +62,7 @@ both thermal zones.
         \centering
         \includegraphics[width=\textwidth]{./figs/3-sysID/eta_bounds_aged_cftp.png}
     \end{minipage}
-    \caption{Saturated ceiling for cold-FTP data}
+    \caption{Saturated response for cold-FTP data}
     \label{fig::eta_bounds_cftp}
 \end{figure}
 
@@ -156,7 +156,7 @@ by:
     \label{eqn::pct_fit}
 \end{align}
 Table~\ref{tab::results} compares the switched model training $\%\text{fit}$ against a conventional linearized single-cell
-CSTR baseline across all six degreened and aged test cases. The switched model consistently exceeds $50\%$ fit
+CSTR baseline~\cite{charla2024reduced} across all six degreened and aged test cases. The switched model consistently exceeds $50\%$ fit
 ($52.9\%$--$71.9\%$) and outperforms the CSTR baseline ($7.1\%$--$27.7\%$) by $30$ to $55$ percentage points, with the
 largest improvement on transient hot-FTP data where single-CSTR linearization fails to capture causality and mode
 switching.

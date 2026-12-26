@@ -17,8 +17,8 @@ Section~\ref{sec::practical_considerations}. Arrhenius reaction kinetics are app
 within bounded temperature windows (Table~\ref{tab::temp_ranges}). A lower mass flow rate bound $F > \tau_0 / t_s$
 (\ref{eqn::flow_lower_bound}) guarantees that each sample spans at least one residence time ($n_\tau > 1$) while avoiding
 low-flow division singularities. Furthermore, although tailpipe ammonia slip introduces a non-negative directional error
-into commercial $\nox$ sensor measurements, the saturated upper bounding ceiling remains unconditionally valid
-(\ref{eqn::eta_sat_bound_cross}). This preserves linear programming feasibility for estimating the saturation ceiling
+into commercial $\nox$ sensor measurements, the saturated upper bound remains unconditionally valid
+(\ref{eqn::eta_sat_bound_cross}). This preserves linear programming feasibility for estimating the saturated model
 and enables catalyst mode detection (\ref{eqn::sat_detect_cross}) without requiring ammonia feedback.
 
 Experimental validation across diverse test-cell drive cycles (RMC, Hot-FTP, and Cold-FTP) demonstrated that the switched
@@ -31,7 +31,7 @@ $50.2\%$--$67.1\%$ on RMC and hot-FTP and $39.4\%$--$42.2\%$ on cold-FTP.
 The resulting discrete model structure directly enables two core practical applications:
 \begin{enumerate}
     \item \textbf{Catalyst aging diagnostics:} Hydrothermal aging reduces active surface site capacity $\Gamma(T)$
-          \cite{daya2020kinetic, schmieg2012thermal}, which directly depresses the saturated reduction ceiling
+          \cite{daya2020kinetic, schmieg2012thermal}, which directly depresses the saturated reduction response
           (\ref{eqn::eta_sat}) and the normalized aging factor $\alpha_{\sat}(T)$:
           \begin{align}
               \alpha_{\sat}(k) = \frac{F(k)}{u_1(k)} \eta_{\sat}(k) = \tau_0 k_{scr}(T)\Gamma(T) = \phi_2^T(T(k)) \theta_{\sat} \label{eqn::alpha_sat}
