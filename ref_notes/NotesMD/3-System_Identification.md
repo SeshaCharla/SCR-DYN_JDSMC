@@ -6,7 +6,7 @@
 
 ---
 
-The switched model (Section 4d of the derivation) has two parameter vectors: $\theta_{sat}$ (saturation ceiling, Section 4b) and $\theta_{NO_x}$ (unsaturated dynamics and guard condition, Sections 4a/4c). The goal is to estimate both from available measurement data ($u_1, x_1, u_2, F, T$). The guard condition $G(k) = \phi_g^T\,\theta_{NO_x}$ depends on $\theta_{NO_x}$, so the operating mode is not known a priori. We address this by first estimating $\theta_{sat}$ via LP (mode-independent), then using it to identify saturated segments, and finally estimating $\theta_{NO_x}$ from the remaining data.
+The switched model (Section 4d of the derivation) has two parameter vectors: $\theta_{sat}$ (saturated model, Section 4b) and $\theta_{NO_x}$ (unsaturated dynamics and guard condition, Sections 4a/4c). The goal is to estimate both from available measurement data ($u_1, x_1, u_2, F, T$). The guard condition $G(k) = \phi_g^T\,\theta_{NO_x}$ depends on $\theta_{NO_x}$, so the operating mode is not known a priori. We address this by first estimating $\theta_{sat}$ via LP (mode-independent), then using it to identify saturated segments, and finally estimating $\theta_{NO_x}$ from the remaining data.
 
 ---
 
@@ -14,7 +14,7 @@ The switched model (Section 4d of the derivation) has two parameter vectors: $\t
 
 ### 1a. Bounding condition
 
-From Section 4b and Eq. (SW), $\bar{\eta}_F(k{+}1) \le \bar{\eta}_{F,sat}(k) = \phi_2^T(k)\,\theta_{sat}$. Converting back to $\eta$ space via $\eta(k{+}1) = \frac{u_1(k)}{F(k)}\,\bar{\eta}_F(k{+}1)$, this ceiling bounds the actual reduction at the next step:
+From Section 4b and Eq. (SW), $\bar{\eta}_F(k{+}1) \le \bar{\eta}_{F,sat}(k) = \phi_2^T(k)\,\theta_{sat}$. Converting back to $\eta$ space via $\eta(k{+}1) = \frac{u_1(k)}{F(k)}\,\bar{\eta}_F(k{+}1)$, this saturated model response bounds the actual reduction at the next step:
 
 $$
 \eta_{sat}(k) = \phi_{sat}^T(k)\,\theta_{sat} \ge \eta(k{+}1) \qquad \forall\, k \in \{1, \ldots, N{-}1\}
@@ -43,7 +43,7 @@ The operating temperature range is partitioned into two zones to capture the non
 | cold-FTP | high | -0.19 | 0.97 | 40.69 | -0.28 | 1.82 | 38.97 |
 | cold-FTP | low | 0.26 | 5.97 | 45.00 | 0.39 | 8.25 | 50.63 |
 
-Bounded $\eta$ plots (saturated ceiling as tight upper envelope over actual data across RMC $250$--$350\,{}^\circ\text{C}$, hot-FTP $200$--$300\,{}^\circ\text{C}$, and cold-FTP starting $< 200\,{}^\circ\text{C}$, showing inverse dependence on mass flow $F$ and lower ceiling under aging; note cold-FTP raw data briefly dip negative around $t \approx 50\text{ s}$ prior to filtering):
+Bounded $\eta$ plots (saturated response as tight upper envelope over actual data across RMC $250$--$350\,{}^\circ\text{C}$, hot-FTP $200$--$300\,{}^\circ\text{C}$, and cold-FTP starting $< 200\,{}^\circ\text{C}$, showing inverse dependence on mass flow $F$ and lower response under aging; note cold-FTP raw data briefly dip negative around $t \approx 50\text{ s}$ prior to filtering):
 
 | Degreened | Aged |
 |-----------|------|

@@ -10,7 +10,7 @@
 
 ### 1a. Physical basis: aging reduces adsorption site concentration
 
-Catalyst aging (hydrothermal degradation) reduces the concentration of viable adsorption sites $\Gamma$ on the catalyst surface. Since $\Gamma$ appears directly in the saturated model ceiling:
+Catalyst aging (hydrothermal degradation) reduces the concentration of viable adsorption sites $\Gamma$ on the catalyst surface. Since $\Gamma$ appears directly in the saturated model:
 
 $$
 \eta_{sat}(k+1) = \frac{u_1(k)}{F(k)}\,\tau_0\,k_{scr}(T(k))\,\Gamma(T(k)) = \phi_{sat}^T(k)\,\theta_{sat}
@@ -264,7 +264,7 @@ The unsaturated detector does not generalize reliably to truck data due to: (i) 
 
 ### 4b. Limitations
 
-1. **Reduced reaction set.** Only three reactions are retained (standard SCR, lumped AMOX, NH$_3$ adsorption/desorption). Fast/slow SCR, NO oxidation, and side reactions are omitted. The lumped AMOX with 100% N$_2$ selectivity is valid only above ~225°C.
+1. **Reduced reaction set.** Only three reactions are retained (standard SCR, lumped AMOX, NH$_3$ adsorption/desorption). Fast/slow SCR, NO oxidation, and side reactions are omitted. The lumped AMOX neglects N$_2$O side products and assumes negligible NOx formation (valid between $225$--$350\,{}^\circ\text{C}$) [shrestha2016selective].
 
 2. **Temperature-range dependence.** Chebyshev polynomial approximations tie parameter estimates to the specific temperature window of the estimation data. A single parameter set does not extrapolate across widely different thermal profiles (e.g., RMC vs. Hot-FTP).
 

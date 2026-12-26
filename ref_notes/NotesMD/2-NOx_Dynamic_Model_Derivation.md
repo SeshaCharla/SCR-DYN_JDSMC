@@ -25,7 +25,7 @@
 
 *(LaTeX: `1-reactions.tex`)*
 
-The SCR-ASC system involves urea decomposition, ammonia adsorption/desorption, selective catalytic reduction of NOx, and ammonia oxidation (AMOX) on both SCR and ASC surfaces. For a tractable model, we retain only three dominant reactions: the standard SCR reaction (fast and slow SCR reactions are omitted, as the exhaust flow rate ensures they do not significantly affect tailpipe concentrations), the AMOX reactions on both SCR and ASC, lumped into a single oxidation reaction with $100\%$ N$_2$ selectivity (valid for $T > 225\,°\text{C}$), and NH$_3$ adsorption and desorption on the catalyst surface. The Eley-Rideal mechanism is assumed for the reaction of gaseous NOx with surface-adsorbed NH$_3$.
+The SCR-ASC system involves urea decomposition, ammonia adsorption/desorption, selective catalytic reduction of NOx, and ammonia oxidation (AMOX) on both SCR and ASC surfaces. For a tractable model, we retain only three dominant reactions: the standard SCR reaction (fast and slow SCR reactions are omitted, as the exhaust flow rate ensures they do not significantly affect tailpipe concentrations), the AMOX reactions on both SCR and ASC, lumped into a single N$_2$-producing oxidation reaction, neglecting N$_2$O side products and assuming negligible NOx formation (valid between $225$--$350\,{}^\circ\text{C}$) [shrestha2016selective], and NH$_3$ adsorption and desorption on the catalyst surface. The Eley-Rideal mechanism is assumed for the reaction of gaseous NOx with surface-adsorbed NH$_3$.
 
 $$
 4\,\text{NH}_3^{ads} + 4\,\text{NO} + \text{O}_2 \xrightarrow{k_{scr}} 4\,\text{N}_2 + 6\,\text{H}_2\text{O}, \qquad
@@ -53,19 +53,19 @@ These two rate equations are coupled through $[\text{NH}_3]^{ads}$. The surface 
 
 *(LaTeX: `2-physical_models.tex`)*
 
-The system is modelled as a discrete plug-flow system. Within each sampling period $t_s$, there are $n_\tau$ residence times. At each residence time, a fresh parcel of exhaust gas enters and reacts with the catalyst surface. We now discretize each governing equation by tracking what happens across these $n_\tau$ sub-steps.
+The system is modelled as a discrete plug-flow system. Within each sampling period $t_s$, there are $n_\tau$ residence times. At each residence time, a fresh parcel of exhaust gas enters and reacts with the catalyst surface. We now discretize each governing equation by tracking what happens across these $n_\tau$ sub-time-steps.
 
 ### 2a. Surface NH$_3$ dynamics
 
 We first derive the unbounded surface dynamics assuming no saturation constraints, then introduce the switching function that enforces the physical bounds $0 \le \sigma \le \Gamma$.
 
-At each sub-step (residence time) $i$, molar conservation on the catalyst surface gives:
+At each sub-time-step (residence time) $i$, molar conservation on the catalyst surface gives:
 
 $$
 [\text{NH}_3]^{ads}(k{+}(i{+}1)\tau) = [\text{NH}_3]^{ads}(k{+}i\tau) + \tau\,\dot{[\text{NH}_3]}^{ads}(k{+}i\tau)
 $$
 
-where the rate is treated as constant within each residence time. The gaseous inputs ($[\text{NH}_3]^{in}$, $[\text{NO}_x]^{in}$) are held constant (ZOH) across the entire sample, so only the surface concentration changes sub-step to sub-step. Summing telescopically from $i = 0$ to $n_\tau{-}1$ (all intermediate terms cancel):
+where the rate is treated as constant within each residence time. The gaseous inputs ($[\text{NH}_3]^{in}$, $[\text{NO}_x]^{in}$) are held constant (ZOH) across the entire sample, so only the surface concentration changes sub-time-step to sub-time-step. Summing telescopically from $i = 0$ to $n_\tau{-}1$ (all intermediate terms cancel):
 
 $$
 [\text{NH}_3]^{ads}(k{+}1) - [\text{NH}_3]^{ads}(k) = \tau \sum_{i=0}^{n_\tau-1} \bigl(\Gamma\,\gamma_{ads}(k) - [\text{NH}_3]^{ads}(k{+}i\tau)\,\gamma_{des}(k)\bigr)
@@ -73,13 +73,13 @@ $$
 
 where $\gamma_{ads} = k_{ads}\,[\text{NH}_3]^{in}$ and $\gamma_{des} = k_{ads}\,[\text{NH}_3]^{in} + k_{des} + k_{scr}\,[\text{NO}_x]^{in} + k_{oxi}$.
 
-The sum over the unknown sub-step values $[\text{NH}_3]^{ads}(k{+}i\tau)$ defines the **average surface concentration** within the sample:
+The sum over the unknown sub-time-step values $[\text{NH}_3]^{ads}(k{+}i\tau)$ defines the **average surface concentration** within the sample:
 
 $$
 \sigma(k) \;=\; \frac{1}{n_\tau}\sum_{i=0}^{n_\tau-1}[\text{NH}_3]^{ads}(k + i\tau)
 $$
 
-This $\sigma(k)$ is unobservable. We cannot measure the surface concentration at each sub-step.
+This $\sigma(k)$ is unobservable. We cannot measure the surface concentration at each sub-time-step.
 
 **A7 (ZOH):** $\sigma(k) \approx [\text{NH}_3]^{ads}(k)$, i.e., the surface concentration at the start of the sample dominates the average. Substituting $\sigma(k)$ into the telescopic sum collapses it to $n_\tau\tau(\Gamma\gamma_{ads}(k) - \sigma(k)\gamma_{des}(k))$, which equals the surface rate equation evaluated at $\sigma(k)$ and integrated over $t_s = n_\tau\tau$. Grouping $k_{od} = k_{des} + k_{oxi}$ and letting $u_1(k) = [\text{NO}_x]^{in}(k)$ yields:
 
@@ -95,7 +95,7 @@ $$
 
 ### 2b. NOx output
 
-Unlike adsorbed NH$_3$, NOx has no storage on the surface. The outlet concentration at each residence time depends only on the inlet concentration and the surface state during that sub-step:
+Unlike adsorbed NH$_3$, NOx has no storage on the surface. The outlet concentration at each residence time depends only on the inlet concentration and the surface state during that sub-time-step:
 
 $$
 [\text{NO}_x]^{out}(k{+}(i{+}1)\tau) = [\text{NO}_x]^{in}(k{+}i\tau) - \tau\,k_{s2v}\,k_{scr}\,[\text{NH}_3]^{ads}(k{+}i\tau)\,[\text{NO}_x]^{in}(k{+}i\tau)
@@ -205,7 +205,7 @@ $$
 \phi_2(k) = \begin{bmatrix} 2\bigl(\tfrac{T-T_0}{T_r}\bigr)^2-1 & \tfrac{T-T_0}{T_r} & 1 \end{bmatrix}^T
 $$
 
-$\phi_1$ for individual rate constants (nearly linear in $T$); $\phi_2$ for products like $k_{scr/ads}\,\Gamma$ (contains an inflection).
+$\phi_1$ for individual rate constants (nearly linear in $T$); $\phi_2$ for products like $k_{scr/ads}\,\Gamma$ (exhibits a non-monotone dependence on temperature, as $\Gamma$ decreases with temperature while the rate constants increase with temperature).
 
 ### 4a. Parametrizing $\eta^{ub}$ (unsaturated case)
 
@@ -258,7 +258,7 @@ $$
 \end{bmatrix} \in \mathbb{R}^9
 $$
 
-### 4b. Parametrizing $\eta_{sat}$ (saturated ceiling)
+### 4b. Parametrizing $\eta_{sat}$ (saturated model)
 
 When $\sigma = \Gamma$, $\eta_{sat}(k) = \tau(k)\,k_{s2v}\,k_{scr}(k)\,u_1(k)\,\Gamma$. Converting to $\bar{\eta}_F$ space and parametrizing $k_{scr}\,\Gamma$ with $\phi_2$:
 

@@ -40,7 +40,7 @@ Note on volume symbols: the Nomenclature (`0-symb_list.tex`) defines $V$ as the 
 
 - $A_1$: All exhaust NOx is NO, since commercial NOx sensors cannot distinguish NO from $\text{NO}_2$.
 - $A_2$: Three dominant reactions are retained: standard SCR, ammonia oxidation (AMOX), and ammonia adsorption/desorption. Fast and slow SCR reactions are omitted because exhaust flow rates keep their contribution to tailpipe concentrations negligible.
-- $A_3$: AMOX on SCR and ASC surfaces is lumped into a single reaction with 100% $\text{N}_2$ selectivity (valid for $T > 225\,{}^\circ\text{C}$).
+- $A_3$: AMOX on SCR and ASC surfaces is lumped into a single $\text{N}_2$-producing oxidation reaction, neglecting $\text{N}_2\text{O}$ side products and assuming negligible NOx formation (valid between $225$--$350\,{}^\circ\text{C}$) [shrestha2016selective].
 - $A_4$: Standard SCR follows the Eley-Rideal mechanism (gaseous NOx reacts with surface-adsorbed $\text{NH}_3$).
 - $A_5$: The sensor sampling period is an integer multiple of the residence time:
 
@@ -81,19 +81,19 @@ $$
 
 ### 3.1 Discrete Surface NH3 Dynamics (Manuscript Eqs. (8) to (13))
 
-Under $A_5$ and $A_6$, each sampling period $t_s$ comprises $n_\tau$ sequential residence-time sub-steps indexed by $i = 0, 1, \ldots, n_\tau-1$. Throughout this derivation, the shorthand argument $k+i\tau$ denotes physical time $k t_s + i\tau$, so $k+n_\tau\tau = (k+1)t_s \equiv k+1$. Over sub-step $i$, integrating Eq. (6) with the surface rate treated as constant gives manuscript Eq. (8):
+Under $A_5$ and $A_6$, each sampling period $t_s$ comprises $n_\tau$ sequential residence-time sub-time-steps indexed by $i = 0, 1, \ldots, n_\tau-1$. Throughout this derivation, the shorthand argument $k+i\tau$ denotes physical time $k t_s + i\tau$, so $k+n_\tau\tau = (k+1)t_s \equiv k+1$. Over sub-time-step $i$, integrating Eq. (6) with the surface rate treated as constant gives manuscript Eq. (8):
 
 $$
 [\text{NH}_3]^{ads}(k+(i+1)\tau) - [\text{NH}_3]^{ads}(k+i\tau) = \tau \dot{[\text{NH}_3]}^{ads}(k+i\tau)
 $$
 
-Holding gaseous inputs $[\text{NH}_3]^{in}(k)$ and $[\text{NO}_x]^{in}(k)$ constant across all $n_\tau$ sub-steps of sample $k$ (ZOH) and defining $\gamma_{ads}(k) = k_{ads} [\text{NH}_3]^{in}(k)$ and $\gamma_{des}(k) = k_{ads} [\text{NH}_3]^{in}(k) + k_{des} + k_{scr} [\text{NO}_x]^{in}(k) + k_{oxi}$, Eq. (6) at sub-step $k+i\tau$ becomes:
+Holding gaseous inputs $[\text{NH}_3]^{in}(k)$ and $[\text{NO}_x]^{in}(k)$ constant across all $n_\tau$ sub-time-steps of sample $k$ (ZOH) and defining $\gamma_{ads}(k) = k_{ads} [\text{NH}_3]^{in}(k)$ and $\gamma_{des}(k) = k_{ads} [\text{NH}_3]^{in}(k) + k_{des} + k_{scr} [\text{NO}_x]^{in}(k) + k_{oxi}$, Eq. (6) at sub-time-step $k+i\tau$ becomes:
 
 $$
 \dot{[\text{NH}_3]}^{ads}(k+i\tau) = \Gamma \gamma_{ads}(k) - [\text{NH}_3]^{ads}(k+i\tau) \gamma_{des}(k)
 $$
 
-Summing Eq. (8) telescopically from $i = 0$ to $n_\tau-1$ cancels all intermediate sub-step terms and yields manuscript Eq. (9):
+Summing Eq. (8) telescopically from $i = 0$ to $n_\tau-1$ cancels all intermediate sub-time-step terms and yields manuscript Eq. (9):
 
 $$
 \begin{aligned}
@@ -320,7 +320,7 @@ $$
 \bar\eta_F(k+1) = \bar\eta_F(k) + \phi_{\text{NO}_x}^T(k) \theta_{\text{NO}_x}
 $$
 
-For the saturated ceiling ($\sigma = \Gamma$), multiplying $\eta_{sat}(k)$ in Eq. (25) by $F(k)/u_1(k)$ with $\tau(k) = \tau_0/F(k)$ cancels $u_1(k)$ and $F(k)$:
+For the saturated model ($\sigma = \Gamma$), multiplying $\eta_{sat}(k)$ in Eq. (25) by $F(k)/u_1(k)$ with $\tau(k) = \tau_0/F(k)$ cancels $u_1(k)$ and $F(k)$:
 
 $$
 \bar\eta_{F,sat}(k) = \frac{F(k)}{u_1(k)}\left(\frac{\tau_0}{F(k)} k_{s2v} k_{scr}(k) u_1(k) \Gamma\right) = \tau_0 k_{s2v} k_{scr}(k) \Gamma
@@ -382,7 +382,7 @@ $$
 \eta(k) = u_1(k-1) - x_1(k) \ge 0
 $$
 
-Requires negligible NOx generation from AMOX side reactions (100% $\text{N}_2$ selectivity, $T > 225\,{}^\circ\text{C}$).
+Requires negligible NOx generation from AMOX side reactions; on dual-layer Cu-SSZ-13/Pt/$\text{Al}_2\text{O}_3$ catalysts, $\text{N}_2$ selectivity approaches $100\%$ near $225\,{}^\circ\text{C}$, dips at $250$--$300\,{}^\circ\text{C}$ due to $\text{N}_2\text{O}$, and recovers above $275\,{}^\circ\text{C}$, while NOx selectivity remains low below $350\,{}^\circ\text{C}$ for higher Cu-SSZ-13 loadings [shrestha2016selective].
 
 Constraint 3 (bounded temperature intervals, $A_8$, Table 5): polynomial approximations of Arrhenius kinetics are valid only within the calibrated interval $[T_{min}, T_{max}]$.
 
@@ -407,16 +407,16 @@ On $\mathbb{R}^{N-1}$, norm equivalence states $\frac{1}{\sqrt{N-1}}\|\varepsilo
 | Parameter / Limit | Definition | Manuscript Value |
 | --- | --- | --- |
 | $V_{scr}$ | SCR chamber volume | $2.5\times 10^{-2}\,\text{m}^3$ |
-| $\rho_0$ | Reference exhaust density | $1.2\,\text{kg/m}^3$ |
-| $\tau_0 = V_{scr}\rho_0$ | Characteristic gas mass | $30\,\text{g}$ ($0.030\,\text{kg}$) |
+| $\rho_0$ | Reference exhaust density ($250\,{}^\circ\text{C}$, $1\text{ atm}$) | $0.67\,\text{kg/m}^3$ |
+| $\tau_0 = V_{scr}\rho_0$ | Characteristic gas mass | $17\,\text{g}$ ($0.017\,\text{kg}$) |
 | $t_s$ | Sensor sampling period | $1\,\text{s}$ |
 | $T$ (RMC) | RMC temperature window | $250$ to $350\,{}^\circ\text{C}$ |
 | $T$ (Hot-FTP) | Hot-FTP / Truck window | $200$ to $300\,{}^\circ\text{C}$ |
 | $T$ (Cold-FTP) | Lower zone window | $< 200\,{}^\circ\text{C}$ |
-| $T_{\text{AMOX}}$ | High N2 selectivity bound | $> 225\,{}^\circ\text{C}$ |
+| $T_{\text{AMOX}}$ | Low NOx selectivity window | $\le 350\,{}^\circ\text{C}$ (dual-layer ASC) |
 
 Constraint checks at $t_s = 1\,\text{s}$:
 
-- Flow bound: $F > \tau_0/t_s = 30\,\text{g} \div 1\,\text{s} = 30\,\text{g/s} = 1.8\,\text{kg/min}$. Samples with $F > 30\,\text{g/s}$ pass (✓) and satisfy $n_\tau > 1$; samples with $F \le 30\,\text{g/s}$ fail (✗) and are removed.
-- Density note: $1.2\,\text{kg/m}^3$ matches ambient air/exhaust at $\sim 20\,{}^\circ\text{C}$ ($1\text{ atm}$), whereas ideal-gas exhaust density at $250\,{}^\circ\text{C}$ ($523.15\,\text{K}$) and $1\text{ atm}$ is $\rho \approx 0.67\,\text{kg/m}^3$ (which would yield $\tau_0 \approx 17\,\text{g}$ and $F > 17\,\text{g/s}$). Because $\tau_0 = 30\,\text{g}$ is more conservative, any sample passing $F > 30\,\text{g/s}$ also passes the hot-gas bound $F > 17\,\text{g/s}$.
-- Selectivity bound: RMC ($250$ to $350\,{}^\circ\text{C}$) passes $T > 225\,{}^\circ\text{C}$ (✓); Hot-FTP ($200$ to $300\,{}^\circ\text{C}$) passes above $225\,{}^\circ\text{C}$ (✓) and approaches the boundary between $200$ and $225\,{}^\circ\text{C}$; Cold-FTP lower zone ($< 200\,{}^\circ\text{C}$) fails $T > 225\,{}^\circ\text{C}$ (✗) and relies on low-temperature kinetics where AMOX is inactive.
+- Flow bound: $F > \tau_0/t_s = 17\,\text{g} \div 1\,\text{s} = 17\,\text{g/s} \approx 1.0\,\text{kg/min}$. Samples with $F > 17\,\text{g/s}$ pass and satisfy $n_\tau > 1$; samples with $F \le 17\,\text{g/s}$ fail and are removed.
+- Density note: $\rho_0 \approx 0.67\,\text{kg/m}^3$ is the ideal-gas exhaust density at $250\,{}^\circ\text{C}$ ($523.15\,\text{K}$) and $1\text{ atm}$.
+- Selectivity bound: per [shrestha2016selective], dual-layer Cu-SSZ-13/Pt/$\text{Al}_2\text{O}_3$ catalysts maintain low NOx selectivity below $350\,{}^\circ\text{C}$ (higher Cu loadings); $\text{N}_2$ selectivity approaches $100\%$ near $225\,{}^\circ\text{C}$, dips between $250$ and $300\,{}^\circ\text{C}$ due to $\text{N}_2\text{O}$, and recovers above $275\,{}^\circ\text{C}$.

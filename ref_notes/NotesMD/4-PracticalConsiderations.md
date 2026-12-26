@@ -29,7 +29,7 @@ The polynomial approximations of the exponential Arrhenius rate constants and th
 
 Extrapolation beyond the fitted interval leads to severe model mismatch because the true rate constants follow exponential Arrhenius behavior $k(T) = A \exp(-E_a / (R T))$. Furthermore, parameter estimates are specific to the thermal regime and do not generalize across distinct operating profiles.
 
-The temperature basis is partitioned into two zones for saturated parameter estimation. This partitioning is necessary because the saturated reduction rate depends on the product $k_{scr}(T) \Gamma(T)$. As temperature increases, the reaction rate constant $k_{scr}(T)$ increases monotonically, whereas the total ammonia storage capacity $\Gamma(T)$ decreases monotonically. Their product exhibits an inflection that a single quadratic Chebyshev polynomial cannot accommodate across the full operating range.
+The temperature basis is partitioned into two zones for saturated parameter estimation. This partitioning is necessary because the saturated reduction rate depends on the product $k_{scr}(T) \Gamma(T)$. As temperature increases, the reaction rate constant $k_{scr}(T)$ increases monotonically, whereas the total ammonia storage capacity $\Gamma(T)$ decreases monotonically. Their product exhibits a non-monotone dependence on temperature that a single quadratic Chebyshev polynomial cannot accommodate across the full operating range.
 
 ### 1b. Residence time and flow rate bounds
 
@@ -47,9 +47,9 @@ $$
 n_\tau = \frac{t_s}{\tau} = \frac{t_s F}{\tau_0} > 1 \implies \boxed{F > \frac{\tau_0}{t_s}}
 $$
 
-For an SCR-ASC chamber volume $V_{scr} \approx 2.5 \times 10^{-2}\ \text{m}^3$ and an ambient reference exhaust density $\rho_0 \approx 1.2\ \text{kg/m}^3$ (near $20^\circ\text{C}$, $1\ \text{atm}$), the characteristic mass constant is $\tau_0 = V_{scr}\rho_0 \approx 30\ \text{g}$. At a sampling interval of $t_s = 1\ \text{s}$, this condition requires $F > 30\ \text{g/s}$ ($1.8\ \text{kg/min}$). At $250^\circ\text{C}$, ideal-gas exhaust density is $\approx 0.67\ \text{kg/m}^3$ ($\tau_0 \approx 17\ \text{g}$, requiring $F > 17\ \text{g/s}$), so $\tau_0 = 30\ \text{g}$ provides a conservative lower bound that safely satisfies the hot-exhaust condition. Samples below this threshold, as well as near-zero flow ($F \le F_{\min}$) or near-zero inlet NOx ($u_1 \le u_{1,\min}$) conditions where $u_{1F} = u_1 / F$, $u_{2F} = u_2 / F$, and $\bar\eta_F$ encounter numerical singularities, must be removed.
+For an SCR-ASC chamber volume $V_{scr} \approx 2.5 \times 10^{-2}\ \text{m}^3$ and an ideal-gas reference exhaust density $\rho_0 \approx 0.67\ \text{kg/m}^3$ at $250^\circ\text{C}$ and $1\ \text{atm}$, the characteristic mass constant is $\tau_0 = V_{scr}\rho_0 \approx 17\ \text{g}$. At a sampling interval of $t_s = 1\ \text{s}$, this condition requires $F > 17\ \text{g/s}$ ($\approx 1.0\ \text{kg/min}$). Samples below this threshold, as well as near-zero flow ($F \le F_{\min}$) or near-zero inlet NOx ($u_1 \le u_{1,\min}$) conditions where $u_{1F} = u_1 / F$, $u_{2F} = u_2 / F$, and $\bar\eta_F$ encounter numerical singularities, must be removed.
 
-At the opposite extreme, exceptionally high flow rates create a hydrodynamic ceiling on NOx conversion efficiency. When exhaust velocity is very high, the shortened residence time limits the contact duration between gaseous NOx and the catalyst surface, capping conversion regardless of available ammonia storage. This operational regime can mimic catalyst saturation and is handled by the switching model structure.
+At the opposite extreme, exceptionally high flow rates create a hydrodynamic upper limit on NOx conversion efficiency. When exhaust velocity is very high, the shortened residence time limits the contact duration between gaseous NOx and the catalyst surface, capping conversion regardless of available ammonia storage. This operational regime can mimic catalyst saturation and is handled by the switching model structure.
 
 ### 1c. Non-negative reduction and reaction selectivity
 
@@ -59,7 +59,7 @@ $$
 \eta(k) = u_1(k-1) - x_1(k) \ge 0
 $$
 
-This requires that net NOx production from ammonia oxidation (AMOX) side reactions remains negligible compared to NOx consumption by selective catalytic reduction. This condition holds for temperatures above $225^\circ\text{C}$, where nitrogen selectivity of the oxidation reaction approaches $100\%$.
+This requires that net NOx production from ammonia oxidation (AMOX) side reactions remains negligible compared to NOx consumption by selective catalytic reduction. On dual-layer Cu-SSZ-13/Pt/$\text{Al}_2\text{O}_3$ catalysts, $\text{N}_2$ selectivity approaches $100\%$ near $225^\circ\text{C}$, dips between $250$ and $300^\circ\text{C}$ primarily due to $\text{N}_2\text{O}$ formation, and recovers above $275^\circ\text{C}$, while NOx selectivity remains low at moderate temperatures (below roughly $5\%$ up to $350^\circ\text{C}$ for higher Cu-SSZ-13 loadings) [shrestha2016selective].
 
 ---
 
@@ -134,7 +134,7 @@ $$
 \hat{\theta}_{sat,\chi} \approx \hat{\theta}_{sat} - \theta_{\varepsilon_\chi}
 $$
 
-Thus, positive ammonia cross-sensitivity ($\varepsilon_\chi \ge 0$) introduces a systematic directional bias that shifts the estimated saturation ceiling downward along the component aligned with $\phi_{sat}(k)$.
+Thus, positive ammonia cross-sensitivity ($\varepsilon_\chi \ge 0$) introduces a systematic directional bias that shifts the estimated saturated response downward along the component aligned with $\phi_{sat}(k)$.
 
 For the unsaturated model, the regression output $y_{NO_x}(k)$ contains a first difference of the measured state (matching Eq. (38)):
 

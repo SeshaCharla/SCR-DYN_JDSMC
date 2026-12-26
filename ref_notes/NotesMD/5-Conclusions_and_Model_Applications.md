@@ -10,7 +10,7 @@ This paper developed a discrete-time switched nonlinear model for catalytic NOx 
 
 Conventional aftertreatment models rely on continuous-time CSTR chains that suffer from causality reversal upon single-cell reduction, non-unique parameter estimates from multiexponential forms, and severe time-scale mismatch with slow production sensors. The proposed framework resolves these issues by modeling the discrete measurement process directly over intra-sample residence times ($t_s = n_\tau \tau$). Tracking the inter-sample NOx reduction eliminates the unmeasured surface ammonia state, yielding an identifiable linear-in-parameters switched model in flow-scaled reduction space governed by an observable guard condition.
 
-Practical implementation requires respecting the operating boundaries of the model. Arrhenius reaction kinetics are approximated using Chebyshev polynomials within bounded temperature windows. A lower mass flow rate bound $F > \tau_0 / t_s$ guarantees that each sample spans at least one residence time ($n_\tau > 1$) while avoiding low-flow division singularities. Furthermore, although tailpipe ammonia slip introduces a non-negative directional error into commercial NOx sensor measurements, the saturated upper bounding ceiling remains unconditionally valid. This preserves linear programming feasibility for estimating the saturation ceiling and enables mode detection without requiring ammonia feedback.
+Practical implementation requires respecting the operating boundaries of the model. Arrhenius reaction kinetics are approximated using Chebyshev polynomials within bounded temperature windows. A lower mass flow rate bound $F > \tau_0 / t_s$ guarantees that each sample spans at least one residence time ($n_\tau > 1$) while avoiding low-flow division singularities. Furthermore, although tailpipe ammonia slip introduces a non-negative directional error into commercial NOx sensor measurements, the saturated upper bound remains unconditionally valid. This preserves linear programming feasibility for estimating the saturated model and enables mode detection without requiring ammonia feedback.
 
 Experimental validation across diverse test-cell drive cycles (RMC, Hot-FTP, and Cold-FTP) demonstrated that the switched model accurately tracks transient and saturated NOx reduction for both degreened and hydrothermally aged catalysts. Training goodness-of-fit metrics consistently exceeded $50\%$ ($52.9\%$--$71.9\%$), substantially outperforming conventional linearized single-cell CSTR models whose fits remained below $30\%$, while cross-validation achieved $50.2\%$--$67.1\%$ on RMC and hot-FTP and $39.4\%$--$42.2\%$ on cold-FTP.
 
@@ -21,7 +21,7 @@ Experimental validation across diverse test-cell drive cycles (RMC, Hot-FTP, and
 The resulting discrete model structure directly enables two core practical applications:
 
 1. Catalyst aging diagnostics:
-   Hydrothermal aging reduces active surface site capacity $\Gamma(T)$, which directly depresses the saturated reduction ceiling and the normalized aging factor $\alpha_{sat}(T)$:
+   Hydrothermal aging reduces active surface site capacity $\Gamma(T)$, which directly depresses the saturated reduction response and the normalized aging factor $\alpha_{sat}(T)$:
 
 $$
 \alpha_{sat}(k) = \frac{F(k)}{u_1(k)} \eta_{sat}(k) = \tau_0 k_{scr}(T(k))\Gamma(T(k)) = \phi_2^T(T(k)) \theta_{sat}
